@@ -1,9 +1,9 @@
 # Obras Completas — Oscar Riveros
 ## Complete Works — Oscar Riveros
 
-Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo y un anexo, cada uno en español e inglés. El aviso del autor y la licencia están incluidos.
+Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo, un anexo y un documento de líneas de investigación sugeridas y abiertas al público, cada uno en español e inglés. El aviso del autor y la licencia están incluidos.
 
-This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts and an appendix, each in Spanish and English. The author's disclaimer and the license are included.
+This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts, an appendix, and a document of suggested research lines open to the public, each in Spanish and English. The author's disclaimer and the license are included.
 
 ---
 
@@ -244,6 +244,29 @@ This is a working manuscript, published to share the map of bounds as the progra
 
 ---
 
+## Líneas de investigación / Research lines
+
+### Líneas de investigación: aritmética de divisores, radical modular y variedades con presentación de grado acotado sobre F2
+**Research Lines: Arithmetic of Divisors, Modular Radical, and Varieties with Bounded-Degree Presentation over F2**
+
+*Tres líneas de investigación a partir de la elevación prima*  
+*Three research lines from the prime lifting*
+
+Líneas sugeridas y abiertas al público, 28 de noviembre de 2026.  
+Suggested research lines, open to the public, November 28, 2026.
+
+Descargar: **[español](lineas_investigacion.pdf)** · **[English](Research_Lines.pdf)**
+
+El documento propone tres líneas de investigación sugeridas que nacen de la elevación prima: (I) una aritmética de divisores booleanos y funciones zeta asociadas a fórmulas; (II) la estructura aritmética del radical y las colisiones modulares; (III) una jerarquía de variedades con presentación de grado acotado sobre F2 que generaliza las cubiertas DSOP/ADSOP. Cada línea separa definiciones, resultados inmediatos, preguntas abiertas y un plan experimental. Incluye una sección condicional sobre GRH que distingue lo que no cambia (identidades finitas, zetas de fórmulas fijas y colisiones) de lo que puede cambiar (estimaciones de primos, progresiones aritméticas y estructura analítica del producto de Euler completo). No presenta teoremas nuevos no demostrados; el objetivo es fijar vocabulario, primeros lemas y una agenda verificable.
+
+The document proposes three suggested research lines that arise from the prime lifting: (I) an arithmetic of Boolean divisors and zeta functions associated with formulas; (II) the arithmetic structure of the radical and modular collisions; (III) a hierarchy of varieties with bounded-degree presentation over F2 that generalizes DSOP/ADSOP covers. Each line separates definitions, immediate results, open questions, and an experimental plan. It includes a conditional section on GRH that distinguishes what does not change (finite identities, zetas of fixed formulas, and collisions) from what can change (prime estimates, arithmetic progressions, and the analytic structure of the complete Euler product). It presents no new unproved theorems; the goal is to fix vocabulary, first lemmas, and a verifiable agenda.
+
+**Naturaleza.** Estas líneas son propuestas sugeridas y abiertas al público, derivadas de las investigaciones del autor. No son resultados cerrados, no forman parte del corpus certificado y se publican para facilitar su discusión, reproducción y desarrollo por terceros. Las contribuciones y observaciones pueden reportarse en [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
+
+**Nature.** These lines are suggestions open to the public, derived from the author's research. They are not closed results, are not part of the certified corpus, and are published to facilitate discussion, reproduction, and development by others. Contributions and observations can be reported in [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
+
+---
+
 ## Estado del repositorio / Repository status
 
 Trece documentos tienen revisión por pares certificada. El informe completo, con veredictos, hallazgos y correcciones, está en [`PEER_REVIEW.md`](PEER_REVIEW.md).
@@ -258,11 +281,15 @@ Los manuscritos sobre consultas a la Ecuación SAT, complejidad de representacio
 
 The manuscripts on queries to the SAT Equation, representation complexity, symmetry and compression, certified normalization, the exact reduction from SAT to factorization, its appendix on the encoding of the complete Boolean function, and the manuscript on modular arithmetic and shadows of the Boolean function are works in progress and are not part of that corpus. The rest of the author's work, such as the compiled volume and the solved exercises, is still under review.
 
+El documento de líneas de investigación sugeridas y abiertas al público se publica para discusión y no forma parte del corpus certificado.
+
+The document of suggested research lines, open to the public, is published for discussion and is not part of the certified corpus.
+
 ---
 
 ## Contenido / Contents
 
-*Certificado* = auditado en `PEER_REVIEW.md`; *Revisión estricta* / *Strict review* = revisado por pares, con revisión abierta del lector; *Manuscrito* / *Working manuscript* = en proceso, sin revisión estricta.
+*Certificado* = auditado en `PEER_REVIEW.md`; *Revisión estricta* / *Strict review* = revisado por pares, con revisión abierta del lector; *Manuscrito* / *Working manuscript* = en proceso, sin revisión estricta; *Líneas de investigación* / *Research lines* = propuestas sugeridas y abiertas al público, sin revisión estricta.
 
 | Archivo / File | Contenido / Contents | Estado / Status |
 |----------------|----------------------|-----------------|
@@ -289,6 +316,8 @@ The manuscripts on queries to the SAT Equation, representation complexity, symme
 | `Boolean_Function_Factorization_Appendix.pdf` | Appendix: Encoding the Complete Boolean Function via Prime Factorization. Truth table and `#SAT` directly from `S_F`, violation profile and MaxSAT under `FACT ∈ FP`, and size obstruction for a polynomial representation. | Working manuscript |
 | `aritmetica_modular_funcion_booleana.pdf` | Aritmética modular y sombras de la función booleana. Identidades con `ω`, `τ` y `μ`, sombra modular polinómica del perfil, límites de reconstrucción y obstáculo del radical. | Manuscrito |
 | `Modular_Arithmetic_Boolean_Function_Shadows.pdf` | Modular Arithmetic and Shadows of the Boolean Function. Identities with `ω`, `τ`, and `μ`, a polynomial modular shadow of the profile, reconstruction limits, and the radical obstruction. | Working manuscript |
+| `lineas_investigacion.pdf` | Líneas de investigación: aritmética de divisores, radical modular y variedades con presentación de grado acotado sobre F2. Propuestas abiertas: zetas de fórmulas, fibras y colisiones modulares, jerarquía `V_d` y GRH condicional. | Líneas de investigación |
+| `Research_Lines.pdf` | Research Lines: Arithmetic of Divisors, Modular Radical, and Varieties with Bounded-Degree Presentation over F2. Open proposals: zetas of formulas, fibers and modular collisions, the `V_d` hierarchy, and conditional GRH. | Research lines |
 | `Normalizacion_Certificada_P_vs_NP.pdf` | Normalización certificada de fórmulas booleanas. Transiciones con certificados, límite de paridad para CNF planas y normalizador híbrido; programa de investigación, no prueba de `P = NP`. | Manuscrito |
 | `Certified_Normalization_P_vs_NP.pdf` | Certified Normalization of Boolean Formulas. Certified transitions, parity limitation for flat CNFs, and a hybrid normalizer; a research program, not a proof of `P = NP`. | Working manuscript |
 | `Simetria_Rango_Compresion_Soluciones.pdf` | Simetría, rango y compresión de soluciones. Cociente por simetrías, HAMPATH como intersección órbita–subcubo, rango del tensor, cografos, álgebra de firmas y codificaciones. | Manuscrito |
@@ -317,6 +346,10 @@ The audit of the thirteen certified documents is in [`PEER_REVIEW.md`](PEER_REVI
 Las publicaciones de trabajo quedan fuera de esa auditoría. El artículo sobre consultas solo cuenta con una revisión simple; la nota sobre complejidad de representaciones es un manuscrito de trabajo; el manuscrito sobre simetría, rango y compresión tiene dos revisiones adversariales internas y correcciones, pero no ha pasado una revisión de pares estricta ni forma parte del corpus certificado; el manuscrito sobre normalización certificada tampoco ha pasado una revisión de pares estricta; y el manuscrito sobre la reducción exacta de SAT a la factorización y su anexo tampoco la han pasado. El manuscrito sobre aritmética modular y sombras de la función booleana tampoco ha pasado una revisión de pares estricta. Todos se publican para discusión.
 
 The work-in-progress publications are outside that audit. The paper on queries has only had a simple review; the note on representation complexity is a working manuscript; the manuscript on symmetry, rank, and compression has two internal adversarial reviews and corrections, but it has not undergone strict peer review and is not part of the certified corpus; the certified-normalization manuscript has not undergone strict peer review either; and the manuscript on the exact reduction from SAT to factorization and its appendix have not either. The manuscript on modular arithmetic and shadows of the Boolean function has not undergone strict peer review either. All are published for discussion.
+
+El documento de líneas de investigación es una propuesta abierta: no ha pasado revisión de pares estricta y no forma parte de esa auditoría.
+
+The document of research lines is an open proposal: it has not undergone strict peer review and is not part of that audit.
 
 ---
 

@@ -1,9 +1,9 @@
 # Obras Completas — Oscar Riveros
 ## Complete Works — Oscar Riveros
 
-Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye cuatro manuscritos de trabajo, cada uno en español e inglés. El aviso del autor y la licencia están incluidos.
+Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye cinco manuscritos de trabajo, cada uno en español e inglés. El aviso del autor y la licencia están incluidos.
 
-This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes four working manuscripts, each in Spanish and English. The author's disclaimer and the license are included.
+This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes five working manuscripts, each in Spanish and English. The author's disclaimer and the license are included.
 
 ---
 
@@ -185,6 +185,25 @@ The paper proposes a framework for deciding SAT through a certified normalizatio
 
 **Status.** Working manuscripts, without strict peer review. Published for discussion.
 
+### Reducción exacta de SAT a la factorización de enteros
+**Exact Reduction from SAT to Integer Factorization**
+
+*elevación prima, certificados y el coste de la tabla de verdad*  
+*prime lifting, certificates, and the cost of the truth table*
+
+Manuscrito de trabajo, 28 de noviembre de 2026.  
+Working manuscript, November 28, 2026.
+
+Descargar: **[español](reduccion_sat_factorizacion.pdf)** · **[English](Exact_Reduction_SAT_to_Integer_Factorization.pdf)**
+
+El artículo construye una reducción exacta y que preserva testigos de SAT a la factorización completa de enteros a partir de la ecuación SAT generalizada. Cada bit de la tabla de verdad se eleva a un primo distinto: el soporte falsificante se convierte en un divisor `N_F^+` del primorial de los primeros `2^n` primos, y el soporte satisfaciente en su complemento `N_F^- = P_n / N_F^+`. La factorización de `N_F^-` enumera las asignaciones satisfacientes y cualquier factor primo suyo es un testigo verificable por evaluación; la versión con multiplicidades `M_F` recupera el perfil de violaciones y expone el mínimo peso insatisfecho, del que se obtiene el óptimo de MaxSAT. El mapa es polinómico en `2^n` y exponencial en `n`, no una reducción polinómica en el tamaño de la instancia. El texto delimita el destino —la factorización completa, no la decisión «compuesto»—, prueba que una reducción de Levin polinómica al FACT explícito implicaría `NP = coNP` y construye una reducción de Karp polinómica solo a una variante succincta, `FACT_succdec`, con testigo de factorización exponencial. No afirma que FACTORIZACIÓN sea NP-duro ni decide `P` frente a `NP`.
+
+The paper builds an exact, witness-preserving reduction from SAT to complete integer factorization based on the generalized SAT equation. Each bit of the truth table is lifted to a distinct prime: the falsifying support becomes a divisor `N_F^+` of the primorial of the first `2^n` primes, and the satisfying support becomes its complement `N_F^- = P_n / N_F^+`. The factorization of `N_F^-` enumerates the satisfying assignments, and any prime factor of it is a witness verifiable by evaluation; the version with multiplicities `M_F` recovers the violation profile and exposes the minimum unsatisfied weight, from which the MaxSAT optimum follows. The map is polynomial in `2^n` and exponential in `n`, not a polynomial reduction in the size of the instance. The paper delimits the target — complete factorization, not the decision “composite” — proves that a polynomial Levin reduction to explicit FACT would imply `NP = coNP`, and constructs a polynomial Karp reduction only to a succinct variant, `FACT_succdec`, with an exponential factorization witness. It does not claim that FACTORIZATION is NP-hard, nor does it decide `P` versus `NP`.
+
+**Estado.** Manuscrito en proceso, sin revisión de pares estricta. Se publica para discusión.
+
+**Status.** Working manuscript, without strict peer review. Published for discussion.
+
 ---
 
 ## Estado del repositorio / Repository status
@@ -197,9 +216,9 @@ Thirteen documents have certified peer review. The full report, including verdic
 
 *El conocimiento finito es SAT* and its English edition have undergone strict peer review. Reader review remains open, and observations can be reported in [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
 
-Los manuscritos sobre consultas a la Ecuación SAT, complejidad de representaciones, simetría y compresión, y normalización certificada siguen en curso y no forman parte de ese corpus. El resto de las obras del autor, como el volumen compilado y los ejercicios resueltos, sigue en revisión.
+Los manuscritos sobre consultas a la Ecuación SAT, complejidad de representaciones, simetría y compresión, normalización certificada y la reducción exacta de SAT a la factorización siguen en curso y no forman parte de ese corpus. El resto de las obras del autor, como el volumen compilado y los ejercicios resueltos, sigue en revisión.
 
-The manuscripts on queries to the SAT Equation, representation complexity, symmetry and compression, and certified normalization are works in progress and are not part of that corpus. The rest of the author's work, such as the compiled volume and the solved exercises, is still under review.
+The manuscripts on queries to the SAT Equation, representation complexity, symmetry and compression, certified normalization, and the exact reduction from SAT to factorization are works in progress and are not part of that corpus. The rest of the author's work, such as the compiled volume and the solved exercises, is still under review.
 
 ---
 
@@ -235,6 +254,8 @@ The manuscripts on queries to the SAT Equation, representation complexity, symme
 | `Simetria_Rango_Compresion_material.zip` | Material reproducible del manuscrito: scripts, instancias, salidas, revisión adversarial, README y hashes. No incluye `.tex`. | Material |
 | `Normalizacion_Certificada_P_vs_NP.pdf` | Normalización certificada de fórmulas booleanas. Transiciones con certificados, límite de paridad para CNF planas y normalizador híbrido; programa de investigación, no prueba de `P = NP`. | Manuscrito |
 | `Certified_Normalization_P_vs_NP.pdf` | Certified Normalization of Boolean Formulas. Certified transitions, parity limitation for flat CNFs, and a hybrid normalizer; a research program, not a proof of `P = NP`. | Working manuscript |
+| `reduccion_sat_factorizacion.pdf` | Reducción exacta de SAT a la factorización de enteros. Elevación prima, divisores complementarios del primorial, perfil de violaciones, MaxSAT, barrera `NP = coNP` para FACT explícito y variante succincta. | Manuscrito |
+| `Exact_Reduction_SAT_to_Integer_Factorization.pdf` | Exact Reduction from SAT to Integer Factorization. Prime lifting, complementary primorial divisors, violation profile, MaxSAT, `NP = coNP` barrier for explicit FACT, and succinct variant. | Working manuscript |
 | `PEER_REVIEW.md` | Revisión matemática por pares de los trece documentos certificados / Mathematical peer review of the thirteen certified documents. | Informe |
 | `DISCLAMER.md` | Aviso del autor, alcance, asistencia de IA y perspectiva sobre la IA y la investigación / Author's disclaimer, scope, AI assistance, and perspective on AI and research. | Aviso |
 | `LICENSE.txt` | Licencia / License. | Legal |
@@ -251,9 +272,9 @@ The audit of the thirteen certified documents is in [`PEER_REVIEW.md`](PEER_REVI
 
 *El conocimiento finito es SAT* and its English edition have undergone strict peer review. Reader review remains open: any observation can be reported in [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
 
-Las publicaciones de trabajo quedan fuera de esa auditoría. El artículo sobre consultas solo cuenta con una revisión simple; la nota sobre complejidad de representaciones es un manuscrito de trabajo; el manuscrito sobre simetría, rango y compresión tiene dos revisiones adversariales internas y correcciones, pero no ha pasado una revisión de pares estricta ni forma parte del corpus certificado; y el manuscrito sobre normalización certificada tampoco ha pasado una revisión de pares estricta. Todos se publican para discusión.
+Las publicaciones de trabajo quedan fuera de esa auditoría. El artículo sobre consultas solo cuenta con una revisión simple; la nota sobre complejidad de representaciones es un manuscrito de trabajo; el manuscrito sobre simetría, rango y compresión tiene dos revisiones adversariales internas y correcciones, pero no ha pasado una revisión de pares estricta ni forma parte del corpus certificado; el manuscrito sobre normalización certificada tampoco ha pasado una revisión de pares estricta; y el manuscrito sobre la reducción exacta de SAT a la factorización tampoco la ha pasado. Todos se publican para discusión.
 
-The work-in-progress publications are outside that audit. The paper on queries has only had a simple review; the note on representation complexity is a working manuscript; the manuscript on symmetry, rank, and compression has two internal adversarial reviews and corrections, but it has not undergone strict peer review and is not part of the certified corpus; and the certified-normalization manuscript has not undergone strict peer review either. All are published for discussion.
+The work-in-progress publications are outside that audit. The paper on queries has only had a simple review; the note on representation complexity is a working manuscript; the manuscript on symmetry, rank, and compression has two internal adversarial reviews and corrections, but it has not undergone strict peer review and is not part of the certified corpus; the certified-normalization manuscript has not undergone strict peer review either; and the manuscript on the exact reduction from SAT to factorization has not either. All are published for discussion.
 
 ---
 

@@ -1,9 +1,9 @@
 # Obras Completas — Oscar Riveros
 ## Complete Works — Oscar Riveros
 
-Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye cinco manuscritos de trabajo y un anexo, cada uno en español e inglés. El aviso del autor y la licencia están incluidos.
+Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo y un anexo, cada uno en español e inglés. El aviso del autor y la licencia están incluidos.
 
-This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes five working manuscripts and an appendix, each in Spanish and English. The author's disclaimer and the license are included.
+This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts and an appendix, each in Spanish and English. The author's disclaimer and the license are included.
 
 ---
 
@@ -148,6 +148,25 @@ The appendix makes precise that the construction does not merely decide SAT: it 
 
 **Status.** Working appendix, without strict peer review. Published for discussion.
 
+### Aritmética modular y sombras de la función booleana
+**Modular Arithmetic and Shadows of the Boolean Function**
+
+*#SAT, MaxSAT, el perfil de violaciones y el obstáculo del radical*  
+*#SAT, MaxSAT, the violation profile, and the radical obstruction*
+
+Manuscrito de trabajo, 28 de noviembre de 2026.  
+Working manuscript, November 28, 2026.
+
+Descargar: **[español](aritmetica_modular_funcion_booleana.pdf)** · **[English](Modular_Arithmetic_Boolean_Function_Shadows.pdf)**
+
+El trabajo estudia qué información de la función booleana completa puede recuperarse mediante aritmética modular y funciones aritméticas. Obtiene identidades exactas: `#SAT(F) = ω(N_F^-) = log₂ τ(N_F^-)` y `μ(N_F^-) = (−1)^{#SAT(F)}`, que expresan el conteo y la paridad de modelos; además, la tabla de verdad es el patrón de residuos nulos de `N_F^+` módulo los primos del universo. Construye una sombra modular polinómica `g^{E_F}` del perfil de violaciones, calculable módulo `L` en tiempo polinómico mediante sumas sobre subcubos, sin materializar la tabla. En el peor caso, la reconstrucción exacta exige un grupo exponencial; con módulos pequeños la sombra es solo un checksum. Identifica el obstáculo estructural: `N_F^+ = rad(M_F)` y la reducción modular no conmuta con el radical, de modo que `M_F mod 5` no determina el soporte. No presenta una reducción polinómica a FACT ni una separación de complejidad.
+
+The paper studies what information about the complete Boolean function can be recovered by means of modular arithmetic and arithmetic functions. It obtains exact identities: `#SAT(F) = ω(N_F^-) = log₂ τ(N_F^-)` and `μ(N_F^-) = (−1)^{#SAT(F)}`, which express the model count and parity; moreover, the truth table is the pattern of zero residues of `N_F^+` modulo the primes of the universe. It constructs a polynomial modular shadow `g^{E_F}` of the violation profile, computable modulo `L` in polynomial time by sums over subcubes, without materializing the table. In the worst case, exact reconstruction requires an exponential group; with small moduli the shadow is only a checksum. It identifies the structural obstruction: `N_F^+ = rad(M_F)` and modular reduction does not commute with the radical, so that `M_F mod 5` does not determine the support. It does not present a polynomial reduction to FACT or a complexity separation.
+
+**Estado.** Manuscrito en proceso, sin revisión de pares estricta. Se publica para discusión.
+
+**Status.** Working manuscript, without strict peer review. Published for discussion.
+
 ### Normalización certificada de fórmulas booleanas
 **Certified Normalization of Boolean Formulas**
 
@@ -235,9 +254,9 @@ Thirteen documents have certified peer review. The full report, including verdic
 
 *El conocimiento finito es SAT* and its English edition have undergone strict peer review. Reader review remains open, and observations can be reported in [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
 
-Los manuscritos sobre consultas a la Ecuación SAT, complejidad de representaciones, simetría y compresión, normalización certificada, la reducción exacta de SAT a la factorización y su anexo sobre la codificación de la función booleana completa siguen en curso y no forman parte de ese corpus. El resto de las obras del autor, como el volumen compilado y los ejercicios resueltos, sigue en revisión.
+Los manuscritos sobre consultas a la Ecuación SAT, complejidad de representaciones, simetría y compresión, normalización certificada, la reducción exacta de SAT a la factorización, su anexo sobre la codificación de la función booleana completa y el manuscrito sobre aritmética modular y sombras de la función booleana siguen en curso y no forman parte de ese corpus. El resto de las obras del autor, como el volumen compilado y los ejercicios resueltos, sigue en revisión.
 
-The manuscripts on queries to the SAT Equation, representation complexity, symmetry and compression, certified normalization, the exact reduction from SAT to factorization, and its appendix on the encoding of the complete Boolean function are works in progress and are not part of that corpus. The rest of the author's work, such as the compiled volume and the solved exercises, is still under review.
+The manuscripts on queries to the SAT Equation, representation complexity, symmetry and compression, certified normalization, the exact reduction from SAT to factorization, its appendix on the encoding of the complete Boolean function, and the manuscript on modular arithmetic and shadows of the Boolean function are works in progress and are not part of that corpus. The rest of the author's work, such as the compiled volume and the solved exercises, is still under review.
 
 ---
 
@@ -268,6 +287,8 @@ The manuscripts on queries to the SAT Equation, representation complexity, symme
 | `Exact_Reduction_SAT_to_Integer_Factorization.pdf` | Exact Reduction from SAT to Integer Factorization. Prime lifting, complementary primorial divisors, violation profile, MaxSAT, `NP = coNP` barrier for explicit FACT, and succinct variant. | Working manuscript |
 | `anexo_codificacion_booleana_factorizacion.pdf` | Anexo: codificación de la función booleana completa mediante factorización prima. Tabla de verdad y `#SAT` directos de `S_F`, perfil de violaciones y MaxSAT bajo `FACT ∈ FP`, y obstáculo de tamaño para una representación polinómica. | Manuscrito |
 | `Boolean_Function_Factorization_Appendix.pdf` | Appendix: Encoding the Complete Boolean Function via Prime Factorization. Truth table and `#SAT` directly from `S_F`, violation profile and MaxSAT under `FACT ∈ FP`, and size obstruction for a polynomial representation. | Working manuscript |
+| `aritmetica_modular_funcion_booleana.pdf` | Aritmética modular y sombras de la función booleana. Identidades con `ω`, `τ` y `μ`, sombra modular polinómica del perfil, límites de reconstrucción y obstáculo del radical. | Manuscrito |
+| `Modular_Arithmetic_Boolean_Function_Shadows.pdf` | Modular Arithmetic and Shadows of the Boolean Function. Identities with `ω`, `τ`, and `μ`, a polynomial modular shadow of the profile, reconstruction limits, and the radical obstruction. | Working manuscript |
 | `Normalizacion_Certificada_P_vs_NP.pdf` | Normalización certificada de fórmulas booleanas. Transiciones con certificados, límite de paridad para CNF planas y normalizador híbrido; programa de investigación, no prueba de `P = NP`. | Manuscrito |
 | `Certified_Normalization_P_vs_NP.pdf` | Certified Normalization of Boolean Formulas. Certified transitions, parity limitation for flat CNFs, and a hybrid normalizer; a research program, not a proof of `P = NP`. | Working manuscript |
 | `Simetria_Rango_Compresion_Soluciones.pdf` | Simetría, rango y compresión de soluciones. Cociente por simetrías, HAMPATH como intersección órbita–subcubo, rango del tensor, cografos, álgebra de firmas y codificaciones. | Manuscrito |
@@ -293,9 +314,9 @@ The audit of the thirteen certified documents is in [`PEER_REVIEW.md`](PEER_REVI
 
 *El conocimiento finito es SAT* and its English edition have undergone strict peer review. Reader review remains open: any observation can be reported in [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
 
-Las publicaciones de trabajo quedan fuera de esa auditoría. El artículo sobre consultas solo cuenta con una revisión simple; la nota sobre complejidad de representaciones es un manuscrito de trabajo; el manuscrito sobre simetría, rango y compresión tiene dos revisiones adversariales internas y correcciones, pero no ha pasado una revisión de pares estricta ni forma parte del corpus certificado; el manuscrito sobre normalización certificada tampoco ha pasado una revisión de pares estricta; y el manuscrito sobre la reducción exacta de SAT a la factorización y su anexo tampoco la han pasado. Todos se publican para discusión.
+Las publicaciones de trabajo quedan fuera de esa auditoría. El artículo sobre consultas solo cuenta con una revisión simple; la nota sobre complejidad de representaciones es un manuscrito de trabajo; el manuscrito sobre simetría, rango y compresión tiene dos revisiones adversariales internas y correcciones, pero no ha pasado una revisión de pares estricta ni forma parte del corpus certificado; el manuscrito sobre normalización certificada tampoco ha pasado una revisión de pares estricta; y el manuscrito sobre la reducción exacta de SAT a la factorización y su anexo tampoco la han pasado. El manuscrito sobre aritmética modular y sombras de la función booleana tampoco ha pasado una revisión de pares estricta. Todos se publican para discusión.
 
-The work-in-progress publications are outside that audit. The paper on queries has only had a simple review; the note on representation complexity is a working manuscript; the manuscript on symmetry, rank, and compression has two internal adversarial reviews and corrections, but it has not undergone strict peer review and is not part of the certified corpus; the certified-normalization manuscript has not undergone strict peer review either; and the manuscript on the exact reduction from SAT to factorization and its appendix have not either. All are published for discussion.
+The work-in-progress publications are outside that audit. The paper on queries has only had a simple review; the note on representation complexity is a working manuscript; the manuscript on symmetry, rank, and compression has two internal adversarial reviews and corrections, but it has not undergone strict peer review and is not part of the certified corpus; the certified-normalization manuscript has not undergone strict peer review either; and the manuscript on the exact reduction from SAT to factorization and its appendix have not either. The manuscript on modular arithmetic and shadows of the Boolean function has not undergone strict peer review either. All are published for discussion.
 
 ---
 

@@ -1,9 +1,9 @@
 # Obras Completas — Oscar Riveros
 ## Complete Works — Oscar Riveros
 
-Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo, un anexo y un documento de líneas de investigación sugeridas y abiertas al público, cada uno en español e inglés. El aviso del autor y la licencia están incluidos.
+Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo, un anexo y un documento de líneas de investigación sugeridas y abiertas al público, cada uno en español e inglés. Se añaden dos herramientas de referencia: `cnf_prima.py`, que implementa la reducción SAT → FACT, y `generador_cnf.py`, que genera instancias CNF aleatorias para probarla. El aviso del autor y la licencia están incluidos.
 
-This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts, an appendix, and a document of suggested research lines open to the public, each in Spanish and English. The author's disclaimer and the license are included.
+This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts, an appendix, and a document of suggested research lines open to the public, each in Spanish and English. In addition, the repository provides two reference tools: `cnf_prima.py`, which implements the SAT → FACT reduction, and `generador_cnf.py`, which generates random CNF instances for testing. The author's disclaimer and the license are included.
 
 ---
 
@@ -267,6 +267,47 @@ The document proposes three suggested research lines that arise from the prime l
 
 ---
 
+## Herramientas / Tools
+
+Dos herramientas de referencia acompañan la línea SAT → factorización. Se publican como código fuente para reproducir la construcción y probarla; no sustituyen la prueba matemática.
+
+Two reference tools accompany the SAT → FACT line. They are published as source code to reproduce and test the construction; they do not replace the mathematical proof.
+
+### `cnf_prima.py` — implementación de la reducción SAT → FACT
+**`cnf_prima.py` — SAT → FACT reduction implementation**
+
+Implementa la elevación prima del artículo principal para una CNF en DIMACS: calcula `N_F^+`, `N_F^-`, `M_F` y `P_n`; enumera la factorización de `N_F^+` (asignaciones falsificantes) y de `N_F^-` (satisfacientes); obtiene el perfil `v_F`, la distribución, `#SAT`, `τ`, `μ`, `MinUNSAT` y el óptimo de MaxSAT no ponderado; y decodifica un testigo. Con `--verify` comprueba las identidades por evaluación directa; con `--json` emite un informe exacto. No factoriza enteros arbitrarios: construye y verifica la representación prima a partir de la fórmula. `--max-vars` es una cota de recursos de la implementación, no del método.
+
+Implements the prime lifting of the main paper for a DIMACS CNF: computes `N_F^+`, `N_F^-`, `M_F`, and `P_n`; enumerates the factorization of `N_F^+` (falsifying assignments) and of `N_F^-` (satisfying assignments); obtains the profile `v_F`, the distribution, `#SAT`, `τ`, `μ`, `MinUNSAT`, and the unweighted MaxSAT optimum; and decodes a witness. With `--verify` it checks the identities by direct evaluation; with `--json` it emits an exact report. It does not factor arbitrary integers: it constructs and verifies the prime representation from the formula. `--max-vars` is a resource bound of the implementation, not of the method.
+
+Uso / Usage:
+
+```bash
+python cnf_prima.py instancia.cnf --verify
+python cnf_prima.py instancia.cnf --json
+python cnf_prima.py --selftest
+```
+
+### `generador_cnf.py` — generador aleatorio de instancias CNF
+**`generador_cnf.py` — random CNF instance generator**
+
+Genera instancias CNF aleatorias en formato DIMACS con semilla reproducible: ancho fijo o variable, literales sobre variables distintas, `--planted-model`/`--model` para garantizar satisfacibilidad, `--unique` para evitar duplicados, y `--with-tautology`/`--with-empty-clause` para casos forzados. `--stats` resume la instancia sin contaminar el DIMACS. Es la herramienta de prueba para `cnf_prima.py`.
+
+Generates random CNF instances in DIMACS format with a reproducible seed: fixed or variable width, literals over distinct variables, `--planted-model`/`--model` to guarantee satisfiability, `--unique` to avoid duplicates, and `--with-tautology`/`--with-empty-clause` for forced cases. `--stats` summarizes the instance without contaminating the DIMACS. It is the testing tool for `cnf_prima.py`.
+
+Uso / Usage:
+
+```bash
+python generador_cnf.py --n 8 --m 20 --width 3 --planted-model --seed 7 --output instancia.cnf --stats
+python generador_cnf.py --selftest
+```
+
+Ambas herramientas incluyen `--selftest`. La versión actual pasa 8/8 casos del generador y 11/11 de la representación prima.
+
+Both tools include `--selftest`. The current version passes 8/8 generator cases and 11/11 prime-representation cases.
+
+---
+
 ## Estado del repositorio / Repository status
 
 Trece documentos tienen revisión por pares certificada. El informe completo, con veredictos, hallazgos y correcciones, está en [`PEER_REVIEW.md`](PEER_REVIEW.md).
@@ -289,7 +330,7 @@ The document of suggested research lines, open to the public, is published for d
 
 ## Contenido / Contents
 
-*Certificado* = auditado en `PEER_REVIEW.md`; *Revisión estricta* / *Strict review* = revisado por pares, con revisión abierta del lector; *Manuscrito* / *Working manuscript* = en proceso, sin revisión estricta; *Líneas de investigación* / *Research lines* = propuestas sugeridas y abiertas al público, sin revisión estricta.
+*Certificado* = auditado en `PEER_REVIEW.md`; *Revisión estricta* / *Strict review* = revisado por pares, con revisión abierta del lector; *Manuscrito* / *Working manuscript* = en proceso, sin revisión estricta; *Líneas de investigación* / *Research lines* = propuestas sugeridas y abiertas al público, sin revisión estricta; *Herramienta* / *Tool* = implementación de referencia o generador de instancias.
 
 | Archivo / File | Contenido / Contents | Estado / Status |
 |----------------|----------------------|-----------------|
@@ -327,6 +368,8 @@ The document of suggested research lines, open to the public, is published for d
 | `Compressed_Queries_on_the_SAT_Equation.pdf` | Compressed Queries on the SAT Equation. Final English edition of the working paper. | Working manuscript |
 | `Complejidad_Representaciones_Ecuacion_SAT.pdf` | Complejidad de representaciones para la Ecuación SAT. Paisaje de DSOP, ADSOP, ZDD y Fourier, composición por regiones, cotas por puertas traseras y treewidth, y corrección del bucle CEGAR. | Manuscrito |
 | `Representation_Complexity_SAT_Equation.pdf` | Representation Complexity of the SAT Equation. Landscape of DSOP, ADSOP, ZDD, and Fourier, region composition, backdoor and treewidth bounds, and the CEGAR loop correction. | Working manuscript |
+| `cnf_prima.py` | Implementación de la reducción SAT → FACT: elevación prima, factorizaciones de `N_F^+` y `N_F^-`, perfil de violaciones, `#SAT`, MinUNSAT y MaxSAT, testigo y verificación. | Herramienta |
+| `generador_cnf.py` | Generador aleatorio de instancias CNF en DIMACS: semilla reproducible, anchos, modelo plantado, cláusulas únicas, tautologías y cláusula vacía. | Herramienta |
 | `PEER_REVIEW.md` | Revisión matemática por pares de los trece documentos certificados / Mathematical peer review of the thirteen certified documents. | Informe |
 | `DISCLAMER.md` | Aviso del autor, alcance, asistencia de IA y perspectiva sobre la IA y la investigación / Author's disclaimer, scope, AI assistance, and perspective on AI and research. | Aviso |
 | `LICENSE.txt` | Licencia / License. | Legal |

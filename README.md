@@ -1,9 +1,9 @@
 # Obras Completas — Oscar Riveros
 ## Complete Works — Oscar Riveros
 
-Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo, un anexo y un documento de líneas de investigación sugeridas y abiertas al público, cada uno en español e inglés. Se añaden dos herramientas de referencia: `cnf_prima.py`, que implementa la reducción SAT → FACT, y `generador_cnf.py`, que genera instancias CNF aleatorias para probarla. El aviso del autor y la licencia están incluidos.
+Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo, un anexo y un documento de líneas de investigación sugeridas y abiertas al público, cada uno en español e inglés. Se añaden tres herramientas de referencia: `cnf_prima.py`, que implementa la reducción SAT → FACT; `generador_cnf.py`, que genera instancias CNF aleatorias para probarla; y `hess_sat.py`, un solver experimental de tiempo polinomial de 3-SAT sobre una linearización MAX-LIN3 basado en el algoritmo HESS de Riveros. El aviso del autor y la licencia están incluidos.
 
-This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts, an appendix, and a document of suggested research lines open to the public, each in Spanish and English. In addition, the repository provides two reference tools: `cnf_prima.py`, which implements the SAT → FACT reduction, and `generador_cnf.py`, which generates random CNF instances for testing. The author's disclaimer and the license are included.
+This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts, an appendix, and a document of suggested research lines open to the public, each in Spanish and English. In addition, the repository provides three reference tools: `cnf_prima.py`, which implements the SAT → FACT reduction; `generador_cnf.py`, which generates random CNF instances for testing; and `hess_sat.py`, an experimental polynomial-time 3-SAT solver over a MAX-LIN3 linearization based on Riveros's HESS algorithm. The author's disclaimer and the license are included.
 
 ---
 
@@ -269,9 +269,9 @@ The document proposes three suggested research lines that arise from the prime l
 
 ## Herramientas / Tools
 
-Dos herramientas de referencia acompañan la línea SAT → factorización. Se publican como código fuente para reproducir la construcción y probarla; no sustituyen la prueba matemática.
+Tres herramientas de referencia acompañan el repositorio. Se publican como código fuente para reproducir las construcciones y probarlas; no sustituyen la prueba matemática.
 
-Two reference tools accompany the SAT → FACT line. They are published as source code to reproduce and test the construction; they do not replace the mathematical proof.
+Three reference tools accompany the repository. They are published as source code to reproduce and test the constructions; they do not replace the mathematical proof.
 
 ### `cnf_prima.py` — implementación de la reducción SAT → FACT
 **`cnf_prima.py` — SAT → FACT reduction implementation**
@@ -302,9 +302,25 @@ python generador_cnf.py --n 8 --m 20 --width 3 --planted-model --seed 7 --output
 python generador_cnf.py --selftest
 ```
 
-Ambas herramientas incluyen `--selftest`. La versión actual pasa 8/8 casos del generador y 11/11 de la representación prima.
+### `hess_sat.py` — solver experimental de 3-SAT sobre MAX-LIN3
+**`hess_sat.py` — experimental 3-SAT solver over MAX-LIN3**
 
-Both tools include `--selftest`. The current version passes 8/8 generator cases and 11/11 prime-representation cases.
+Implementa un solver experimental de 3-SAT: normaliza la CNF, aplica la transformación de Fourier de Max-3SAT a MAX-LIN2, ejecuta el motor HESS de Riveros con peinado y reparación sobre la CNF original, y verifica todo modelo contra la CNF antes de declararlo. Emite salida DIMACS: `c VERIFIED` seguido de `s SATISFIABLE` y la línea `v` cuando encuentra un modelo verificado, `s UNSATISFIABLE` solo para insatisfacibilidad trivial demostrada, y `s UNKNOWN` en otro caso. Usa los códigos de salida 10/20/0 de las competiciones SAT; `--stats` escribe las estadísticas por stderr.
+
+Implements an experimental 3-SAT solver: it normalizes the CNF, applies the Fourier transform from Max-3SAT to MAX-LIN2, runs Riveros's HESS engine with polishing and repair over the original CNF, and verifies every model against the CNF before declaring it. It emits DIMACS output: `c VERIFIED` followed by `s SATISFIABLE` and the `v` line when it finds a verified model, `s UNSATISFIABLE` only for proven trivial unsatisfiability, and `s UNKNOWN` otherwise. It uses the SAT-competition exit codes 10/20/0; `--stats` writes statistics to stderr.
+
+Uso / Usage:
+
+```bash
+python hess_sat.py instancia.cnf
+python hess_sat.py instancia.cnf --all --stats
+python hess_sat.py instancia.cnf --config single
+python hess_sat.py --selftest
+```
+
+Las tres herramientas incluyen `--selftest`. La versión actual pasa 3/3 casos de HESS-SAT, 8/8 del generador y 11/11 de la representación prima.
+
+All three tools include `--selftest`. The current version passes 3/3 HESS-SAT cases, 8/8 generator cases, and 11/11 prime-representation cases.
 
 ---
 

@@ -362,9 +362,8 @@ def hess_maxlin(
     hes_best = initial
     hes_bits = global_bits[:]
     if variant == "classic":
-        glb = initial + 1
-        top = glb
-        glb = top + 1
+        glb = initial
+        top = initial
     else:
         glb = math.inf
         top = math.inf
@@ -1010,7 +1009,6 @@ def main(argv: list[str] | None = None) -> int:
         print("s UNSATISFIABLE")
         return 20
     print("s UNKNOWN")
-    print(dimacs_model(result.assignment))
     return 0
 
 

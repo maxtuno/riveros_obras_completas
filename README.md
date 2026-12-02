@@ -1,9 +1,9 @@
 # Obras Completas — Oscar Riveros
 ## Complete Works — Oscar Riveros
 
-Este repositorio reúne la obra matemática de Oscar Riveros. Trece documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo, un anexo y un documento de líneas de investigación sugeridas y abiertas al público, cada uno en español e inglés. Se añaden tres herramientas de referencia: `cnf_prima.py`, que implementa la reducción SAT → FACT; `generador_cnf.py`, que genera instancias CNF aleatorias para probarla; y `hess_sat.py`, un solver experimental de tiempo polinomial de 3-SAT sobre una linearización MAX-LIN3 basado en el algoritmo HESS de Riveros. El aviso del autor y la licencia están incluidos.
+Este repositorio reúne la obra matemática de Oscar Riveros. Catorce documentos están auditados en `PEER_REVIEW.md` y dos documentos nuevos tienen revisión de pares estricta, con revisión abierta del lector. También incluye seis manuscritos de trabajo, un anexo y un documento de líneas de investigación sugeridas y abiertas al público, cada uno en español e inglés. Se añaden tres herramientas de referencia: `cnf_prima.py`, que implementa la reducción SAT → FACT; `generador_cnf.py`, que genera instancias CNF aleatorias para probarla; y `hess_sat.py`, un solver experimental de tiempo polinomial de 3-SAT sobre una linearización MAX-LIN3 basado en el algoritmo HESS de Riveros. El aviso del autor y la licencia están incluidos.
 
-This repository collects Oscar Riveros's mathematical work. Thirteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts, an appendix, and a document of suggested research lines open to the public, each in Spanish and English. In addition, the repository provides three reference tools: `cnf_prima.py`, which implements the SAT → FACT reduction; `generador_cnf.py`, which generates random CNF instances for testing; and `hess_sat.py`, an experimental polynomial-time 3-SAT solver over a MAX-LIN3 linearization based on Riveros's HESS algorithm. The author's disclaimer and the license are included.
+This repository collects Oscar Riveros's mathematical work. Fourteen documents are audited in `PEER_REVIEW.md`, and two new documents have undergone strict peer review, with open reader review. It also includes six working manuscripts, an appendix, and a document of suggested research lines open to the public, each in Spanish and English. In addition, the repository provides three reference tools: `cnf_prima.py`, which implements the SAT → FACT reduction; `generador_cnf.py`, which generates random CNF instances for testing; and `hess_sat.py`, an experimental polynomial-time 3-SAT solver over a MAX-LIN3 linearization based on Riveros's HESS algorithm. The author's disclaimer and the license are included.
 
 ---
 
@@ -326,9 +326,9 @@ All three tools include `--selftest`. The current version passes 3/3 HESS-SAT ca
 
 ## Estado del repositorio / Repository status
 
-Trece documentos tienen revisión por pares certificada. El informe completo, con veredictos, hallazgos y correcciones, está en [`PEER_REVIEW.md`](PEER_REVIEW.md).
+Catorce documentos tienen revisión por pares certificada. El informe completo, con veredictos, hallazgos y correcciones, está en [`PEER_REVIEW.md`](PEER_REVIEW.md).
 
-Thirteen documents have certified peer review. The full report, including verdicts, findings, and corrections, is in [`PEER_REVIEW.md`](PEER_REVIEW.md).
+Fourteen documents have certified peer review. The full report, including verdicts, findings, and corrections, is in [`PEER_REVIEW.md`](PEER_REVIEW.md).
 
 *El conocimiento finito es SAT* y su edición inglesa tienen revisión de pares estricta. La revisión por parte del lector queda abierta y las observaciones pueden reportarse en [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
 
@@ -365,6 +365,8 @@ The document of suggested research lines, open to the public, is published for d
 | `Conexiones_SAT_Equation_COVERTRACE_ES.pdf` | Conexiones entre el Teorema de la Ecuación SAT y COVERTRACE-SAT. Nota unificadora: `popcnt(S(F)) = \|U(F)\| = Σ vol(u)`, dualidad acarreo–disyunción y caso paridad/Thue–Morse. | Certificado |
 | `Epistemic_Closure_Net - Riveros.pdf` | Epistemic Closure Nets. Red tipada, holonomía, cociclos, bancos finitos, nodos P1–P5 y artefacto P1★. | Certificado |
 | `Physical_Observer_Geometry_LaTeX_v2.pdf` | Physical Observer Geometry. Holonomía de protocolo, orden por no-clausura, obstrucciones espectrales y reducción Yang–Mills condicional. | Certificado |
+| `HESS.pdf` | HESS: linealización de Fourier y búsqueda local con certificación de modelos para 3-SAT y MAX-3-SAT. Especificación formal, identidad de Fourier, reglas de aceptación, sonoridad, terminación y cota de trabajo. | Certificado |
+| `HESS_EN.pdf` | HESS: Fourier Linearization and Local Search with Model Certification for 3-SAT and MAX-3-SAT. Formal specification, Fourier identity, acceptance rules, soundness, termination, and work bound. | Certified |
 | `Conocimiento_Finito_es_SAT.pdf` | El conocimiento finito es SAT. Planificación, certificados, traza del verificador, caracterización exacta de RE y horizonte de uniformidad. | Revisión estricta |
 | `Finite_Knowledge_is_SAT.pdf` | Finite Knowledge is SAT. Planning, certificates, verifier traces, exact RE characterization, and the horizon of uniformity. | Strict review |
 | `reduccion_sat_factorizacion.pdf` | Reducción exacta de SAT a la factorización de enteros. Elevación prima, divisores complementarios del primorial, perfil de violaciones, MaxSAT, barrera `NP = coNP` para FACT explícito y variante succincta. | Manuscrito |
@@ -386,7 +388,7 @@ The document of suggested research lines, open to the public, is published for d
 | `Representation_Complexity_SAT_Equation.pdf` | Representation Complexity of the SAT Equation. Landscape of DSOP, ADSOP, ZDD, and Fourier, region composition, backdoor and treewidth bounds, and the CEGAR loop correction. | Working manuscript |
 | `cnf_prima.py` | Implementación de la reducción SAT → FACT: elevación prima, factorizaciones de `N_F^+` y `N_F^-`, perfil de violaciones, `#SAT`, MinUNSAT y MaxSAT, testigo y verificación. | Herramienta |
 | `generador_cnf.py` | Generador aleatorio de instancias CNF en DIMACS: semilla reproducible, anchos, modelo plantado, cláusulas únicas, tautologías y cláusula vacía. | Herramienta |
-| `PEER_REVIEW.md` | Revisión matemática por pares de los trece documentos certificados / Mathematical peer review of the thirteen certified documents. | Informe |
+| `PEER_REVIEW.md` | Revisión matemática por pares de los catorce documentos certificados / Mathematical peer review of the fourteen certified documents. | Informe |
 | `DISCLAMER.md` | Aviso del autor, alcance, asistencia de IA y perspectiva sobre la IA y la investigación / Author's disclaimer, scope, AI assistance, and perspective on AI and research. | Aviso |
 | `LICENSE.txt` | Licencia / License. | Legal |
 
@@ -394,9 +396,9 @@ The document of suggested research lines, open to the public, is published for d
 
 ## Revisión por pares / Peer review
 
-La auditoría de los trece documentos certificados está en [`PEER_REVIEW.md`](PEER_REVIEW.md). Se revisó cada teorema, definición y prueba, con verificación numérica o simbólica independiente y auditorías adversariales cuando hacía falta.
+La auditoría de los catorce documentos certificados está en [`PEER_REVIEW.md`](PEER_REVIEW.md). Se revisó cada teorema, definición y prueba, con verificación numérica o simbólica independiente y auditorías adversariales cuando hacía falta.
 
-The audit of the thirteen certified documents is in [`PEER_REVIEW.md`](PEER_REVIEW.md). Every theorem, definition, and proof was reviewed, with independent numerical or symbolic verification and adversarial audits where needed.
+The audit of the fourteen certified documents is in [`PEER_REVIEW.md`](PEER_REVIEW.md). Every theorem, definition, and proof was reviewed, with independent numerical or symbolic verification and adversarial audits where needed.
 
 *El conocimiento finito es SAT* y su edición inglesa tienen revisión de pares estricta. La revisión por parte del lector queda abierta: cualquier observación puede reportarse en [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
 

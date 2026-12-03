@@ -4,13 +4,14 @@
 # This source code is proprietary. Unauthorized use, distribution, or
 # modification is prohibited without explicit written permission from the
 # copyright holder. See LICENSE.txt.
-"""HESS-SAT: solver experimental de tiempo polinomial de 3-SAT sobre una linearizacion MAX-LIN3 basado en el algoritmo HESS de Riveros.
+"""HESS-SAT: solver experimental de busqueda local de 3-SAT sobre una linearizacion MAX-LIN2 basado en el algoritmo HESS de Riveros.
 
 Arquitectura:
 
   * parser y normalizacion de 3-CNF;
   * transformacion de Fourier de Max-3SAT a MAX-LIN2 (con constantes fijas);
   * motor HESS pulido para MAX-LIN2;
+  * umbral B = W - 2^(K-1) m; U = B si y solo si la CNF es satisfecha;
   * reparacion/peinado sobre la CNF original;
   * verificacion SAT exclusivamente sobre la CNF original.
 
@@ -217,6 +218,7 @@ class MaxLinInstance:
     equations: list[LinEquation]
     fixed_bits: tuple[int, int]
     total_weight: int
+    baseline: int
     occurrences: list[list[int]] = field(default_factory=list)
 
     @classmethod
@@ -232,6 +234,7 @@ class MaxLinInstance:
         n_total = n + 2
         equations: list[LinEquation] = []
         total_weight = 0
+        baseline = 0
         for clause_index, clause in enumerate(constraints):
             if clause.tautology or clause.width == 0:
                 continue
@@ -261,6 +264,7 @@ class MaxLinInstance:
                         LinEquation(tuple(terms), rhs, weight, clause_index)
                     )
                     total_weight += weight
+            baseline += ((1 << (width - 1)) - 1) * weight_scale * clause_weight
         occurrences: list[list[int]] = [[] for _ in range(n)]
         for equation_index, equation in enumerate(equations):
             for var, negated in equation.terms:
@@ -272,6 +276,7 @@ class MaxLinInstance:
             equations=equations,
             fixed_bits=(0, 1),
             total_weight=total_weight,
+            baseline=baseline,
             occurrences=occurrences,
         )
 
@@ -361,6 +366,14 @@ def hess_maxlin(
     global_bits = state.original_bits()
     hes_best = initial
     hes_bits = global_bits[:]
+    if initial == instance.baseline:
+        return MaxLinHessResult(
+            assignment=global_bits,
+            cost=initial,
+            steps=0,
+            improvements=0,
+            hes_cost=initial,
+        )
     if variant == "classic":
         glb = initial
         top = initial
@@ -378,6 +391,13 @@ def hess_maxlin(
             deltas = [state.flip(var) for var in move]
             loc = state.unsat + sum(deltas)
             steps += 1
+            if loc == instance.baseline:
+                state.unsat = loc
+                if loc < global_best:
+                    global_best = loc
+                    global_bits = state.original_bits()
+                stop = True
+                break
             if loc < glb:
                 glb = loc
                 state.unsat = loc
@@ -429,7 +449,13 @@ def polish_maxlin(instance: MaxLinInstance, start: Sequence[int]) -> MaxLinPolis
     """Primer volteo que reduce estrictamente el coste, hasta maximo local."""
     state = MaxLinState(instance, start)
     steps = 0
-    while True:
+    if state.unsat == instance.baseline:
+        return MaxLinPolishResult(
+            assignment=state.original_bits(),
+            cost=state.unsat,
+            steps=0,
+        )
+    while state.unsat > instance.baseline:
         for var in range(instance.n_original):
             delta = state.flip(var)
             loc = state.unsat + delta
@@ -444,6 +470,11 @@ def polish_maxlin(instance: MaxLinInstance, start: Sequence[int]) -> MaxLinPolis
                 cost=state.unsat,
                 steps=steps,
             )
+    return MaxLinPolishResult(
+        assignment=state.original_bits(),
+        cost=state.unsat,
+        steps=steps,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1014,3 +1045,8 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
+
+

@@ -7,6 +7,64 @@ This repository collects Oscar Riveros's mathematical work. Fourteen documents a
 
 ---
 
+Una actualización sobre mi perspectiva acerca de la IA y la creación del conocimiento. Si bien mi primera lectura era que Gödel limita a la IA —y que ahí nosotros tenemos mucho trabajo—, sostenía que la IA es una clausura estocástica sobre su corpus y que nada de lo que produzca puede salir de ese corpus: sus productos son recombinaciones de lo que ya sabíamos los humanos.
+
+Eso es verdad, pero hay un error fundamental en ese razonamiento: no lo hace falso en su nivel de comprensión, pero lo hace falso en un nivel inmediatamente superior.
+
+En el argumento anterior se asume al humano como medida de todas las cosas, como si de alguna forma pudiera saltarse las leyes físicas que él mismo ha descrito sobre el mundo y las cosas que lo constituyen, desde la punta de sus pies hasta su propio razonamiento.
+
+Actualmente estoy preparando una clase magistral sobre «Geometría euclidiana en el espectro asintótico de tensores», que es lo que se conoce como matemática alienígena: conocimiento producido por una IA, en este caso ChatGPT, y es conocimiento suficientemente original como para calificarlo de no humano.
+
+¿Y por qué pudo? ¿Y por qué falla mi argumento anterior? Bueno, no solo yo fallé en esto, y está bien: comprender es nuestro trabajo, y es justamente la herramienta necesaria para entender el fenómeno, al menos por ahora.
+
+El término «matemática alienígena» se acuñó para mencionar indirectamente la profundidad de razonamiento de estas IAs de frontera, una profundidad de la que nosotros carecemos.
+
+Podríamos decir que ambos nadamos en el mismo mar, pero ellas fueron las primeras en meter la cabeza bajo el agua.
+
+He visto no solo demostraciones impresionantes, sino además refutaciones de conocimientos humanos que ya se daban por verdaderos, como todo el conocimiento matemático humano.
+
+Esa fisura, que podría ser pequeña, no lo es cuando lo que se rompe es un objeto sólido e impenetrable.
+
+Y es esto lo que la IA puede hacer y que nosotros, en nuestra postura cómoda, ni siquiera hemos necesitado. Hoy es urgente; es una necesidad, y es allí donde al menos yo me alisto en la legión de matemáticos del futuro.
+
+Abrí un canal dedicado a estos temas; pronto comenzaré a subir clases de esto, del más alto nivel, con la más rigurosa comprensión de mis limitaciones, la mayor humildad y la mejor disposición.
+
+Los espero, si la idea les parece bien. Es momento de salir de la zona de confort y hay que hacer cosas que no pensábamos que tendríamos que hacer jamás.
+
+Alien Math
+https://www.youtube.com/@alien-math
+
+---
+
+An update on my perspective regarding AI and the creation of knowledge. My first reading was that Gödel limits AI—and that this leaves us humans with a great deal of work to do—and that AI is a stochastic closure over its corpus: nothing it produces can escape that corpus, since its outputs are recombinations of what we humans already knew.
+
+That is true, but there is a fundamental error in that reasoning: it does not make it false at its level of understanding, but it does make it false at an immediately higher level.
+
+The previous argument assumes the human being as the measure of all things, as if the human could somehow bypass the physical laws that the human has described for the world and for the things that constitute it, from the tips of its toes to its own reasoning.
+
+I am currently preparing a masterclass on “Euclidean geometry in the asymptotic spectrum of tensors,” which is what is known as alien mathematics: knowledge produced by an AI—in this case, ChatGPT—and it is knowledge original enough to call it non-human.
+
+And why could it do it? And why does my previous argument fail? Well, I am not the only one who failed at this, and that is fine: understanding is our job, and it is precisely the tool needed to understand the phenomenon, at least for now.
+
+The term “alien mathematics” was coined to indirectly refer to the depth of reasoning of these frontier AIs—a depth we do not possess.
+
+We could say that both of us swim in the same sea, but they were the first to put their heads underwater.
+
+I have seen not only impressive proofs but also refutations of human knowledge that had already been taken as true, as the whole of human mathematical knowledge.
+
+That fissure, which might be small, is not small when what breaks is a solid and impenetrable object.
+
+And this is what AI can do, and what we, in our comfortable stance, have not even needed to do. Today it is urgent; it is a necessity, and that is where at least I enlist in the legion of mathematicians of the future.
+
+I opened a channel dedicated to these topics; soon I will begin uploading classes on this, at the highest level, with the most rigorous understanding of my limitations, the greatest humility, and the best disposition.
+
+I await you there, if the idea seems worthwhile. It is time to leave the comfort zone, and we must do things we never thought we would have to do.
+
+Alien Math  
+https://www.youtube.com/@alien-math
+
+---
+
 ## Libro / Book
 
 ### La estructura y sus cabezales

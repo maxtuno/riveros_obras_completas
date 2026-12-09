@@ -33,6 +33,8 @@ He abierto un canal dedicado a estos temas; pronto comenzaré a subir clases sob
 
 Los espero, si la idea les parece bien. Es momento de salir de la zona de confort y hay que hacer cosas que nunca pensamos que tendríamos que hacer.
 
+La clase magistral está publicada como libro: [Geometría euclidiana en el espectro asintótico de tensores](Geometr%C3%ADa%20euclidiana%20en%20el%20espectro%20asint%C3%B3tico%20de%20tensores.pdf), Clase magistral I: La ley del ancho medio. Lo acompaña [La red logística de los tensores](La%20red%20log%C3%ADstica%20de%20los%20tensores.pdf), un volumen conceptual con analogías logísticas pensado para lectores que no tienen la madurez matemática del libro principal. Son dos formas de comprensión: pueden leerse por separado o complementarse.
+
 Alien Math
 https://www.youtube.com/@alien-math
 
@@ -63,6 +65,8 @@ And this is what AI can see and what we, in our comfortable position, have not e
 I have opened a channel dedicated to these topics; soon I will begin uploading classes on this, at the highest level, with the most rigorous awareness of my limitations, the greatest humility, and the best disposition.
 
 I await you, if the idea seems good to you. It is time to leave the comfort zone, and we must do things we never thought we would have to do.
+
+The master class is published as a book: [Geometría euclidiana en el espectro asintótico de tensores](Geometr%C3%ADa%20euclidiana%20en%20el%20espectro%20asint%C3%B3tico%20de%20tensores.pdf) (in Spanish), Master Class I: The Law of the Mean Width. It is accompanied by [La red logística de los tensores](La%20red%20log%C3%ADstica%20de%20los%20tensores.pdf) (in Spanish), a conceptual volume built on logistics analogies for readers who do not have the mathematical maturity required by the main book. They are two forms of understanding: they can be read separately or as complements.
 
 Alien Math
 https://www.youtube.com/@alien-math
@@ -144,6 +148,36 @@ Across nine chapters and two appendices, Riveros addresses formal operation, cau
 - Any reader interested in contemporary debates on truth, validation, and the decentering of the human subject.
 
 **About the author:** Oscar Riveros is a researcher and philosopher whose work focuses on the intersection of formal logic, computational complexity, and the epistemology of systems. His work seeks to provide philosophy with the discipline of distinctions necessary to think the limits of finite knowledge.
+
+### Geometría euclidiana en el espectro asintótico de tensores
+**Euclidean Geometry in the Asymptotic Spectrum of Tensors**
+
+*Clase magistral I: La ley del ancho medio*  
+*Master class I: The law of the mean width*
+
+Oscar Riveros — Diciembre de 2026.  
+December 2026.
+
+Descargar: **[español](Geometr%C3%ADa%20euclidiana%20en%20el%20espectro%20asint%C3%B3tico%20de%20tensores.pdf)**
+
+La clase magistral demuestra la ley del ancho medio: en un espacio espectral que contiene un plano euclidiano, el precio de una etiqueta binaria compartida por un conjunto finito de puntos es el ancho medio de su envolvente convexa —el semiperímetro de un triángulo, la longitud de un segmento—. La segunda mitad prueba la existencia de planos euclidianos de toda dimensión sobre todo cuerpo mediante una arquitectura de módulos verificables: exclusión de cubos, grafos de puertos, compresión de redes, enrutamiento adaptativo, permutaciones etiquetadas y un argumento diagonal. Es una reconstrucción conceptual, autocontenida y con ejercicios resueltos, basada en el manuscrito de OpenAI «Euclidean geometry in the asymptotic spectrum of tensors». No es una traducción: reorganiza la prueba y explicita sus interfaces.
+
+The master class proves the mean-width law: in a spectral space containing a Euclidean plane, the price of a binary label shared by a finite set of points is the mean width of its convex hull —the semiperimeter of a triangle, the length of a segment—. The second half proves the existence of Euclidean planes of every dimension over every field through an architecture of verifiable modules: cube exclusion, port graphs, network compression, adaptive routing, labeled permutations, and a diagonal argument. It is a self-contained conceptual reconstruction with solved exercises, based on OpenAI's manuscript “Euclidean geometry in the asymptotic spectrum of tensors.” It is not a translation: it reorganizes the proof and makes its interfaces explicit.
+
+### La red logística de los tensores
+**The Logistics Network of Tensors**
+
+*Libro conceptual de la Clase Magistral I: una guía de analogías logísticas para La ley del ancho medio*  
+*Conceptual companion to Master Class I: a guide of logistics analogies for The Law of the Mean Width*
+
+Oscar Riveros — Diciembre de 2026.  
+December 2026.
+
+Descargar: **[español](La%20red%20log%C3%ADstica%20de%20los%20tensores.pdf)**
+
+Volumen conceptual que acompaña a la clase magistral. Construye la intuición con una sola analogía sostenida —la operación de una red logística: envíos, documentos, almacenes, rutas, palés, cross-docking, aduanas y auditorías— y recorre en nueve lecciones los conceptos del libro principal. Cada lección incluye una escena cotidiana, el concepto matemático, el diccionario logística–matemática, la referencia a la sección exacta del libro principal, contrastes, un ejemplo numérico, ejercicios de comprensión con solución y una nota sobre lo que la analogía no captura. Está pensado para lectores que quieren entender los conceptos antes de enfrentar el formalismo, o que no tienen la madurez matemática para partir del libro principal; se puede leer antes, después o de forma independiente. La analogía es un mapa; el territorio es la matemática.
+
+A conceptual companion to the master class. It builds intuition through a single sustained analogy —the operation of a logistics network: shipments, documents, warehouses, routes, pallets, cross-docking, customs, and audits— and covers the concepts of the main book in nine lessons. Each lesson includes an everyday scene, the mathematical concept, a logistics–mathematics dictionary, a reference to the exact section of the main book, contrasts, a numerical example, comprehension exercises with solutions, and a note on what the analogy does not capture. It is intended for readers who want to understand the concepts before facing the formalism, or who do not have the mathematical maturity to start from the main book; it can be read before, after, or independently. The analogy is a map; the territory is mathematics.
 
 ---
 
@@ -404,11 +438,15 @@ El documento de líneas de investigación sugeridas y abiertas al público se pu
 
 The document of suggested research lines, open to the public, is published for discussion and is not part of the certified corpus.
 
+La clase magistral «Geometría euclidiana en el espectro asintótico de tensores» y su volumen conceptual «La red logística de los tensores» se publican como libros de síntesis y formación; no forman parte del corpus certificado.
+
+The master class “Geometría euclidiana en el espectro asintótico de tensores” and its conceptual companion “La red logística de los tensores” are published as synthesis and teaching books; they are not part of the certified corpus.
+
 ---
 
 ## Contenido / Contents
 
-*Certificado* = auditado en `PEER_REVIEW.md`; *Revisión estricta* / *Strict review* = revisado por pares, con revisión abierta del lector; *Manuscrito* / *Working manuscript* = en proceso, sin revisión estricta; *Líneas de investigación* / *Research lines* = propuestas sugeridas y abiertas al público, sin revisión estricta; *Herramienta* / *Tool* = implementación de referencia o generador de instancias.
+*Certificado* = auditado en `PEER_REVIEW.md`; *Revisión estricta* / *Strict review* = revisado por pares, con revisión abierta del lector; *Manuscrito* / *Working manuscript* = en proceso, sin revisión estricta; *Líneas de investigación* / *Research lines* = propuestas sugeridas y abiertas al público, sin revisión estricta; *Herramienta* / *Tool* = implementación de referencia o generador de instancias; *Libro* / *Book* = volumen de síntesis o formación, fuera del corpus certificado; *Libro conceptual* / *Conceptual book* = guía pedagógica que acompaña a un libro.
 
 | Archivo / File | Contenido / Contents | Estado / Status |
 |----------------|----------------------|-----------------|
@@ -431,6 +469,8 @@ The document of suggested research lines, open to the public, is published for d
 | `HESS_EN.pdf` | HESS: Fourier Linearization and Local Search with Model Certification for 3-SAT and MAX-3-SAT. Formal specification, Fourier identity, exact threshold `B`, geometric portfolio, soundness, termination, work bound, and an experimental study with 1000 instances. | Certified |
 | `Conocimiento_Finito_es_SAT.pdf` | El conocimiento finito es SAT. Planificación, certificados, traza del verificador, caracterización exacta de RE y horizonte de uniformidad. | Revisión estricta |
 | `Finite_Knowledge_is_SAT.pdf` | Finite Knowledge is SAT. Planning, certificates, verifier traces, exact RE characterization, and the horizon of uniformity. | Strict review |
+| `Geometría euclidiana en el espectro asintótico de tensores.pdf` | Clase magistral I: La ley del ancho medio. Precios espectrales, ancho medio, espacios CAT(0), existencia de planos espectrales y aplicaciones. | Libro |
+| `La red logística de los tensores.pdf` | Libro conceptual de la Clase Magistral I. Analogías logísticas, diccionarios, ejemplos, ejercicios y límites de la analogía. | Libro conceptual |
 | `reduccion_sat_factorizacion.pdf` | Reducción exacta de SAT a la factorización de enteros. Elevación prima, divisores complementarios del primorial, perfil de violaciones, MaxSAT, barrera `NP = coNP` para FACT explícito y variante succincta. | Manuscrito |
 | `Exact_Reduction_SAT_to_Integer_Factorization.pdf` | Exact Reduction from SAT to Integer Factorization. Prime lifting, complementary primorial divisors, violation profile, MaxSAT, `NP = coNP` barrier for explicit FACT, and succinct variant. | Working manuscript |
 | `anexo_codificacion_booleana_factorizacion.pdf` | Anexo: codificación de la función booleana completa mediante factorización prima. Tabla de verdad y `#SAT` directos de `S_F`, perfil de violaciones y MaxSAT bajo `FACT ∈ FP`, y obstáculo de tamaño para una representación polinómica. | Manuscrito |

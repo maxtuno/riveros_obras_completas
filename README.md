@@ -76,7 +76,7 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 
 | Capa / Layer | N | Contenido / Content | Estado / Status |
 |---|---|---|---|
-| Síntesis / Synthesis | 2 | *La ecuación, el primo y el ancho / The Equation, the Prime, and the Width*: mapa de relaciones, resultados, leyes $\log_2$, problemas y líneas (español e inglés) / map of relations, results, $\log_2$ laws, problems, and lines (Spanish and English) | Revisión interna (entrada 15) / Internal review (entry 15) |
+| Síntesis / Synthesis | 2 | *Un solo objeto, cinco lenguajes / One Object, Five Languages*: mapa de relaciones, resultados, leyes $\log_2$, problemas y líneas (español e inglés) / map of relations, results, $\log_2$ laws, problems, and lines (Spanish and English) | Revisión interna (entrada 15) / Internal review (entry 15) |
 | Corpus certificado / Certified corpus | 14 | Auditoría teorema por teorema en `PEER_REVIEW.md` (entradas 1–14) / Theorem-by-theorem audit in `PEER_REVIEW.md` (entries 1–14) | Certificado / Certified |
 | Revisión estricta / Strict review | 2 | *El conocimiento finito es SAT / Finite Knowledge is SAT* (ES/EN) | Revisión de pares estricta / Strict peer review |
 | Manuscritos / Manuscripts | 7 | Consultas comprimidas, complejidad de representaciones, simetría/rango, normalización certificada, reducción SAT→FACT, anexo y aritmética modular / Compressed queries, representation complexity, symmetry/rank, certified normalization, SAT→FACT reduction, appendix, and modular arithmetic | Preprints en curso / Working preprints |
@@ -177,9 +177,9 @@ Selftests actuales / Current selftests: 11/11 (prima / prime), 8/8 (generador / 
 
 ### Documento de síntesis / Synthesis document
 
-**La ecuación, el primo y el ancho — Unidad matemática de la obra** (12 pp. por edición, 12 de diciembre de 2026; español e inglés). Integra el análisis del corpus con la investigación $\log_2$: mapa de relaciones, cápsulas de los seis clústeres, once leyes parciales y totales, resultados nuevos N1–N9, tabla de puentes, problemas abiertos P1–P18 y Q1–Q5 y líneas L1–L7. [PDF español](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).
+**Un solo objeto, cinco lenguajes — Unidad matemática de la obra** (12 pp. por edición, 12 de diciembre de 2026; español e inglés). Integra el análisis del corpus con la investigación $\log_2$: mapa de relaciones, cápsulas de los seis clústeres, once leyes parciales y totales, resultados nuevos N1–N9, tabla de puentes, problemas abiertos P1–P18 y Q1–Q5 y líneas L1–L7. [PDF español](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).
 
-*The Equation, the Prime, and the Width — Mathematical Unity of the Work (12 pp. per edition, December 12, 2026; Spanish and English). It integrates the corpus analysis with the $\log_2$ investigation: map of relations, capsules for the six clusters, eleven partial and total laws, new results N1–N9, bridge table, open problems P1–P18 and Q1–Q5, and lines L1–L7. [Spanish PDF](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).*
+*One Object, Five Languages — Mathematical Unity of the Work (12 pp. per edition, December 12, 2026; Spanish and English). It integrates the corpus analysis with the $\log_2$ investigation: map of relations, capsules for the six clusters, eleven partial and total laws, new results N1–N9, bridge table, open problems P1–P18 and Q1–Q5, and lines L1–L7. [Spanish PDF](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).*
 
 ---
 

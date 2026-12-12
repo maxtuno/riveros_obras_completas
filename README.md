@@ -2,7 +2,7 @@
 ## Complete Works — Oscar Riveros
 
 **Un objeto. Cinco lenguajes. Dos elevaciones. Un puente.**  
-*One object. Five languages. Two liftings. One bridge.*
+<i>One object. Five languages. Two liftings. One bridge.</i>
 
 ---
 
@@ -10,14 +10,14 @@ Este repositorio reúne la obra matemática de Oscar Riveros (2025–2026): dos 
 
 La tesis que organiza la obra: la región prohibida $U(F)$ de una CNF es **un solo objeto** que admite **cinco lenguajes exactos** —máscara binaria, cubos disjuntos, divisor del primorial, coeficientes de Walsh y medida/volumen—, dos **elevaciones numéricas** —la binaria, tropical, y la prima, aditiva— y un **puente logarítmico** que convierte la dicotomía entre el máximo y la suma en leyes exactas: dirección, conservación de masa, simetría de divisores, disociación, separación y logaritmo graduado.
 
-*This repository collects Oscar Riveros's mathematical work (2025–2026): two programs — the Euclidean geometry of the asymptotic spectrum of tensors and knowledge compilation with its epistemic geometry —, fourteen documents certified in `PEER_REVIEW.md`, two strictly peer-reviewed documents, seven working manuscripts (preprints, plus an appendix), one document of open research lines, three books, three reference tools, and a unified synthesis in Spanish and English integrating the corpus with the $\log_2$ investigation of the SAT Equation and the prime lifting.*
+<i>This repository collects Oscar Riveros's mathematical work (2025–2026): two programs — the Euclidean geometry of the asymptotic spectrum of tensors and knowledge compilation with its epistemic geometry —, fourteen documents certified in `PEER_REVIEW.md`, two strictly peer-reviewed documents, seven working manuscripts (preprints, plus an appendix), one document of open research lines, three books, three reference tools, and a unified synthesis in Spanish and English integrating the corpus with the $\log_2$ investigation of the SAT Equation and the prime lifting.</i>
 
-*The organizing thesis: the forbidden region $U(F)$ of a CNF is **one object** admitting **five exact languages** — binary mask, disjoint cubes, primorial divisor, Walsh coefficients, and measure/volume —, two **numerical liftings** — tropical binary and additive prime —, and a **logarithmic bridge** that turns the max-versus-sum dichotomy into exact laws: direction, mass conservation, divisor symmetry, dissociation, separation, and graded logarithm.*
+<i>The organizing thesis: the forbidden region $U(F)$ of a CNF is **one object** admitting **five exact languages** — binary mask, disjoint cubes, primorial divisor, Walsh coefficients, and measure/volume —, two **numerical liftings** — tropical binary and additive prime —, and a **logarithmic bridge** that turns the max-versus-sum dichotomy into exact laws: direction, mass conservation, divisor symmetry, dissociation, separation, and graded logarithm.</i>
 
 ![Mapa de la obra / Map of the work](assets/mapa-obra-en.svg)
 
-*Figura 1. Mapa de la obra. Los números remiten a la tabla siguiente.*  
-*Figure 1. Map of the work. The numbers refer to the table below.*
+<i>Figura 1. Mapa de la obra. Los números remiten a la tabla siguiente.</i>
+<i>Figure 1. Map of the work. The numbers refer to the table below.</i>
 
 ### Las aristas del mapa / The edges of the map
 
@@ -31,7 +31,7 @@ La tesis que organiza la obra: la región prohibida $U(F)$ de una CNF es **un so
 | 10 | Cubos–Tensores / Cubes–Tensors | $\chi_\sqcup$ no submodular frente a $\delta$ submodular; el cubo de Hamming no es CAT(0) / $\chi_\sqcup$ fails submodularity while $\delta$ satisfies it; the Hamming cube is not CAT(0) | frontera demostrada / proved frontier |
 | 11 | Máscara–HESS / Mask–HESS | $\mathrm{score}=2^{K-1}\mathrm{sat}$ y umbral / and threshold $B=W-2^{K-1}m$ | teorema / theorem |
 | 12 | Medida–Epistémica / Measure–Epistemic | $V_K(\Phi)$ como conteo continuo de modelos; $\kappa$ como distancia sintaxis–semántica / as continuous model count; $\kappa$ as the syntax–semantics distance | teorema / modelo / theorem / model |
-| 13 | Cubos–Epistémica / Cubes–Epistemic | las barreras exponenciales ( $2^{n-1}$, $2^n$ ) como curvatura positiva / the exponential barriers ( $2^{n-1}$, $2^n$ ) as positive curvature | teorema / metaformal / theorem / metaformal |
+| 13 | Cubos–Epistémica / Cubes–Epistemic | las barreras exponenciales $2^{n-1}$ y $2^n$ como curvatura positiva / the exponential barriers $2^{n-1}$ and $2^n$ as positive curvature | teorema / metaformal / theorem / metaformal |
 
 ---
 
@@ -39,7 +39,7 @@ La tesis que organiza la obra: la región prohibida $U(F)$ de una CNF es **un so
 
 La **Xeno Math** es matemática formal no estándar (no académica) cuyos métodos de investigación usan las máximas capacidades humanas aumentadas con las capacidades de modelos de frontera. Trabaja con definiciones, teoremas y pruebas, y despliega una disciplina propia: **codificación exacta** de cada objeto (un número o una familia finita con identidades exactas), **exploración asistida** de conjeturas y pruebas con modelos de frontera, **etiqueta de estatuto** (demostrado, modelo, conjetura, metaformal) y **verificación reproducible** (barrido directo, factorización independiente, programación dinámica exacta, cuadratura, Monte Carlo, selftests). La obra de Riveros se desarrolla en este marco y aplica esa disciplina documento a documento.
 
-*Xeno Math is non-standard (non-academic) formal mathematics whose research methods combine the highest human capabilities with the capabilities of frontier models. It works with definitions, theorems, and proofs, and deploys a discipline of its own: **exact encoding** of each object (a number or a finite family with exact identities), **assisted exploration** of conjectures and proofs with frontier models, **status labels** (proved, model, conjecture, metaformal), and **reproducible verification** (direct scan, independent factorization, exact dynamic programming, quadrature, Monte Carlo, selftests). Riveros's work develops within this frame and applies that discipline document by document.*
+<i>Xeno Math is non-standard (non-academic) formal mathematics whose research methods combine the highest human capabilities with the capabilities of frontier models. It works with definitions, theorems, and proofs, and deploys a discipline of its own: **exact encoding** of each object (a number or a finite family with exact identities), **assisted exploration** of conjectures and proofs with frontier models, **status labels** (proved, model, conjecture, metaformal), and **reproducible verification** (direct scan, independent factorization, exact dynamic programming, quadrature, Monte Carlo, selftests). Riveros's work develops within this frame and applies that discipline document by document.</i>
 
 ### Cómo leer la obra / How to read the work
 
@@ -53,7 +53,7 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 
 | Clúster / Cluster | Resultado insignia / Flagship result | Estatuto / Status |
 |---|---|---|
-| Tensores / Tensors | Ley del ancho medio ( $\delta(V)=W(V)$ ) y planos espectrales de toda dimensión sobre todo cuerpo; todo espacio espectral geodésico completo es CAT(0) / Mean-width law ( $\delta(V)=W(V)$ ) and spectral planes of every dimension over every field; every complete geodesic spectral space is CAT(0) | teoremas / theorems |
+| Tensores / Tensors | Ley del ancho medio $\delta(V)=W(V)$ y planos espectrales de toda dimensión sobre todo cuerpo; todo espacio espectral geodésico completo es CAT(0) / Mean-width law $\delta(V)=W(V)$ and spectral planes of every dimension over every field; every complete geodesic spectral space is CAT(0) | teoremas / theorems |
 | Ecuación SAT y compilación / SAT Equation and compilation | $S(F)$ exacta (balanceada y generalizada); $\mathrm{popcnt}=\lvert U(F)\rvert=\sum\mathrm{vol}$; barreras de paridad $2^{n-1}$ y fragmentación $2^n$ / exact $S(F)$ (balanced and generalized); parity barrier $2^{n-1}$ and fragmentation $2^n$ | teoremas / theorems |
 | Elevación prima / Prime lifting | $N_F^+N_F^-=P_n$; $\omega(N_F^-)=\log_2\tau(N_F^-)$ (conteo de modelos / model count); perfil, MaxSAT, sombra modular y obstáculo del radical / profile, MaxSAT, modular shadow, and radical obstruction | teoremas / theorems |
 | $\log_2$ (nuevo / new) | Once leyes: dirección, forma cerrada, conservación de masa, exceso, partición, curvas, simetría de divisores, densidad del perfil, disociación, separación y logaritmo graduado / Eleven laws: direction, closed form, mass conservation, excess, partition, curves, divisor symmetry, profile density, dissociation, separation, and graded logarithm | teoremas nuevos, verificados / new theorems, verified |
@@ -93,7 +93,7 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 
 **La estructura y sus cabezales** — *The Structure and Its Heads*. Ensayo sobre los límites del conocimiento: el cabezal semántico, el plasma de semántica inconsistente, la clausura epistémica y la geometría del coste. Edición revisada, 2026.
 
-*An essay on the limits of knowledge: the semantic head, the plasma of inconsistent semantics, epistemic closure, and the geometry of cost. Revised edition, 2026.*
+<i>An essay on the limits of knowledge: the semantic head, the plasma of inconsistent semantics, epistemic closure, and the geometry of cost. Revised edition, 2026.</i>
 
 <p align="center">
   <a href="https://www.amazon.es/dp/B0HSG2XDBN"><img src="images/la_estructura_y_sus_cabezales_cover.jpg" alt="La estructura y sus cabezales — portada / cover" width="260"></a>
@@ -103,17 +103,17 @@ Disponible en Amazon / Available on Amazon: [EPUB](https://www.amazon.es/dp/B0HS
 
 **Geometría euclidiana en el espectro asintótico de tensores** — Clase magistral I: La ley del ancho medio. Reconstrucción autocontenida, con ejercicios resueltos, del manuscrito de OpenAI homónimo: precios espectrales, ancho medio, espacios CAT(0), existencia de planos y aplicaciones. [PDF](Geometr%C3%ADa%20euclidiana%20en%20el%20espectro%20asint%C3%B3tico%20de%20tensores.pdf).
 
-*Master Class I: The Mean-Width Law. A self-contained reconstruction, with solved exercises, of the OpenAI manuscript of the same name: spectral prices, mean width, CAT(0) spaces, existence of planes, and applications. [PDF](Geometr%C3%ADa%20euclidiana%20en%20el%20espectro%20asint%C3%B3tico%20de%20tensores.pdf).*
+<i>Master Class I: The Mean-Width Law. A self-contained reconstruction, with solved exercises, of the OpenAI manuscript of the same name: spectral prices, mean width, CAT(0) spaces, existence of planes, and applications. [PDF](Geometr%C3%ADa%20euclidiana%20en%20el%20espectro%20asint%C3%B3tico%20de%20tensores.pdf).</i>
 
 **La red logística de los tensores** — Volumen conceptual de la clase magistral: una analogía logística sostenida (envíos, rutas, palés, aduanas, auditorías) en nueve lecciones, con diccionario, ejemplos y límites de la analogía. [PDF](La%20red%20log%C3%ADstica%20de%20los%20tensores.pdf).
 
-*Conceptual companion volume to the master class: a sustained logistics analogy (shipments, routes, pallets, customs, audits) in nine lessons, with a dictionary, examples, and the limits of the analogy. [PDF](La%20red%20log%C3%ADstica%20de%20los%20tensores.pdf).*
+<i>Conceptual companion volume to the master class: a sustained logistics analogy (shipments, routes, pallets, customs, audits) in nine lessons, with a dictionary, examples, and the limits of the analogy. [PDF](La%20red%20log%C3%ADstica%20de%20los%20tensores.pdf).</i>
 
 ### Corpus certificado / Certified corpus (14)
 
 Cada documento fue auditado teorema por teorema, definición por definición, con verificación simbólica o numérica independiente y auditorías adversariales cuando hizo falta. Veredictos, hallazgos y correcciones: [`PEER_REVIEW.md`](PEER_REVIEW.md).
 
-*Every document was audited theorem by theorem, definition by definition, with independent symbolic or numerical verification and adversarial audits where needed. Verdicts, findings, and corrections: [`PEER_REVIEW.md`](PEER_REVIEW.md).*
+<i>Every document was audited theorem by theorem, definition by definition, with independent symbolic or numerical verification and adversarial audits where needed. Verdicts, findings, and corrections: [`PEER_REVIEW.md`](PEER_REVIEW.md).</i>
 
 | Documento / Document | Contenido / Content | Estado / Status |
 |---|---|---|
@@ -138,11 +138,11 @@ Cada documento fue auditado teorema por teorema, definición por definición, co
 
 **El conocimiento finito es SAT** — *Finite Knowledge is SAT*: planificación, certificados, traza del verificador, caracterización de RE y horizonte de uniformidad. [ES](Conocimiento_Finito_es_SAT.pdf) · [EN](Finite_Knowledge_is_SAT.pdf).
 
-*Planning, certificates, verifier traces, exact characterization of RE, and the horizon of uniformity. [ES](Conocimiento_Finito_es_SAT.pdf) · [EN](Finite_Knowledge_is_SAT.pdf).*
+<i>Planning, certificates, verifier traces, exact characterization of RE, and the horizon of uniformity. [ES](Conocimiento_Finito_es_SAT.pdf) · [EN](Finite_Knowledge_is_SAT.pdf).</i>
 
 ### Manuscritos en curso (preprints) / Working manuscripts (preprints)
 
-Preprints de trabajo, publicados para discusión. / *Working preprints, released for discussion.*
+Preprints de trabajo, publicados para discusión. / <i>Working preprints, released for discussion.</i>
 
 | Preprint | Contenido / Content | Estado / Status |
 |---|---|---|
@@ -158,13 +158,13 @@ Material reproducible de simetría y rango / Reproducible material for symmetry 
 
 ### Líneas de investigación / Research lines
 
-**Aritmética de divisores, radical modular y variedades $V_d$ sobre $\mathbb F_2$** — Tres líneas abiertas que nacen de la elevación prima: zetas de fórmulas, radical y colisiones modulares, y jerarquía de variedades con presentación de grado acotado. [ES](lineas_investigacion.pdf) · [EN](Research_Lines.pdf). Naturaleza: propuestas abiertas al público, sin revisión estricta. / *Three open lines arising from the prime lifting: zetas of formulas, radical and modular collisions, and the hierarchy of varieties with bounded-degree presentation. Nature: open proposals to the public, without strict review.*
+**Aritmética de divisores, radical modular y variedades $V_d$ sobre $\mathbb F_2$** — Tres líneas abiertas que nacen de la elevación prima: zetas de fórmulas, radical y colisiones modulares, y jerarquía de variedades con presentación de grado acotado. [ES](lineas_investigacion.pdf) · [EN](Research_Lines.pdf). Naturaleza: propuestas abiertas al público, sin revisión estricta. / <i>Three open lines arising from the prime lifting: zetas of formulas, radical and modular collisions, and the hierarchy of varieties with bounded-degree presentation. Nature: open proposals to the public, without strict review.</i>
 
 ### Herramientas / Tools
 
-- **`cnf_prima.py`** — Elevación prima de una CNF DIMACS: $N_F^+$, $N_F^-$, $M_F$, $P_n$; perfil, conteo de modelos, $\tau$, $\mu$, MinUNSAT y MaxSAT; verificación por evaluación y salida JSON. / *Prime lifting of a DIMACS CNF: $N_F^+$, $N_F^-$, $M_F$, $P_n$; profile, model count, $\tau$, $\mu$, MinUNSAT, and MaxSAT; evaluation check and JSON output.*
-- **`generador_cnf.py`** — Generador reproducible de instancias CNF: anchos, modelo plantado, cláusulas únicas, tautologías y cláusula vacía. / *Reproducible CNF instance generator: widths, planted model, unique clauses, tautologies, and empty clause.*
-- **`hess_sat.py`** — Solver experimental de 3-SAT sobre la linealización exacta MAX-LIN2: umbral $B$, portfolio, pulido y reparación, modelo verificado contra la CNF original. / *Experimental 3-SAT solver over the exact MAX-LIN2 linearization: threshold $B$, portfolio, polishing and repair, model verified against the original CNF.*
+- **`cnf_prima.py`** — Elevación prima de una CNF DIMACS: $N_F^+$, $N_F^-$, $M_F$, $P_n$; perfil, conteo de modelos, $\tau$, $\mu$, MinUNSAT y MaxSAT; verificación por evaluación y salida JSON. / <i>Prime lifting of a DIMACS CNF: $N_F^+$, $N_F^-$, $M_F$, $P_n$; profile, model count, $\tau$, $\mu$, MinUNSAT, and MaxSAT; evaluation check and JSON output.</i>
+- **`generador_cnf.py`** — Generador reproducible de instancias CNF: anchos, modelo plantado, cláusulas únicas, tautologías y cláusula vacía. / <i>Reproducible CNF instance generator: widths, planted model, unique clauses, tautologies, and empty clause.</i>
+- **`hess_sat.py`** — Solver experimental de 3-SAT sobre la linealización exacta MAX-LIN2: umbral $B$, portfolio, pulido y reparación, modelo verificado contra la CNF original. / <i>Experimental 3-SAT solver over the exact MAX-LIN2 linearization: threshold $B$, portfolio, polishing and repair, model verified against the original CNF.</i>
 
 ```bash
 python cnf_prima.py instancia.cnf --verify
@@ -173,13 +173,13 @@ python hess_sat.py instancia.cnf --all --stats
 python cnf_prima.py --selftest && python generador_cnf.py --selftest && python hess_sat.py --selftest
 ```
 
-Selftests actuales / Current selftests: 11/11 (prima / prime), 8/8 (generador / generator), 3/3 (HESS). La implementación de referencia (`hess_sat.py`) acompaña al corpus; la corrección texto↔código del 12-12-2026 está registrada en `PEER_REVIEW.md`. / *The reference implementation (`hess_sat.py`) accompanies the corpus; the text↔code correction of 2026-12-12 is recorded in `PEER_REVIEW.md`.*
+Selftests actuales / Current selftests: 11/11 (prima / prime), 8/8 (generador / generator), 3/3 (HESS). La implementación de referencia (`hess_sat.py`) acompaña al corpus; la corrección texto↔código del 12-12-2026 está registrada en `PEER_REVIEW.md`. / <i>The reference implementation (`hess_sat.py`) accompanies the corpus; the text↔code correction of 2026-12-12 is recorded in `PEER_REVIEW.md`.</i>
 
 ### Documento de síntesis / Synthesis document
 
 **Un solo objeto, cinco lenguajes — Unidad matemática de la obra** (12 pp. por edición, 12 de diciembre de 2026; español e inglés). Integra el análisis del corpus con la investigación $\log_2$: mapa de relaciones, cápsulas de los seis clústeres, once leyes parciales y totales, resultados nuevos N1–N9, tabla de puentes, problemas abiertos P1–P18 y Q1–Q5 y líneas L1–L7. [PDF español](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).
 
-*One Object, Five Languages — Mathematical Unity of the Work (12 pp. per edition, December 12, 2026; Spanish and English). It integrates the corpus analysis with the $\log_2$ investigation: map of relations, capsules for the six clusters, eleven partial and total laws, new results N1–N9, bridge table, open problems P1–P18 and Q1–Q5, and lines L1–L7. [Spanish PDF](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).*
+<i>One Object, Five Languages — Mathematical Unity of the Work (12 pp. per edition, December 12, 2026; Spanish and English). It integrates the corpus analysis with the $\log_2$ investigation: map of relations, capsules for the six clusters, eleven partial and total laws, new results N1–N9, bridge table, open problems P1–P18 and Q1–Q5, and lines L1–L7. [Spanish PDF](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).</i>
 
 ---
 
@@ -195,18 +195,18 @@ Selftests actuales / Current selftests: 11/11 (prima / prime), 8/8 (generador / 
 
 La auditoría completa, con veredictos, inventarios de teoremas, hallazgos y correcciones, está en [`PEER_REVIEW.md`](PEER_REVIEW.md). Observaciones abiertas: [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
 
-*The complete audit, with verdicts, theorem inventories, findings, and corrections, is in [`PEER_REVIEW.md`](PEER_REVIEW.md). Open observations: [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).*
+<i>The complete audit, with verdicts, theorem inventories, findings, and corrections, is in [`PEER_REVIEW.md`](PEER_REVIEW.md). Open observations: [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).</i>
 
 ## Reproducibilidad / Reproducibility
 
-Las herramientas incluyen `--selftest`. La síntesis registra **240 comprobaciones independientes** ejecutadas en el entorno del proyecto (126 del corpus y 114 de las leyes $\log_2$ ), todas sin fallos: Ecuación SAT por barrido directo, Thue–Morse, $\chi_\sqcup$ por programación dinámica exacta, elevación prima con factorización independiente (sympy), linealización de HESS, ancho medio por cuadratura y Monte Carlo, y las leyes parciales y totales de $\log_2$ (dirección, conservación, simetría de divisores, separación y graduación). El estudio HESS con 1000 instancias resuelve 686/686 SAT certificadas con 0 falsos positivos.
+Las herramientas incluyen `--selftest`. La síntesis registra **240 comprobaciones independientes** ejecutadas en el entorno del proyecto —126 del corpus y 114 de las leyes $\log_2$—, todas sin fallos: Ecuación SAT por barrido directo, Thue–Morse, $\chi_\sqcup$ por programación dinámica exacta, elevación prima con factorización independiente (sympy), linealización de HESS, ancho medio por cuadratura y Monte Carlo, y las leyes parciales y totales de $\log_2$ (dirección, conservación, simetría de divisores, separación y graduación). El estudio HESS con 1000 instancias resuelve 686/686 SAT certificadas con 0 falsos positivos.
 
-*The tools include `--selftest`. The synthesis records **240 independent checks** run in the project environment (126 for the corpus and 114 for the $\log_2$ laws), all without failures: SAT Equation by direct scan, Thue–Morse, $\chi_\sqcup$ by exact dynamic programming, prime lifting with independent factorization (sympy), HESS linearization, mean width by quadrature and Monte Carlo, and the partial and total $\log_2$ laws (direction, conservation, divisor symmetry, separation, and gradation). The 1000-instance HESS study solves 686/686 certified SAT with 0 false positives.*
+<i>The tools include `--selftest`. The synthesis records **240 independent checks** run in the project environment (126 for the corpus and 114 for the $\log_2$ laws), all without failures: SAT Equation by direct scan, Thue–Morse, $\chi_\sqcup$ by exact dynamic programming, prime lifting with independent factorization (sympy), HESS linearization, mean width by quadrature and Monte Carlo, and the partial and total $\log_2$ laws (direction, conservation, divisor symmetry, separation, and gradation). The 1000-instance HESS study solves 686/686 certified SAT with 0 false positives.</i>
 
 ## Aviso y licencia / Disclaimer and license
 
 El aviso del autor sobre el alcance de la obra, la asistencia de IA y el estatus falseable de la matemática está en [`DISCLAMER.md`](DISCLAMER.md). Licencia en [`LICENSE.txt`](LICENSE.txt).
 
-*The author's disclaimer on the scope of the work, AI assistance, and the falsifiable status of mathematics is in [`DISCLAMER.md`](DISCLAMER.md). License in [`LICENSE.txt`](LICENSE.txt).*
+<i>The author's disclaimer on the scope of the work, AI assistance, and the falsifiable status of mathematics is in [`DISCLAMER.md`](DISCLAMER.md). License in [`LICENSE.txt`](LICENSE.txt).</i>
 
 © 2025–2026 Oscar Riveros. Todos los derechos reservados. / All rights reserved.

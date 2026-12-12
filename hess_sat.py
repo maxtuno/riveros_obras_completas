@@ -20,9 +20,10 @@ para toda asignacion, la puntuacion ponderada de la instancia lineal es
 4 * (numero de clausulas satisfechas de la CNF), con las constantes fijadas.
 No es una reduccion que preserve la satisfacibilidad decisional: el maximo
 lineal es 4m si y solo si la CNF es satisfacible, pero resolver MAX-LIN2 de
-forma exacta es NP-duro. La fase HESS es heuristica; la garantia formal de
-3/4 de MAX-3SAT se obtiene del peinado final sobre la CNF, no de la fase
-lineal.
+forma exacta es NP-duro. La fase HESS es heuristica: no se reclama garantia
+de aproximacion para MAX-3SAT. Las garantias formales son la sonoridad
+(todo modelo se revalida contra la CNF original), la terminacion y la cota
+de trabajo del articulo.
 
 Uso:
   python hess_sat.py instancia.cnf
@@ -770,6 +771,7 @@ def solve(cnf: CNF, config: SolverConfig | None = None) -> SolveResult:
                         steps=total_steps,
                         history=history,
                     )
+            # Pulido CNF final desde el mejor modelo observado (HESS.tex, Algoritmo 2).
             polished_cnf = polish_cnf(cnf, best_bits)
             total_steps += polished_cnf.steps
             if consider(polished_cnf.assignment, f"cnf-order{order}"):

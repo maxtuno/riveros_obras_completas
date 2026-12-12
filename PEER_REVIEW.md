@@ -8,6 +8,9 @@
 
 **English:** Review from scratch over `pdftotext -layout -enc UTF-8` extractions of the 11 original PDFs, of the corrected version of the eleventh document, and of the reviewed `.tex` (with its artifact package) of the twelfth document and of the reviewed `.tex` of the thirteenth. Each document was read in full and audited theorem by theorem, definition by definition, proof by proof. The review of the eighth document (Locality, Soft Causal Cones, and Informational Limits of Agency) also includes independent numerical verification and adversarial auditing. The review of the ninth document (Theory of Conservation of Optima and Complexity) also includes computer-assisted symbolic verification (SymPy) and adversarial auditing. The review of the tenth document (COVERTRACE-SAT as Disjoint-Subcube Knowledge Compilation, unified document of Vol. I) also includes multi-agent review, independent computational verification (Python 3.13), and adversarial audits. The review of the eleventh document (unifying note Connections between the SAT Equation Theorem and COVERTRACE-SAT, corrected version) also includes a second peer-review round with independent computational re-verification of all identities (exact arithmetic). The review of the twelfth document (Epistemic Closure Nets: Curvature, Holonomy, Certification, and Meta-Closure in an Expansive Network Formalism, corrected version) also includes a two-round multi-agent review (six independent reviewers and one adversarial auditor), independent numerical verification of the experimental node P1★ (Python 3.13/numpy), and post-correction re-verification (`pdflatex` compilation and reference audit with 0 problems). The review of the thirteenth document (Physical Observer Geometry, Protocol Holonomy, Order by Non-Closure, and Spectral Obstructions, corrected version) also includes a second peer-review round with symbolic re-verification (SymPy) and clause-by-clause adversarial audits. The review of the fourteenth document (HESS: Fourier Linearization and Local Search with Model Certification for 3-SAT and MAX-3-SAT) also includes verification of the `hess_sat.py` code against the specification and an audit of the text↔code discrepancies.
 
+
+**Añadido (12-12-2026).** Fuera del corpus certificado, se registra la revisión interna de consistencia del documento de síntesis unificada «La ecuación, el primo y el ancho» (entrada 15), derivado del análisis del corpus y de la investigación $\log_2$. / **Addition (12-12-2026).** Outside the certified corpus, the internal consistency review of the unified synthesis document “The Equation, the Prime, and the Width” (entry 15), derived from the corpus analysis and the $\log_2$ investigation, is recorded.
+
 ---
 
 ## Español
@@ -646,6 +649,38 @@ Las pruebas siguen siendo válidas: sonoridad (Teorema 7.1: el único camino a S
 #### Estado
 **Aceptado como nota técnica o descripción de sistema.** Las tres discrepancias son de alineación editorial, no de corrección; la ausencia de experimentos está declarada en el alcance y no constituye un defecto del género elegido. El código respalda el contrato.
 
+**Corrección posterior (12-12-2026).** Las tres discrepancias texto↔código fueron resueltas: el Algoritmo 2 ahora describe el pipeline real (WalkSAT antes del pulido CNF final; pulido desde el mejor modelo observado; mejor modelo medido por cláusulas satisfechas; actualización adaptativa de pesos como parámetro), se declaró el alcance 3-CNF estricto de la implementación de referencia y se corrigió el docstring que prometía una garantía 3/4 no probada. El comportamiento del solver no cambió (selftest 3/3) y el estudio de 1000 instancias conserva su validez.
+
+---
+
+### 15. Documento de síntesis unificada: «La ecuación, el primo y el ancho» (revisión interna de consistencia, 12 de diciembre de 2026)
+(`SINTESIS_UNIFICADA.pdf` y `UNIFIED_SYNTHESIS.pdf`; fuentes `.tex` conservadas por el autor · documento derivado; no forma parte del corpus certificado)
+
+#### Veredicto
+**CONSISTENTE TRAS CORRECCIONES.** Revisión adversarial del documento que integra el análisis del corpus y la investigación $\log_2$. Se verificó cada cifra contra las suites (240 comprobaciones: 126 del corpus + 114 de las leyes $\log_2$), cada enunciado contra los documentos fuente, la compilación LaTeX (tres pasadas, sin referencias indefinidas), la portada y los metadatos (autor y fecha), y la correspondencia figura↔tabla. Ronda 1: cinco hallazgos de consistencia interna, todos corregidos. Ronda 2: sin hallazgos. La versión canónica es ahora LaTeX nativo (`.tex`), con el mapa en TikZ y una edición espejo en inglés: la ronda 3 auditó compilación y maqueta, y la ronda 4 verificó la fidelidad del espejo (misma estructura, numeración y cifras; 0 referencias sin resolver).
+
+#### Inventario
+- Marco Xeno Math; figura TikZ en español e inglés; mapa de la obra (13 aristas numeradas); los cinco lenguajes de $U(F)$; cápsulas de los seis clústeres; leyes T1–T11 de $\log_2$; resultados nuevos N1–N9; tabla de puentes con estatuto; problemas P1–P18 y Q1–Q5; líneas L1–L7; registro de verificación; fuentes `.tex` y edición espejo en inglés.
+
+#### Verificado correcto
+- **Cifras.** Coinciden con las suites y con los documentos fuente: 126 + 114 = 240 comprobaciones, 0 fallos; HESS 686/686 SAT certificadas con 0 falsos positivos; selftests 11/11, 8/8, 3/3; $\log_2P_6=416.21$ frente a $384$; $\log_2P_{12}=55741.96$ frente a $49152$; $p_{\max}=1619$, hueco mínimo $1.79\cdot10^{-3}$ frente a la cota $8.91\cdot10^{-4}$; $4320/58975=7.33\%$ con defecto máximo 2.
+- **Enunciados.** T1–T11 y N1–N9 se contrastaron contra `LOG2_ECUACION_SAT_Y_ELEVACION_PRIMA.md` y `ANALISIS_MATEMATICO_PROFUNDO.md`; la notación de la figura y de las tablas es consistente; la dicotomía tropical/aditiva y la frontera χ⊔/δ–Hamming/CAT(0) están correctamente atribuidas.
+- **Artefacto.** Dos PDF de 12 páginas (español e inglés); portada con «Oscar Riveros» y la fecha (12 de diciembre de 2026 / December 12, 2026); metadatos de autor y título correctos; mapa en TikZ vectorial con etiquetas en el idioma de cada edición; dos pasadas de `pdflatex` sin errores, referencias indefinidas ni cajas desbordadas; bibliografía y apéndice presentes.
+- **Política editorial.** El documento no cierra con afirmaciones sobre clases de complejidad; la investigación $\log_2$ se presenta como cuerpo matemático positivo (leyes, cotas y herramientas).
+
+#### Hallazgos
+| # | Ronda | Tipo | Descripción | Estado |
+|---|-------|------|-------------|--------|
+| 1 | R1 | Discrepancia figura↔tabla | La numeración de aristas del mapa no coincidía con la tabla del §1: faltaban (7) y (11); (12)–(14) estaban corridos; una fila describía una arista inexistente | Corregido: figura y tabla renumeradas 1–13; arista (7) OR↔lcm/rad añadida |
+| 2 | R1 | Flotación | La figura se desplazaba y la tabla de aristas aparecía antes que el mapa | Corregido: mapa en página propia, no flotante, con leyenda y tabla |
+| 3 | R1 | Conteo | «doce leyes» frente a once teoremas T1–T11; agrupación N9–N12 no exhaustiva | Corregido: «once leyes» y bloque N9 con la lista completa T1–T11 |
+| 4 | R1 | Precisión | «La reconstrucción exacta exige $L>\Omega(2^n)$» (comparación imprecisa) | Corregido: «$L>E_{\max}$, con $E_{\max}=\Omega(2^n)$» |
+| 5 | R1 | Reproducibilidad | Afirmaba que scripts y salidas «quedan documentados en los informes» | Corregido: los resultados se resumen en los informes de verificación |
+| 6 | R2 | — | Sin hallazgos | Cierre de la versión Markdown |
+| 7 | R3 | Compilación | Conflictos de paquetes (`newtxmath`/`amssymb`: `\Bbbk`, `\openbox`) | Corregido: orden de carga |
+| 8 | R3 | Maqueta | La figura flotaba y la tabla podía preceder al mapa | Corregido: página dedicada con mapa y tabla |
+| 9 | R4 | Fidelidad | Verificación del espejo inglés | Verificado: 15 secciones + apéndice, 11 teoremas, 6 proposiciones, 1 conjetura, 1 programa, mismas cifras, 0 referencias sin resolver, 12 pp. por edición |
+
 ---
 
 ### Tabla consolidada
@@ -666,6 +701,7 @@ Las pruebas siguen siendo válidas: sonoridad (Teorema 7.1: el único camino a S
 | Epistemic Closure Nets | 1 (D1 convención de composición, corregido) | 2 (D2 `MT_I`/`τ^o`, D3 `Δ_loop`, corregidos) | D4 (Tabla 1 vs Def. 9.18) + 10 menores, todas corregidas | Sólido — certificado, aceptado con revisiones obligatorias; sin pendientes tras la Adenda §7 |
 | Physical Observer Geometry | 5 (F1, F2, C.1, C.2, D.9 de la primera versión, corregidos) | 2 (D.2, D.8, corregidos) | 7 (D.1, D.3–D.7) + 2 inconsistencias residuales de la segunda ronda, todas corregidas | Sólido — certificado, aceptado en segunda ronda |
 | HESS (linealización de Fourier y búsqueda local) | 0 | 0 | 3 discrepancias de alineación texto↔código + código muerto | Sólido — certificado, aceptado |
+| Síntesis unificada (documento derivado, ES/EN) | 0 tras correcciones | 0 | R1: 5 de consistencia; R2: 0; R3: 2 de compilación/maqueta; R4: espejo EN verificado | Consistente — revisión interna, fuera del corpus certificado |
 
 ---
 
@@ -1181,6 +1217,38 @@ The proofs remain valid: soundness (Theorem 7.1: the only path to SAT goes throu
 #### Status
 **Accepted as a technical note or system description.** The three discrepancies are editorial-alignment issues, not correctness issues; the absence of experiments is declared in the scope and is not a defect for the chosen genre. The code supports the contract.
 
+**Post-review correction (12-12-2026).** The three text↔code discrepancies were resolved: Algorithm 2 now describes the actual pipeline (WalkSAT before the final CNF polish; polishing from the best model observed; best model measured by satisfied clauses; adaptive weight updates as a parameter), the strict 3-CNF scope of the reference implementation was declared, and the docstring that promised an unproven 3/4 guarantee was corrected. The solver behavior did not change (selftest 3/3), and the 1000-instance study remains valid.
+
+---
+
+### 15. Unified synthesis document: “The Equation, the Prime, and the Width” (internal consistency review, December 12, 2026)
+(`SINTESIS_UNIFICADA.pdf` and `UNIFIED_SYNTHESIS.pdf`; `.tex` sources retained by the author · derived document; not part of the certified corpus)
+
+#### Verdict
+**CONSISTENT AFTER CORRECTIONS.** Adversarial review of the document that integrates the corpus analysis and the $\log_2$ investigation. Every figure was checked against the verification suites (240 checks: 126 for the corpus + 114 for the $\log_2$ laws), every statement against the source documents, the LaTeX build (three passes, no undefined references), the title page and metadata (author and date), and the figure↔table correspondence. Round 1: five internal-consistency findings, all corrected. Round 2: no findings. The canonical version is now native LaTeX (`.tex`), with the map in TikZ and an English mirror edition: round 3 audited the build and layout, and round 4 verified the fidelity of the mirror (same structure, numbering, and figures; 0 unresolved references).
+
+#### Inventory
+- Xeno Math framing; TikZ figure in Spanish and English; the work map (13 numbered edges); the five languages of $U(F)$; capsules for the six clusters; $\log_2$ laws T1–T11; new results N1–N9; bridge table with status; problems P1–P18 and Q1–Q5; lines L1–L7; verification log; `.tex` sources and the English mirror edition.
+
+#### Verified correct
+- **Figures.** They match the suites and the source documents: 126 + 114 = 240 checks, 0 failures; HESS 686/686 certified SAT with 0 false positives; selftests 11/11, 8/8, 3/3; $\log_2P_6=416.21$ vs $384$; $\log_2P_{12}=55741.96$ vs $49152$; $p_{\max}=1619$, minimum gap $1.79\cdot10^{-3}$ vs the bound $8.91\cdot10^{-4}$; $4320/58975=7.33\%$ with maximum defect 2.
+- **Statements.** T1–T11 and N1–N9 were checked against `LOG2_ECUACION_SAT_Y_ELEVACION_PRIMA.md` and `ANALISIS_MATEMATICO_PROFUNDO.md`; the notation of the figure and tables is consistent; the tropical/additive dichotomy and the χ⊔/δ–Hamming/CAT(0) frontier are correctly attributed.
+- **Artifact.** Two 12-page PDFs (Spanish and English); title page with “Oscar Riveros” and the date (12 de diciembre de 2026 / December 12, 2026); correct author and title metadata; vector TikZ map with labels in the language of each edition; two `pdflatex` passes with no errors, undefined references, or overfull boxes; bibliography and appendix present.
+- **Editorial policy.** The document does not close with claims about complexity classes; the $\log_2$ investigation is presented as a positive body of mathematics (laws, bounds, and tools).
+
+#### Findings
+| # | Round | Type | Description | Status |
+|---|-------|------|-------------|--------|
+| 1 | R1 | Figure↔table mismatch | The map's edge numbering did not match the §1 table: (7) and (11) were missing; (12)–(14) were shifted; one row described a non-existent edge | Fixed: figure and table renumbered 1–13; edge (7) OR↔lcm/rad added |
+| 2 | R1 | Float placement | The figure drifted and the edge table appeared before the map | Fixed: the map is on its own non-floating page, with caption and table |
+| 3 | R1 | Count | “twelve laws” vs eleven theorems T1–T11; the N9–N12 grouping was not exhaustive | Fixed: “eleven laws” and a single N9 block listing T1–T11 |
+| 4 | R1 | Precision | “Exact reconstruction requires $L>\Omega(2^n)$” (imprecise comparison) | Fixed: “$L>E_{\max}$, with $E_{\max}=\Omega(2^n)$” |
+| 5 | R1 | Reproducibility | It claimed scripts and outputs “are documented in the reports” | Fixed: the results are summarized in the verification reports |
+| 6 | R2 | — | No findings | Closure of the Markdown version |
+| 7 | R3 | Build | Package conflicts (`newtxmath`/`amssymb`: `\Bbbk`, `\openbox`) | Fixed: load order |
+| 8 | R3 | Layout | The figure floated and the table could precede the map | Fixed: dedicated page with map and table |
+| 9 | R4 | Fidelity | English mirror verification | Verified: 15 sections + appendix, 11 theorems, 6 propositions, 1 conjecture, 1 program, same figures, 0 unresolved references, 12 pp. per edition |
+
 ---
 
 ### Consolidated table
@@ -1201,6 +1269,7 @@ The proofs remain valid: soundness (Theorem 7.1: the only path to SAT goes throu
 | Epistemic Closure Nets | 1 (D1 composition convention, corrected) | 2 (D2 `MT_I`/`τ^o`, D3 `Δ_loop`, corrected) | D4 (Table 1 vs Def. 9.18) + 10 minor, all corrected | Sound — certified, accepted with mandatory revisions; none pending after Addendum §7 |
 | Physical Observer Geometry | 5 (F1, F2, C.1, C.2, D.9 of the first version, corrected) | 2 (D.2, D.8, corrected) | 7 (D.1, D.3–D.7) + 2 residual second-round inconsistencies, all corrected | Sound — certified, accepted in second round |
 | HESS (Fourier linearization and local search) | 0 | 0 | 3 text↔code alignment discrepancies + dead code | Sound — certified, accepted |
+| Unified synthesis (derived document, ES/EN) | 0 after corrections | 0 | R1: 5 consistency; R2: 0; R3: 2 build/layout; R4: verified EN mirror | Consistent — internal review, outside the certified corpus |
 
 ---
 
@@ -1210,3 +1279,5 @@ The proofs remain valid: soundness (Theorem 7.1: the only path to SAT goes throu
 *La revisión del duodécimo documento (Epistemic Closure Nets: Curvature, Holonomy, Certification, and Meta-Closure in an Expansive Network Formalism, versión corregida) se completó el 17 de agosto de 2026 en dos rondas (seis revisores independientes + un auditor adversario), con verificación numérica independiente del nodo P1★ (Python 3.13/numpy) y re-verificación post-corrección (compilación `pdflatex` y auditoría de referencias con 0 problemas); las cuatro correcciones obligatorias (D1–D4) y todas las menores accionables fueron aplicadas y re-verificadas. / The review of the twelfth document (Epistemic Closure Nets: Curvature, Holonomy, Certification, and Meta-Closure in an Expansive Network Formalism, corrected version) was completed on August 17, 2026 in two rounds (six independent reviewers + one adversarial auditor), with independent numerical verification of node P1★ (Python 3.13/numpy) and post-correction re-verification (`pdflatex` compilation and reference audit with 0 problems); the four mandatory corrections (D1–D4) and all actionable minor defects were applied and re-verified. La revisión del decimotercer documento (Physical Observer Geometry, Protocol Holonomy, Order by Non-Closure, and Spectral Obstructions, versión corregida) se completó el 19 de agosto de 2026 en segunda ronda de revisión por pares, con re-verificación simbólica (SymPy) y auditorías adversariales cláusula por cláusula; el documento queda matemáticamente correcto y en estado publicable. / The review of the thirteenth document (Physical Observer Geometry, Protocol Holonomy, Order by Non-Closure, and Spectral Obstructions, corrected version) was completed on August 19, 2026 in a second peer-review round, with symbolic re-verification (SymPy) and clause-by-clause adversarial audits; the document is now mathematically correct and in publishable state.*
 
 *La revisión del decimocuarto documento (HESS: linealización de Fourier y búsqueda local con certificación de modelos para 3-SAT y MAX-3-SAT) se completó el 1 de diciembre de 2026 sobre el `.tex`, el PDF compilado y la implementación `hess_sat.py`; se verificó el pseudocódigo contra el código, la sonoridad del contrato y las tres discrepancias editoriales texto↔código, y el documento queda aceptado como nota técnica o descripción de sistema. / The review of the fourteenth document (HESS: Fourier Linearization and Local Search with Model Certification for 3-SAT and MAX-3-SAT) was completed on December 1, 2026 over the `.tex`, the compiled PDF, and the `hess_sat.py` implementation; the pseudocode was verified against the code, together with the soundness of the contract and the three editorial text↔code discrepancies, and the document is accepted as a technical note or system description.*
+
+*La revisión interna de consistencia de la síntesis unificada «La ecuación, el primo y el ancho» (`SINTESIS_UNIFICADA.pdf` / `UNIFIED_SYNTHESIS.pdf`) se completó el 12 de diciembre de 2026 en cuatro rondas (R1: cinco hallazgos de consistencia, corregidos; R2: cierre de la versión Markdown; R3: compilación y maqueta LaTeX; R4: espejo inglés verificado), con verificación de las 240 comprobaciones (126 + 114), compilación `pdflatex` sin errores ni referencias indefinidas en ambas ediciones, y auditoría de portada, metadatos y correspondencia figura TikZ↔tabla. Documento derivado; no forma parte del corpus certificado. / The internal consistency review of the unified synthesis “The Equation, the Prime, and the Width” (`SINTESIS_UNIFICADA.pdf` / `UNIFIED_SYNTHESIS.pdf`) was completed on December 12, 2026 in four rounds (R1: five consistency findings, corrected; R2: closure of the Markdown version; R3: LaTeX build and layout; R4: verified English mirror), with verification of the 240 checks (126 + 114), a `pdflatex` build with no errors or undefined references in both editions, and an audit of title page, metadata, and TikZ figure↔table correspondence. Derived document; not part of the certified corpus.*

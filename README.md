@@ -12,9 +12,9 @@ La tesis que organiza la obra: la región prohibida $U(F)$ de una CNF es **un so
 
 *This repository collects Oscar Riveros's mathematical work (2025–2026): two programs — the Euclidean geometry of the asymptotic spectrum of tensors and knowledge compilation with its epistemic geometry —, fourteen documents certified in `PEER_REVIEW.md`, two strictly peer-reviewed documents, seven working manuscripts (plus an appendix), one document of open research lines, three books, three reference tools, and a unified synthesis in Spanish and English integrating the corpus with the $\log_2$ investigation of the SAT Equation and the prime lifting. The organizing thesis: the forbidden region $U(F)$ is one object with five exact languages, two numerical liftings (tropical binary; additive prime), and a logarithmic bridge that turns the max-vs-sum dichotomy into exact laws.*
 
-![Mapa de la obra (TikZ, versión en inglés)](assets/mapa-obra-en.svg)
+![Mapa de la obra](assets/mapa-obra-en.svg)
 
-*Figura 1. Mapa de la obra (TikZ, versión en inglés). Los números remiten a la tabla siguiente.*
+*Figura 1. Mapa de la obra. Los números remiten a la tabla siguiente.*
 
 ### Las aristas del mapa / The edges of the map
 
@@ -52,7 +52,7 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 |---|---|---|
 | Tensores | Ley del ancho medio ($\delta(V)=W(V)$) y planos espectrales de toda dimensión sobre todo cuerpo; todo espacio espectral geodésico completo es CAT(0) | teoremas |
 | Ecuación SAT y compilación | $S(F)$ exacta (balanceada y generalizada); $\mathrm{popcnt}=\lvert U(F)\rvert=\sum\mathrm{vol}$; barreras de paridad $2^{n-1}$ y fragmentación $2^n$ | teoremas |
-| Elevación prima | $N_F^+N_F^-=P_n$; $\#\mathrm{SAT}=\omega(N_F^-)=\log_2\tau(N_F^-)$; perfil, MaxSAT, sombra modular y obstáculo del radical | teoremas |
+| Elevación prima | $N_F^+N_F^-=P_n$; $\omega(N_F^-)=\log_2\tau(N_F^-)$ (conteo de modelos); perfil, MaxSAT, sombra modular y obstáculo del radical | teoremas |
 | $\log_2$ (nuevo) | Once leyes: dirección, forma cerrada, conservación de masa, exceso, partición, curvas, simetría de divisores, densidad del perfil, disociación, separación y logaritmo graduado | teoremas nuevos, verificados |
 | Algoritmos | HESS: linealización exacta de MAX-3SAT a MAX-LIN2, $\mathrm{score}=2^{K-1}\mathrm{sat}$, umbral $B$; 686/686 SAT certificadas | teoremas + implementación |
 | Geometría epistémica | $\kappa$ como valor óptimo de una interfaz; barreras como curvatura positiva; ECN, POG, Locality, TCOC, Autorreferencia | teoremas / modelos |
@@ -63,7 +63,7 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 |---|---|---|---|
 | Denso | $S(F)\in[0,2^{2^n})$ | OR bit a bit | $\mathrm{popcnt}(S)=\lvert U(F)\rvert$ |
 | Disperso | familia disjunta de subcubos | `CubeDiff` / `AddCube` | $\sum_u\mathrm{vol}(u)=\lvert U(F)\rvert$ |
-| Aritmético | $N_F^+=L(U(F))$ divisor de $P_n$; $M_F$ | producto y radical | $\omega(N_F^-)=\log_2\tau(N_F^-)=\#\mathrm{SAT}$ |
+| Aritmético | $N_F^+=L(U(F))$ divisor de $P_n$; $M_F$ | producto y radical | $\omega(N_F^-)=\log_2\tau(N_F^-)$ (conteo de modelos) |
 | Espectral | coeficientes de Walsh $\hat f(\alpha)$ | transformada de Walsh–Hadamard | cota $\chi_\sqcup\ge2^d\max_{\lvert\alpha\rvert=d}\lvert\hat f\rvert$ |
 | Geométrico | $U(\Phi)$, volumen de ventana $V_K(\Phi)$; curvatura $\kappa$ | compilación por cajas / flujo | $V_K(\Phi)=\mu(\mathrm{Mod}(\Phi)\cap K)$ |
 
@@ -73,7 +73,7 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 
 | Capa | N | Contenido | Estado |
 |---|---|---|---|
-| Síntesis | 2 | *La ecuación, el primo y el ancho*: mapa TikZ, resultados, leyes $\log_2$, problemas y líneas (español e inglés) | Revisión interna (entrada 15) |
+| Síntesis | 2 | *La ecuación, el primo y el ancho*: mapa de relaciones, resultados, leyes $\log_2$, problemas y líneas (español e inglés) | Revisión interna (entrada 15) |
 | Corpus certificado | 14 | Auditoría teorema por teorema en `PEER_REVIEW.md` (entradas 1–14) | Certificado |
 | Revisión estricta | 2 | *El conocimiento finito es SAT* (ES/EN) | Revisión de pares estricta |
 | Manuscritos | 7 | Consultas comprimidas, complejidad de representaciones, simetría/rango, normalización certificada, reducción SAT→FACT, anexo y aritmética modular | En curso, para discusión |
@@ -132,7 +132,7 @@ Cada documento fue auditado teorema por teorema, definición por definición, co
 | Manuscrito | Contenido | Estado |
 |---|---|---|
 | [Reducción exacta de SAT a la factorización](reduccion_sat_factorizacion.pdf) · [EN](Exact_Reduction_SAT_to_Integer_Factorization.pdf) | Elevación prima, divisores complementarios del primorial, perfil de violaciones, MaxSAT y frontera de Levin | En curso |
-| [Anexo: función booleana completa](anexo_codificacion_booleana_factorizacion.pdf) · [EN](Boolean_Function_Factorization_Appendix.pdf) | Tabla y $\#\mathrm{SAT}$ directos de $S_F$; perfil y MaxSAT bajo $\mathrm{FACT}\in\mathrm{FP}$; obstáculo de tamaño | En curso |
+| [Anexo: función booleana completa](anexo_codificacion_booleana_factorizacion.pdf) · [EN](Boolean_Function_Factorization_Appendix.pdf) | Tabla y conteo de modelos directos de $S_F$; perfil y MaxSAT bajo $\mathrm{FACT}\in\mathrm{FP}$; obstáculo de tamaño | En curso |
 | [Aritmética modular y sombras](aritmetica_modular_funcion_booleana.pdf) · [EN](Modular_Arithmetic_Boolean_Function_Shadows.pdf) | Identidades con $\omega$, $\tau$ y $\mu$; sombra modular polinómica; obstáculo del radical | En curso |
 | [Normalización certificada](Normalizacion_Certificada_P_vs_NP.pdf) · [EN](Certified_Normalization_P_vs_NP.pdf) | Transiciones con certificados, límite de paridad para CNF planas y normalizador híbrido | En curso |
 | [Simetría, rango y compresión](Simetria_Rango_Compresion_Soluciones.pdf) · [EN](Symmetry_Rank_Solution_Compression.pdf) | Cociente por simetrías, HAMPATH como intersección órbita–subcubo, rango del tensor y cografos | En curso |
@@ -162,7 +162,7 @@ Selftests actuales: 11/11 (prima), 8/8 (generador), 3/3 (HESS). La implementaci�
 
 ### Documento de síntesis / Synthesis document
 
-**La ecuación, el primo y el ancho — Unidad matemática de la obra** (12 pp. por edición, 12 de diciembre de 2026; español e inglés). Integra el análisis del corpus con la investigación $\log_2$: mapa de relaciones en TikZ, cápsulas de los seis clústeres, once leyes parciales y totales, resultados nuevos N1–N9, tabla de puentes, problemas abiertos P1–P18 y Q1–Q5 y líneas L1–L7. [PDF español](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).
+**La ecuación, el primo y el ancho — Unidad matemática de la obra** (12 pp. por edición, 12 de diciembre de 2026; español e inglés). Integra el análisis del corpus con la investigación $\log_2$: mapa de relaciones, cápsulas de los seis clústeres, once leyes parciales y totales, resultados nuevos N1–N9, tabla de puentes, problemas abiertos P1–P18 y Q1–Q5 y líneas L1–L7. [PDF español](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).
 
 ---
 

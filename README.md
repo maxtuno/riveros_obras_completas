@@ -31,7 +31,7 @@ La tesis que organiza la obra: la región prohibida $U(F)$ de una CNF es **un so
 | 10 | Cubos–Tensores / Cubes–Tensors | $\chi_\sqcup$ no submodular frente a $\delta$ submodular; el cubo de Hamming no es CAT(0) / $\chi_\sqcup$ fails submodularity while $\delta$ satisfies it; the Hamming cube is not CAT(0) | frontera demostrada / proved frontier |
 | 11 | Máscara–HESS / Mask–HESS | $\mathrm{score}=2^{K-1}\mathrm{sat}$ y umbral / and threshold $B=W-2^{K-1}m$ | teorema / theorem |
 | 12 | Medida–Epistémica / Measure–Epistemic | $V_K(\Phi)$ como conteo continuo de modelos; $\kappa$ como distancia sintaxis–semántica / as continuous model count; $\kappa$ as the syntax–semantics distance | teorema / modelo / theorem / model |
-| 13 | Cubos–Epistémica / Cubes–Epistemic | las barreras exponenciales ($2^{n-1}$, $2^n$) como curvatura positiva / the exponential barriers ($2^{n-1}$, $2^n$) as positive curvature | teorema / metaformal / theorem / metaformal |
+| 13 | Cubos–Epistémica / Cubes–Epistemic | las barreras exponenciales ( $2^{n-1}$, $2^n$ ) como curvatura positiva / the exponential barriers ( $2^{n-1}$, $2^n$ ) as positive curvature | teorema / metaformal / theorem / metaformal |
 
 ---
 
@@ -53,7 +53,7 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 
 | Clúster / Cluster | Resultado insignia / Flagship result | Estatuto / Status |
 |---|---|---|
-| Tensores / Tensors | Ley del ancho medio ($\delta(V)=W(V)$) y planos espectrales de toda dimensión sobre todo cuerpo; todo espacio espectral geodésico completo es CAT(0) / Mean-width law ($\delta(V)=W(V)$) and spectral planes of every dimension over every field; every complete geodesic spectral space is CAT(0) | teoremas / theorems |
+| Tensores / Tensors | Ley del ancho medio ( $\delta(V)=W(V)$ ) y planos espectrales de toda dimensión sobre todo cuerpo; todo espacio espectral geodésico completo es CAT(0) / Mean-width law ( $\delta(V)=W(V)$ ) and spectral planes of every dimension over every field; every complete geodesic spectral space is CAT(0) | teoremas / theorems |
 | Ecuación SAT y compilación / SAT Equation and compilation | $S(F)$ exacta (balanceada y generalizada); $\mathrm{popcnt}=\lvert U(F)\rvert=\sum\mathrm{vol}$; barreras de paridad $2^{n-1}$ y fragmentación $2^n$ / exact $S(F)$ (balanced and generalized); parity barrier $2^{n-1}$ and fragmentation $2^n$ | teoremas / theorems |
 | Elevación prima / Prime lifting | $N_F^+N_F^-=P_n$; $\omega(N_F^-)=\log_2\tau(N_F^-)$ (conteo de modelos / model count); perfil, MaxSAT, sombra modular y obstáculo del radical / profile, MaxSAT, modular shadow, and radical obstruction | teoremas / theorems |
 | $\log_2$ (nuevo / new) | Once leyes: dirección, forma cerrada, conservación de masa, exceso, partición, curvas, simetría de divisores, densidad del perfil, disociación, separación y logaritmo graduado / Eleven laws: direction, closed form, mass conservation, excess, partition, curves, divisor symmetry, profile density, dissociation, separation, and graded logarithm | teoremas nuevos, verificados / new theorems, verified |
@@ -64,7 +64,7 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 
 | Lenguaje / Language | Objeto / Object | Operación natural / Natural operation | Invariante de conteo / Counting invariant |
 |---|---|---|---|
-| Denso / Dense | $S(F)\in[0,2^{2^n})$ | OR bit a bit / bitwise OR | $\mathrm{popcnt}(S)=\lvert U(F)\rvert$ |
+| Denso / Dense | $0\le S(F)\lt 2^{2^n}$ | OR bit a bit / bitwise OR | $\mathrm{popcnt}(S)=\lvert U(F)\rvert$ |
 | Disperso / Sparse | familia disjunta de subcubos / disjoint family of subcubes | `CubeDiff` / `AddCube` | $\sum_u\mathrm{vol}(u)=\lvert U(F)\rvert$ |
 | Aritmético / Arithmetic | $N_F^+=L(U(F))$ divisor de / divisor of $P_n$; $M_F$ | producto y radical / product and radical | $\omega(N_F^-)=\log_2\tau(N_F^-)$ (conteo de modelos / model count) |
 | Espectral / Spectral | coeficientes de Walsh / Walsh coefficients $\hat f(\alpha)$ | transformada de Walsh–Hadamard / Walsh–Hadamard transform | cota / bound $\chi_\sqcup\ge2^d\max_{\lvert\alpha\rvert=d}\lvert\hat f\rvert$ |
@@ -199,7 +199,7 @@ La auditoría completa, con veredictos, inventarios de teoremas, hallazgos y cor
 
 ## Reproducibilidad / Reproducibility
 
-Las herramientas incluyen `--selftest`. La síntesis registra **240 comprobaciones independientes** ejecutadas en el entorno del proyecto (126 del corpus y 114 de las leyes $\log_2$), todas sin fallos: Ecuación SAT por barrido directo, Thue–Morse, $\chi_\sqcup$ por programación dinámica exacta, elevación prima con factorización independiente (sympy), linealización de HESS, ancho medio por cuadratura y Monte Carlo, y las leyes parciales y totales de $\log_2$ (dirección, conservación, simetría de divisores, separación y graduación). El estudio HESS con 1000 instancias resuelve 686/686 SAT certificadas con 0 falsos positivos.
+Las herramientas incluyen `--selftest`. La síntesis registra **240 comprobaciones independientes** ejecutadas en el entorno del proyecto (126 del corpus y 114 de las leyes $\log_2$ ), todas sin fallos: Ecuación SAT por barrido directo, Thue–Morse, $\chi_\sqcup$ por programación dinámica exacta, elevación prima con factorización independiente (sympy), linealización de HESS, ancho medio por cuadratura y Monte Carlo, y las leyes parciales y totales de $\log_2$ (dirección, conservación, simetría de divisores, separación y graduación). El estudio HESS con 1000 instancias resuelve 686/686 SAT certificadas con 0 falsos positivos.
 
 *The tools include `--selftest`. The synthesis records **240 independent checks** run in the project environment (126 for the corpus and 114 for the $\log_2$ laws), all without failures: SAT Equation by direct scan, Thue–Morse, $\chi_\sqcup$ by exact dynamic programming, prime lifting with independent factorization (sympy), HESS linearization, mean width by quadrature and Monte Carlo, and the partial and total $\log_2$ laws (direction, conservation, divisor symmetry, separation, and gradation). The 1000-instance HESS study solves 686/686 certified SAT with 0 false positives.*
 

@@ -1,0 +1,21 @@
+n=  400 rep=0 seed=1130000 slime=TIMEOUT  t= 150.02s kept=0
+n=  400 rep=1 seed=1130001 slime=TIMEOUT  t= 150.01s kept=0
+n=  400 rep=2 seed=1130002 slime=SAT      t=  35.26s kept=1
+n=  400 rep=3 seed=1130003 slime=TIMEOUT  t= 150.02s kept=0
+n=  400 rep=4 seed=1130004 slime=TIMEOUT  t= 150.02s kept=0
+n=  400 rep=5 seed=1130005 slime=TIMEOUT  t= 150.01s kept=0
+n=  400 rep=6 seed=1130006 slime=SAT      t=  39.54s kept=1
+n=  400 rep=7 seed=1130007 slime=TIMEOUT  t= 150.02s kept=0
+n=  400 rep=8 seed=1130008 slime=TIMEOUT  t= 150.01s kept=0
+n=  400 rep=9 seed=1130009 slime=TIMEOUT  t= 150.02s kept=0
+n=  500 rep=0 seed=1140000 slime=TIMEOUT  t= 150.01s kept=0
+n=  500 rep=1 seed=1140001 slime=TIMEOUT  t= 150.02s kept=0
+n=  500 rep=2 seed=1140002 slime=TIMEOUT  t= 150.02s kept=0
+n=  500 rep=3 seed=1140003 slime=TIMEOUT  t= 150.02s kept=0
+n=  500 rep=4 seed=1140004 slime=TIMEOUT  t= 150.01s kept=0
+n=  500 rep=5 seed=1140005 slime=TIMEOUT  t= 150.02s kept=0
+n=  500 rep=6 seed=1140006 slime=TIMEOUT  t= 150.01s kept=0
+n=  500 rep=7 seed=1140007 slime=TIMEOUT  t= 150.01s kept=0
+n=  500 rep=8 seed=1140008 slime=TIMEOUT  t= 150.02s kept=0
+n=  500 rep=9 seed=1140009 slime=TIMEOUT  t= 150.01s kept=0
+# CSV: filtro.csv

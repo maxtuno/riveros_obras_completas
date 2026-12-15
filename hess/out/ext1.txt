@@ -1,0 +1,2 @@
+pendientes: 96
+filas escritas: 96

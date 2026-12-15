@@ -1,0 +1,12 @@
+# n=100 reps=10 time_limit=10.0s (alpha objetivo ~ 4.25)
+rep=0 seed=50000 slime=SAT    hess_sat=SAT     satisfechas=425/425 verificado=True t=1.42s
+rep=1 seed=50001 slime=SAT    hess_sat=UNKNOWN satisfechas=424/425 verificado=False t=4.34s
+rep=2 seed=50002 slime=UNSAT  hess_sat=UNKNOWN satisfechas=424/425 verificado=False t=4.27s
+rep=3 seed=50003 slime=SAT    hess_sat=SAT     satisfechas=425/425 verificado=True t=2.69s
+rep=4 seed=50004 slime=SAT    hess_sat=SAT     satisfechas=425/425 verificado=True t=1.12s
+rep=5 seed=50005 slime=UNSAT  hess_sat=UNKNOWN satisfechas=424/425 verificado=False t=3.93s
+rep=6 seed=50006 slime=SAT    hess_sat=SAT     satisfechas=425/425 verificado=True t=0.55s
+rep=7 seed=50007 slime=UNSAT  hess_sat=UNKNOWN satisfechas=424/425 verificado=False t=4.28s
+rep=8 seed=50008 slime=SAT    hess_sat=SAT     satisfechas=425/425 verificado=True t=1.87s
+rep=9 seed=50009 slime=UNSAT  hess_sat=UNKNOWN satisfechas=424/425 verificado=False t=4.81s
+# sin contradiccion: 9/10; SAT encontrados: 5 (verificados: 5); UNSAT de slime sin contradecir: 4/10

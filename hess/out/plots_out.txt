@@ -1,0 +1,16 @@
+instancias SAT certificadas por SLIME: 296
+resueltas por HESS (R=2048): 296 (100.0%)
+modelos invalidos: 0
+mediana SLIME (pared): 0.0270 s
+mediana HESS  (pared): 0.0158 s
+ratio SLIME/HESS por instancia: mediana 2.05x, min 0.09x, max 2602.00x, HESS mas rapido en 273/296
+subconjunto duro (SLIME >= 1 s): 53 instancias; mediana SLIME 6.689 s, mediana HESS 0.0993 s, ratio 87.1x
+ajuste pasos HESS ~ C n^a  (40<=n<=290): a=3.10, C=0.00281, R2=0.9734
+ajuste tiempo HESS ~ C n^b (40<=n<=290): b=2.99, C=1.54e-09, R2=0.9727
+ajuste tiempo SLIME ~ C n^c(40<=n<=290): c=2.86, C=4.02e-08, R2=0.6952
+
+extension:
+  n=350: 20/48 = 0.42, mediana 0.096 s
+  n=400: 20/48 = 0.42, mediana 0.220 s
+  n=500: 21/48 = 0.44, mediana 1.734 s
+  n=600: 19/48 = 0.40, mediana 0.445 s

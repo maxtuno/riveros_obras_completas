@@ -6,15 +6,15 @@
 
 ---
 
-Este repositorio reúne la obra matemática de Oscar Riveros (2025–2026): dos programas —la geometría euclidiana del espectro asintótico de tensores y la compilación del conocimiento con su geometría epistémica—, catorce documentos certificados en `PEER_REVIEW.md`, dos documentos con revisión de pares estricta, siete manuscritos de trabajo (preprints, con anexo), un documento de líneas de investigación abiertas, tres libros, tres herramientas de referencia y dos ediciones (español e inglés) de una **síntesis unificada** que integra el corpus con la investigación sobre la relación $\log_2$ en la Ecuación SAT y la elevación prima.
+Este repositorio reúne la obra matemática de Oscar Riveros (2025–2026): dos programas —la geometría euclidiana del espectro asintótico de tensores y la compilación del conocimiento con su geometría epistémica—, su híbrido —la geometría epistémica tensorial (GET)—, quince documentos certificados en `PEER_REVIEW.md`, dos documentos con revisión de pares estricta, siete manuscritos de trabajo (preprints, con anexo), un documento de líneas de investigación abiertas, tres libros, cuatro herramientas de referencia, el banco de pruebas de HESS con su estudio experimental certificado contra el solver industrial SLIME, y dos ediciones (español e inglés) de una **síntesis unificada** que integra el corpus con la investigación sobre la relación $\log_2$ en la Ecuación SAT y la elevación prima.
 
 La tesis que organiza la obra: la región prohibida $U(F)$ de una CNF es **un solo objeto** que admite **cinco lenguajes exactos** —máscara binaria, cubos disjuntos, divisor del primorial, coeficientes de Walsh y medida/volumen—, dos **elevaciones numéricas** —la binaria, tropical, y la prima, aditiva— y un **puente logarítmico** que convierte la dicotomía entre el máximo y la suma en leyes exactas: dirección, conservación de masa, simetría de divisores, disociación, separación y logaritmo graduado.
 
-<i>This repository collects Oscar Riveros's mathematical work (2025–2026): two programs — the Euclidean geometry of the asymptotic spectrum of tensors and knowledge compilation with its epistemic geometry —, fourteen documents certified in `PEER_REVIEW.md`, two strictly peer-reviewed documents, seven working manuscripts (preprints, plus an appendix), one document of open research lines, three books, three reference tools, and a unified synthesis in Spanish and English integrating the corpus with the $\log_2$ investigation of the SAT Equation and the prime lifting.</i>
+<i>This repository collects Oscar Riveros's mathematical work (2025–2026): two programs — the Euclidean geometry of the asymptotic spectrum of tensors and knowledge compilation with its epistemic geometry —, their hybrid — tensor epistemic geometry (GET) —, fifteen documents certified in `PEER_REVIEW.md`, two strictly peer-reviewed documents, seven working manuscripts (preprints, plus an appendix), one document of open research lines, three books, four reference tools, the HESS benchmark with its experimental study certified against the industrial solver SLIME, and a unified synthesis in Spanish and English integrating the corpus with the $\log_2$ investigation of the SAT Equation and the prime lifting.</i>
 
 <i>The organizing thesis: the forbidden region $U(F)$ of a CNF is **one object** admitting **five exact languages** — binary mask, disjoint cubes, primorial divisor, Walsh coefficients, and measure/volume —, two **numerical liftings** — tropical binary and additive prime —, and a **logarithmic bridge** that turns the max-versus-sum dichotomy into exact laws: direction, mass conservation, divisor symmetry, dissociation, separation, and graded logarithm.</i>
 
-![Mapa de la obra / Map of the work](assets/mapa-obra-en.svg)
+![Mapa de la obra / Map of the work](assets/mapa-obra-en.svg?v=2)
 
 <i>Figura 1. Mapa de la obra. Los números remiten a la tabla siguiente.</i>
 <i>Figure 1. Map of the work. The numbers refer to the table below.</i>
@@ -26,26 +26,28 @@ La tesis que organiza la obra: la región prohibida $U(F)$ de una CNF es **un so
 | 1–5 | $U(F)$ y sus lenguajes / and its languages | la misma región en máscara, cubos, primos, Walsh y medida / the same region in mask, cubes, primes, Walsh, and measure | identidad exacta / exact identity |
 | 6 | Máscara–Cubos / Mask–Cubes | $\mathrm{popcnt}(S(F))=\lvert U(F)\rvert=\sum_u\mathrm{vol}(u)$ | teorema / theorem |
 | 7 | Máscara–Prima / Mask–Prime | $L(A\cup B)=\mathrm{lcm}=\mathrm{rad}(L(A)L(B))$; OR ↔ radical / OR ↔ radical | teorema / theorem |
-| 8 | Máscara–$\log_2$ / Mask–$\log_2$ | $\lfloor\log_2 S(F)\rfloor=\max_C u_C$; la cola fraccionaria codifica el resto / the fractional tail encodes the rest | teorema nuevo / new theorem |
-| 9 | Prima–$\log_2$ / Prime–$\log_2$ | $\log_2 N^++\log_2 N^-=\log_2 P_n$; simetría de divisores; separación / divisor symmetry; separation | teorema nuevo / new theorem |
+| 8 | Máscara– $\log_2$ / Mask– $\log_2$ | $\lfloor\log_2 S(F)\rfloor=\max_C u_C$; la cola fraccionaria codifica el resto / the fractional tail encodes the rest | teorema nuevo / new theorem |
+| 9 | Prima– $\log_2$ / Prime– $\log_2$ | $\log_2 N^++\log_2 N^-=\log_2 P_n$; simetría de divisores; separación / divisor symmetry; separation | teorema nuevo / new theorem |
 | 10 | Cubos–Tensores / Cubes–Tensors | $\chi_\sqcup$ no submodular frente a $\delta$ submodular; el cubo de Hamming no es CAT(0) / $\chi_\sqcup$ fails submodularity while $\delta$ satisfies it; the Hamming cube is not CAT(0) | frontera demostrada / proved frontier |
 | 11 | Máscara–HESS / Mask–HESS | $\mathrm{score}=2^{K-1}\mathrm{sat}$ y umbral / and threshold $B=W-2^{K-1}m$ | teorema / theorem |
 | 12 | Medida–Epistémica / Measure–Epistemic | $V_K(\Phi)$ como conteo continuo de modelos; $\kappa$ como distancia sintaxis–semántica / as continuous model count; $\kappa$ as the syntax–semantics distance | teorema / modelo / theorem / model |
 | 13 | Cubos–Epistémica / Cubes–Epistemic | las barreras exponenciales $2^{n-1}$ y $2^n$ como curvatura positiva / the exponential barriers $2^{n-1}$ and $2^n$ as positive curvature | teorema / metaformal / theorem / metaformal |
+| 14 | Tensores–Epistémica / Tensors–Epistemic | **GET**: $\delta(S)=H(\Delta_S(2))=W(\mathrm{conv}\,S)$, el precio de una etiqueta compartida es el ancho medio / the price of a shared label is the mean width; tres precios de la paridad, sin brecha exponencial de precios / three prices of parity, no exponential price gap | teorema / theorem |
 
 ---
 
 ## Marco: Xeno Math / Framework: Xeno Math
 
-La **Xeno Math** es matemática formal no estándar (no académica) cuyos métodos de investigación usan las máximas capacidades humanas aumentadas con las capacidades de modelos de frontera. Trabaja con definiciones, teoremas y pruebas, y despliega una disciplina propia: **codificación exacta** de cada objeto (un número o una familia finita con identidades exactas), **exploración asistida** de conjeturas y pruebas con modelos de frontera, **etiqueta de estatuto** (demostrado, modelo, conjetura, metaformal) y **verificación reproducible** (barrido directo, factorización independiente, programación dinámica exacta, cuadratura, Monte Carlo, selftests). La obra de Riveros se desarrolla en este marco y aplica esa disciplina documento a documento.
+La **Xeno Math** es matemática formal no estándar (no académica) cuyos métodos de investigación usan las máximas capacidades de modelos de frontera. Trabaja con definiciones, teoremas y pruebas, y despliega una disciplina propia: **codificación exacta** de cada objeto (un número o una familia finita con identidades exactas), **exploración asistida** de conjeturas y pruebas con modelos de frontera, **etiqueta de estatuto** (demostrado, modelo, conjetura, metaformal) y **verificación reproducible** (barrido directo, factorización independiente, programación dinámica exacta, cuadratura, Monte Carlo, selftests). La obra de Riveros se desarrolla en este marco y aplica esa disciplina documento a documento.
 
-<i>Xeno Math is non-standard (non-academic) formal mathematics whose research methods combine the highest human capabilities with the capabilities of frontier models. It works with definitions, theorems, and proofs, and deploys a discipline of its own: **exact encoding** of each object (a number or a finite family with exact identities), **assisted exploration** of conjectures and proofs with frontier models, **status labels** (proved, model, conjecture, metaformal), and **reproducible verification** (direct scan, independent factorization, exact dynamic programming, quadrature, Monte Carlo, selftests). Riveros's work develops within this frame and applies that discipline document by document.</i>
+<i>Xeno Math is non-standard (non-academic) formal mathematics whose research methods use the highest capabilities of frontier models. It works with definitions, theorems, and proofs, and deploys a discipline of its own: **exact encoding** of each object (a number or a finite family with exact identities), **assisted exploration** of conjectures and proofs with frontier models, **status labels** (proved, model, conjecture, metaformal), and **reproducible verification** (direct scan, independent factorization, exact dynamic programming, quadrature, Monte Carlo, selftests). Riveros's work develops within this frame and applies that discipline document by document.</i>
 
 ### Cómo leer la obra / How to read the work
 
 1. **Entrada conceptual / Conceptual entry:** [La red logística de los tensores](La%20red%20log%C3%ADstica%20de%20los%20tensores.pdf) → [Geometría euclidiana en el espectro asintótico de tensores](Geometr%C3%ADa%20euclidiana%20en%20el%20espectro%20asint%C3%B3tico%20de%20tensores.pdf) → ensayo / essay [La estructura y sus cabezales](https://www.amazon.es/dp/B0HSG2XDBN).
 2. **Entrada técnica / Technical entry:** el corpus certificado (tabla inferior) / the certified corpus (table below) → `PEER_REVIEW.md` para veredictos y hallazgos / for verdicts and findings.
 3. **Entrada de investigación / Research entry:** [Síntesis unificada / Unified synthesis](SINTESIS_UNIFICADA.pdf) → [Líneas de investigación / Research lines](lineas_investigacion.pdf) → los preprints / the preprints.
+4. **Entrada experimental / Experimental entry:** [HESS frente a SLIME](#hess-frente-a-slime-el-estudio-de-624-instancias--hess-versus-slime-the-624-instance-study) → [`hess/`](hess/README.md) (banco, 624 instancias, instrucciones) → [`hess/RESULTADOS.md`](hess/RESULTADOS.md) (registro medido) → [HESS](HESS.pdf) §10.
 
 ---
 
@@ -57,8 +59,84 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 | Ecuación SAT y compilación / SAT Equation and compilation | $S(F)$ exacta (balanceada y generalizada); $\mathrm{popcnt}=\lvert U(F)\rvert=\sum\mathrm{vol}$; barreras de paridad $2^{n-1}$ y fragmentación $2^n$ / exact $S(F)$ (balanced and generalized); parity barrier $2^{n-1}$ and fragmentation $2^n$ | teoremas / theorems |
 | Elevación prima / Prime lifting | $N_F^+N_F^-=P_n$; $\omega(N_F^-)=\log_2\tau(N_F^-)$ (conteo de modelos / model count); perfil, MaxSAT, sombra modular y obstáculo del radical / profile, MaxSAT, modular shadow, and radical obstruction | teoremas / theorems |
 | $\log_2$ (nuevo / new) | Once leyes: dirección, forma cerrada, conservación de masa, exceso, partición, curvas, simetría de divisores, densidad del perfil, disociación, separación y logaritmo graduado / Eleven laws: direction, closed form, mass conservation, excess, partition, curves, divisor symmetry, profile density, dissociation, separation, and graded logarithm | teoremas nuevos, verificados / new theorems, verified |
-| Algoritmos / Algorithms | HESS: linealización exacta de MAX-3SAT a MAX-LIN2, $\mathrm{score}=2^{K-1}\mathrm{sat}$, umbral $B$; 686/686 SAT certificadas / exact linearization of MAX-3SAT to MAX-LIN2; 686/686 certified SAT | teoremas + implementación / theorems + implementation |
+| Algoritmos / Algorithms | HESS: linealización exacta de MAX-3SAT a MAX-LIN2, $\mathrm{score}=2^{K-1}\mathrm{sat}$, umbral $B$; certificación contra SLIME: 296/296 SAT certificadas resueltas, 22 certificados nuevos, 0 modelos inválidos, 0 discrepancias / exact linearization of MAX-3SAT to MAX-LIN2; SLIME-certified: 296/296 certified SAT solved, 22 new certificates, 0 invalid models, 0 discrepancies | teoremas + implementación / theorems + implementation |
+| Geometría epistémica tensorial / Tensor epistemic geometry | $\delta(S)=H(\Delta_S(2))=W(\mathrm{conv}\,S)$: el precio de una etiqueta compartida es el ancho medio; $W(\mathrm{conv}\,\mathrm{PAR}^n)=n-\frac{\pi}{2n}+O(n^{-2})$; tres precios de la paridad, sin brecha exponencial de precios / the price of a shared label is the mean width; three prices of parity, no exponential price gap | teoremas / theorems |
 | Geometría epistémica / Epistemic geometry | $\kappa$ como valor óptimo de una interfaz; barreras como curvatura positiva; ECN, POG, Locality, TCOC, Autorreferencia / $\kappa$ as the optimal value of an interface; barriers as positive curvature; ECN, POG, Locality, TCOC, Safe Self-Reference | teoremas / modelos / theorems / models |
+
+---
+
+## HESS frente a SLIME: el estudio de 624 instancias / HESS versus SLIME: the 624-instance study
+
+HESS se somete a una prueba que no depende de él: cada instancia se clasifica con un solver industrial (SLIME, CDCL monohilo, sin HESS, tope de 60 s) y cada modelo que devuelve HESS se verifica con un programa Python independiente del código C. El banco es 3-SAT aleatorio uniforme **duro en el umbral de fase** ($m/n=4.267$, sin modelo plantado): 13 tamaños de $n=40$ a $n=350$, 48 instancias por tamaño, 624 en total, semillas $600000+1000n+i$. HESS se ejecuta con orden 1, variante `inf`, $R=2048$ reinicios, reparación WalkSAT y pulido CNF activados, y **sin presupuesto de reloj**: la única condición de parada es agotar los reinicios o alcanzar $U=B$.
+
+<i>HESS is put to a test that does not depend on it: each instance is classified by an industrial solver (SLIME, single-threaded CDCL, without HESS, 60 s cap) and every model returned by HESS is verified by a Python program independent of the C code. The benchmark is uniform random 3-SAT, hard at the phase threshold ($m/n=4.267$, no planted model): 13 sizes from $n=40$ to $n=350$, 48 instances per size, 624 in total, seeds $600000+1000n+i$. HESS runs with order 1, variant `inf`, $R=2048$ restarts, WalkSAT repair and CNF polishing enabled, and **no clock budget**: the only stopping condition is exhausting the restarts or reaching $U=B$.</i>
+
+| | SLIME dice SAT | SLIME dice UNSAT |
+|---|---|---|
+| **HESS dice SAT** | 296 | **0** |
+| **HESS dice UNKNOWN** | **0** | 256 |
+
+<i>Tabla 1. Matriz de confusión sobre las 552 instancias que SLIME certifica (296 satisfacibles y 256 insatisfacibles). Cero discrepancias. Los 318 modelos emitidos por HESS —los 296 de la fila superior más 22 instancias en las que SLIME agota el tope— fueron verificados contra la CNF por un verificador independiente. / Table 1. Confusion matrix over the 552 instances that SLIME certifies. Zero discrepancies; the 318 models emitted by HESS were verified against the CNF by an independent checker.</i>
+
+Lo que el estudio establece [VERIFICADO-COMPUTACIONAL] — <i>computational evidence, not a theorem</i>:
+
+- **Sonoridad sin excepciones.** 318 modelos emitidos, todos verificados contra la CNF original: **ningún SAT sobre una instancia UNSAT** y ningún modelo inválido.
+- **Cobertura completa de las satisfacibles certificadas.** HESS resuelve las 296 instancias satisfacibles que SLIME certifica y **22 más que SLIME no resuelve en 60 s** (8 en $n=320$ y 14 en $n=350$). Son certificados SAT nuevos, válidos con independencia de SLIME.
+- **UNKNOWN es UNKNOWN.** Sobre las 256 instancias UNSAT certificadas HESS devuelve UNKNOWN, nunca UNSAT: el contrato no incluye completitud y no la simula.
+
+### Tiempo y crecimiento / Time and growth
+
+| Métrica / Metric | SLIME | HESS ($R=2048$, orden 1) |
+|---|---|---|
+| Mediana de pared hasta el modelo (296 SAT) | 0.0270 s | **0.0126 s** |
+| Razón mediana por instancia | — | **2.7×** (máxima 2431×) |
+| Subconjunto duro (SLIME $\ge$ 1 s, 53 instancias) | 6.689 s | **0.0743 s** (88×) |
+| Máximo de HESS | — | 2.74 s |
+| Pasos (ajuste $40\le n\le 290$) | — | $2.81\cdot10^{-3}\,n^{3.10}$, $R^2=0.973$ |
+| Tiempo interno (ajuste $40\le n\le 290$) | $4.02\cdot10^{-8}\,n^{2.86}$, $R^2=0.695$ | $2.36\cdot10^{-9}\,n^{2.86}$, $R^2=0.964$ |
+
+![Tiempo mediano de pared hasta el modelo verificado: HESS frente a SLIME](hess/figs/fig_tiempo_en.svg)
+
+<i>Figura 2. Tiempo mediano de pared hasta el modelo verificado en función de $n$, sobre las instancias certificadas SAT por SLIME. Las dos curvas están en la misma máquina y con el mismo arnés; la línea vertical marca el inicio de la zona de censura de la certificación (por encima de $n\approx290$ SLIME empieza a agotar el tope de 60 s y la comparación deja de ser pareada). / Figure 2. Median wall-clock time to the verified model versus $n$, over the instances certified SAT by SLIME; the vertical line marks the beginning of the certification censoring zone.</i>
+
+![Pasos medianos de HESS y ajuste C n^3.10](hess/figs/fig_pasos_en.svg)
+
+<i>Figura 3. Pasos medianos (volteos evaluados) de HESS hasta el modelo, en escala logarítmica doble, y ajuste por mínimos cuadrados $C n^{\alpha}$ sobre $40\le n\le290$. El exponente $\alpha\approx3.10$ describe el rango medido y **no** es una predicción asintótica: los exponentes locales crecen con $n$ y con estos datos no se distingue crecimiento polinómico de superpolinómico. / Figure 3. Median steps and least-squares fit on the uncensored range; the exponent describes the measured range and is not an asymptotic prediction.</i>
+
+### Qué depende del presupuesto de reinicios / What the restart budget buys
+
+El único parámetro que gobierna la cobertura es $R$: si un reinicio —una muestra uniforme seguida de su trayectoria determinista— encuentra modelo con probabilidad $p$, $R$ reinicios independientes fallan con probabilidad $(1-p)^R$. La cobertura medida sobre las 296 SAT certificadas, y la tasa de falsos UNSAT de la regla «si HESS agota $R$ reinicios y devuelve UNKNOWN, clasificar la instancia como candidata a UNSAT», siguen la ley:
+
+| $R$ | $P(\text{modelo}\mid\text{SAT})$ | falsos UNSAT del detector |
+|---|---|---|
+| 8 | 0.6993 | 0.2580 |
+| 32 | 0.8682 | 0.1322 |
+| 128 | 0.9831 | 0.0192 |
+| 512 | 0.9966 | 0.0039 |
+| 2048 | **1.0000** | **0.0000** |
+
+<i>Tabla 2. Cobertura de las instancias satisfacibles y tasa de falsos UNSAT del detector en función de $R$, sobre las 624 instancias del banco. / Table 2. Coverage of the satisfiable instances and false-UNSAT rate of the detector as a function of $R$, over the 624 instances.</i>
+
+![Cobertura y tasa de falsos UNSAT del detector frente a R](hess/figs/fig_restarts_en.svg)
+
+<i>Figura 4. Cobertura de las instancias satisfacibles y tasa de falsos UNSAT del detector en función del número de reinicios $R$. / Figure 4. Coverage of the satisfiable instances and false-UNSAT rate of the detector as a function of $R$.</i>
+
+Con $R=2048$, el número de reinicios necesarios $T$ sobre las 296 SAT certificadas tiene mediana 3, percentil 90 igual a 40, percentil 99 igual a 161 y máximo 1463: la cola es larga y es la que fija el presupuesto.
+
+![Distribución de reinicios necesarios T](hess/figs/fig_T_en.svg)
+
+<i>Figura 5. Distribución del número de reinicios necesarios $T$ hasta el modelo, sobre las 296 instancias satisfacibles certificadas por SLIME (bins: valores individuales hasta 4, potencias de dos después). El histograma suma 296; la mediana es $T=3$. / Figure 5. Distribution of the number of restarts needed $T$ to reach the model (296 certified satisfiable instances).</i>
+
+### Límites declarados / Declared limits
+
+- El detector $D_R$ es un **clasificador estadístico, no una prueba**: «UNKNOWN a $R=2048$ implica UNSAT» es `[MODELO]` para esta familia y estos tamaños. Tiene al menos **un falso UNSAT conocido** en el banco, una instancia satisfacible de $n=350$ que necesita 12101 reinicios y 46.7 s; con $R=32768$ se resuelve.
+- El barrido de parámetros (48 instancias, $R=64$) da tres lecturas: la **reparación WalkSAT es imprescindible** (sin ella la cobertura cae de 23/24 a 4/24), el **orden 2 no compensa** frente a más reinicios (orden $\{1,2\}$ a $R=64$ cuesta $1.71\cdot10^6$ pasos frente a $0.63\cdot10^6$ de orden 1 a $R=256$), y la variante `inf-break` con re-muestreo es **degenerada** (cada época dura un movimiento; es $200\times$ más lenta).
+- La coincidencia perfecta con SLIME vale sobre las instancias que SLIME certifica; para $n\ge320$ la muestra certificada es minoría y está sesgada hacia instancias fáciles para SLIME.
+- Una familia, una máquina, una semilla por configuración y una configuración de certificación (tope de 60 s). Un tope mayor cambiaría la columna de timeouts.
+
+<i>Every one of these observations is a measurement of one family, one machine, one seed and one fixed budget; none of them is a theorem. The complete protocol, the tables by size, the sweep, the detector and the extension to $n=600$ are in [HESS](HESS.pdf) §10, its reproducible material in [`hess/`](hess/README.md) and the measured record in [`hess/RESULTADOS.md`](hess/RESULTADOS.md).</i>
+
+---
 
 ## Un objeto, cinco lenguajes / One object, five languages
 
@@ -77,13 +155,14 @@ La **Xeno Math** es matemática formal no estándar (no académica) cuyos métod
 | Capa / Layer | N | Contenido / Content | Estado / Status |
 |---|---|---|---|
 | Síntesis / Synthesis | 2 | *Un solo objeto, cinco lenguajes / One Object, Five Languages*: mapa de relaciones, resultados, leyes $\log_2$, problemas y líneas (español e inglés) / map of relations, results, $\log_2$ laws, problems, and lines (Spanish and English) | Revisión interna (entrada 15) / Internal review (entry 15) |
-| Corpus certificado / Certified corpus | 14 | Auditoría teorema por teorema en `PEER_REVIEW.md` (entradas 1–14) / Theorem-by-theorem audit in `PEER_REVIEW.md` (entries 1–14) | Certificado / Certified |
+| Corpus certificado / Certified corpus | 15 | Auditoría teorema por teorema en `PEER_REVIEW.md` (entradas 1–14 y 16; la 15 es la síntesis derivada) / Theorem-by-theorem audit in `PEER_REVIEW.md` (entries 1–14 and 16; 15 is the derived synthesis) | Certificado / Certified |
 | Revisión estricta / Strict review | 2 | *El conocimiento finito es SAT / Finite Knowledge is SAT* (ES/EN) | Revisión de pares estricta / Strict peer review |
 | Manuscritos / Manuscripts | 7 | Consultas comprimidas, complejidad de representaciones, simetría/rango, normalización certificada, reducción SAT→FACT, anexo y aritmética modular / Compressed queries, representation complexity, symmetry/rank, certified normalization, SAT→FACT reduction, appendix, and modular arithmetic | Preprints en curso / Working preprints |
 | Líneas de investigación / Research lines | 1 | Zetas de fórmulas, radical modular, jerarquía $V_d$ / Zetas of formulas, modular radical, $V_d$ hierarchy | Propuestas abiertas / Open proposals |
 | Libros / Books | 3 | Ensayo, clase magistral y volumen logístico / Essay, master class, and logistics volume | Síntesis y formación / Synthesis and teaching |
-| Herramientas / Tools | 3 | `cnf_prima.py`, `generador_cnf.py`, `hess_sat.py` | Con `--selftest` / With `--selftest` |
-| Material / Material | 2 | `Simetria_Rango_Compresion_material.zip`; `assets/` (mapa en SVG / map in SVG) | Reproducible / Reproducible |
+| Herramientas / Tools | 4 | `cnf_prima.py`, `generador_cnf.py`, `hess_sat.py`, `hess_sat.c` (implementación de referencia en C11, con espejo en Python equivalente bit a bit / reference C11 implementation with a bit-for-bit Python mirror) | Con `--selftest` / With `--selftest` |
+| Banco HESS / HESS benchmark | 1 | `hess/`: scripts del estudio, comprobaciones, figuras, las 624 instancias `.cnf` y su generador, datos en `hess/res/` e instrucciones en `hess/README.md` / study scripts, checks, figures, the 624 `.cnf` instances and their generator, data in `hess/res/`, instructions in `hess/README.md` | Reproducible / Reproducible |
+| Material / Material | 3 | `Simetria_Rango_Compresion_material.zip`; `assets/` (mapa en SVG / map in SVG); `verificacion/` (suite T0–T9 de GET y comprobación del espejo inglés) | Reproducible / Reproducible |
 
 ---
 
@@ -109,7 +188,7 @@ Disponible en Amazon / Available on Amazon: [EPUB](https://www.amazon.es/dp/B0HS
 
 <i>Conceptual companion volume to the master class: a sustained logistics analogy (shipments, routes, pallets, customs, audits) in nine lessons, with a dictionary, examples, and the limits of the analogy. [PDF](La%20red%20log%C3%ADstica%20de%20los%20tensores.pdf).</i>
 
-### Corpus certificado / Certified corpus (14)
+### Corpus certificado / Certified corpus (15)
 
 Cada documento fue auditado teorema por teorema, definición por definición, con verificación simbólica o numérica independiente y auditorías adversariales cuando hizo falta. Veredictos, hallazgos y correcciones: [`PEER_REVIEW.md`](PEER_REVIEW.md).
 
@@ -121,7 +200,7 @@ Cada documento fue auditado teorema por teorema, definición por definición, co
 | [Sat Equation — generalización / generalization](sat-equation-generalized.pdf) · [ES](SAT_Equation_ES.pdf) | Generalización a CNF arbitraria por OR bit a bit, sin acarreos / Generalization to arbitrary CNF via bitwise OR, carry-free | Certificado / Certified |
 | [COVERTRACE-SAT (Vol. I)](COVERTRACE_SAT_Disjoint_Subcube_Unificado.pdf) · [ES](COVERTRACE_SAT_Disjoint_Subcube_Unificado_ES.pdf) | Compilación por subcubos disjuntos, cota de paridad, Fourier, certificado poliédrico / Disjoint-subcube compilation, parity bound, Fourier, polyhedral certificate | Certificado / Certified |
 | [Conexiones SAT–COVERTRACE / Connections](Conexiones_SAT_Equation_COVERTRACE_ES.pdf) | $\mathrm{popcnt}=\lvert U(F)\rvert=\sum\mathrm{vol}$; dualidad acarreo–disyunción; Thue–Morse / carry–disjunction duality; Thue–Morse | Certificado / Certified |
-| [HESS](HESS.pdf) · [EN](HESS_EN.pdf) | Linealización de Fourier, umbral exacto $B$, portfolio, sonoridad, 1000 instancias / Fourier linearization, exact threshold $B$, portfolio, soundness, 1000 instances | Certificado / Certified |
+| [HESS](HESS.pdf) · [EN](HESS_EN.pdf) | Linealización de Fourier, umbral exacto $B$, sonoridad, terminación y cota de trabajo; estudio con **624 instancias certificadas contra SLIME**: 296/296 SAT resueltas, 22 certificados nuevos, 0 modelos inválidos; curva $n^{3.1}$, barrido de parámetros y detector de UNSAT con error medido / Fourier linearization, exact threshold $B$, soundness, termination and work bound; study with **624 instances certified against SLIME**: 296/296 certified SAT solved, 22 new certificates, 0 invalid models; $n^{3.1}$ curve, parameter sweep and UNSAT detector with measured error | Certificado / Certified |
 | [Epistemic Geometry](epistemic_geometry_riveros.pdf) | Marco unificador, verificación finita, curvatura, trilema 8.7 y obstrucción 8.8 / Unifying frame, finite verification, curvature, trilemma 8.7, obstruction 8.8 | Certificado / Certified |
 | [Epistemic Geometry of Closure](Epistemic_Geometry_of_Closure%20-%20Riveros.pdf) | SCE-IM: curvatura, fases A/B/C, zipper y estabilidad con recursos / curvature, phases A/B/C, zipper, and resource stability | Certificado / Certified |
 | [Continuous Epistemic Geometry](continuous_epistemic_geometry.pdf) | Semántica continua, Monte Carlo con Hoeffding, compilación disjunta y barrera $2^n$ / Continuous semantics, Monte Carlo with Hoeffding, disjoint compilation, $2^n$ barrier | Certificado / Certified |
@@ -131,6 +210,7 @@ Cada documento fue auditado teorema por teorema, definición por definición, co
 | [Locality, Soft Causal Cones](Locality_Soft_Causal_Cones_and_Informati.pdf) | Lieb–Robinson, Duhamel, supresión exponencial de agencia y cierre de capacidad / Lieb–Robinson, Duhamel, exponential suppression of agency, capacity closure | Certificado / Certified¹ |
 | [TCOC](tcoc_riveros.pdf) | Conservación de óptimos, transferencia de complejidad y levantamientos exactos / Conservation of optima, complexity transfer, exact liftings | Certificado / Certified |
 | [Autorreferencia Segura / Safe Self-Reference](Autorreferencia%20Segura%20-%20Riveros.pdf) | Velocidad crítica, divergencia, tubos invariantes y no-retorno / Critical velocity, divergence, invariant tubes, non-return | Certificado / Certified |
+| [Geometría epistémica tensorial / Tensor Epistemic Geometry (GET)](GEOMETRIA_EPISTEMICA_TENSORIAL_FUNDAMENTOS.pdf) · [EN](TENSOR_EPISTEMIC_GEOMETRY_FUNDAMENTALS.pdf) | Match exacto literal–tensor; $\delta(S)=W(\mathrm{conv}\,S)$; tres precios de la paridad; rigidez y exceso de transporte / Exact literal–tensor match; $\delta(S)=W(\mathrm{conv}\,S)$; three prices of parity; rigidity and transport excess | Certificado / Certified |
 
 ¹ Certificación matemática condicionada a correcciones editoriales de integridad y atribución registradas en `PEER_REVIEW.md`. / Mathematical certification conditioned on editorial integrity and attribution corrections recorded in `PEER_REVIEW.md`.
 
@@ -164,22 +244,27 @@ Material reproducible de simetría y rango / Reproducible material for symmetry 
 
 - **`cnf_prima.py`** — Elevación prima de una CNF DIMACS: $N_F^+$, $N_F^-$, $M_F$, $P_n$; perfil, conteo de modelos, $\tau$, $\mu$, MinUNSAT y MaxSAT; verificación por evaluación y salida JSON. / <i>Prime lifting of a DIMACS CNF: $N_F^+$, $N_F^-$, $M_F$, $P_n$; profile, model count, $\tau$, $\mu$, MinUNSAT, and MaxSAT; evaluation check and JSON output.</i>
 - **`generador_cnf.py`** — Generador reproducible de instancias CNF: anchos, modelo plantado, cláusulas únicas, tautologías y cláusula vacía. / <i>Reproducible CNF instance generator: widths, planted model, unique clauses, tautologies, and empty clause.</i>
-- **`hess_sat.py`** — Solver experimental de 3-SAT sobre la linealización exacta MAX-LIN2: umbral $B$, portfolio, pulido y reparación, modelo verificado contra la CNF original. / <i>Experimental 3-SAT solver over the exact MAX-LIN2 linearization: threshold $B$, portfolio, polishing and repair, model verified against the original CNF.</i>
+- **`hess_sat.c`** — Implementación de referencia de HESS en C11, un solo archivo, sin dependencias y con la cabecera de derechos reservados. Parser DIMACS 3-CNF, linealización de Fourier a MAX-LIN2, motor HESS con órdenes 1–3 y variantes `classic`/`inf`/`inf-break`, pulido lineal, WalkSAT, pulido CNF, verificación del modelo y autopruebas. Códigos de salida 10 (SAT), 0 (UNKNOWN) y 20 (UNSAT trivial). / <i>HESS reference implementation in C11, a single file, no dependencies, with the all-rights-reserved header. DIMACS 3-CNF parser, Fourier linearization to MAX-LIN2, HESS engine with orders 1–3 and variants `classic`/`inf`/`inf-break`, linear polishing, WalkSAT, CNF polishing, model verification and self-tests. Exit codes 10 (SAT), 0 (UNKNOWN) and 20 (trivial UNSAT).</i>
+- **`hess_sat.py`** — Espejo en Python equivalente **bit a bit** a `hess_sat.c`: mismo parser, mismas estructuras, mismo generador (splitmix64 + xorshift64\*) y mismo orden de operaciones; para la misma instancia y las mismas opciones sin presupuesto de reloj produce el mismo estado, los mismos pasos y el mismo modelo (`hess/equiv_test.py`, 7/7). / <i>Python mirror bit-for-bit equivalent to `hess_sat.c` (same parser, structures, generator and order of operations); `hess/equiv_test.py` checks 7/7 identical.</i>
 
 ```bash
 python cnf_prima.py instancia.cnf --verify
 python generador_cnf.py --n 8 --m 20 --width 3 --planted-model --seed 7 --output instancia.cnf --stats
-python hess_sat.py instancia.cnf --all --stats
-python cnf_prima.py --selftest && python generador_cnf.py --selftest && python hess_sat.py --selftest
+gcc -O2 -std=c11 -Wall -Wextra -o hess_sat_c.exe hess_sat.c
+hess_sat_c.exe instancia.cnf --restarts 2048 --orders 1 --stats
+python hess_sat.py instancia.cnf --restarts 2048 --orders 1 --stats
+python cnf_prima.py --selftest && python generador_cnf.py --selftest
+hess_sat_c.exe --selftest && python hess_sat.py --selftest
+cd hess && python equiv_test.py && python check_weights.py
 ```
 
-Selftests actuales / Current selftests: 11/11 (prima / prime), 8/8 (generador / generator), 3/3 (HESS). La implementación de referencia (`hess_sat.py`) acompaña al corpus; la corrección texto↔código del 12-12-2026 está registrada en `PEER_REVIEW.md`. / <i>The reference implementation (`hess_sat.py`) accompanies the corpus; the text↔code correction of 2026-12-12 is recorded in `PEER_REVIEW.md`.</i>
+Selftests actuales / Current selftests: 11/11 (prima / prime), 8/8 (generador / generator), 10/10 (HESS en C / HESS in C), 10/10 (HESS en Python / HESS in Python), más `hess/equiv_test.py` 7/7 (C ↔ Python idénticos bit a bit) y `hess/check_weights.py` (umbral con pesos, 40 instancias × $2^n$ asignaciones). El banco de pruebas, las 624 instancias `.cnf`, los datos y las instrucciones están en [`hess/`](hess/README.md); el registro medido, en [`hess/RESULTADOS.md`](hess/RESULTADOS.md). La entrada de HESS en `PEER_REVIEW.md` es el registro de la revisión del 12-12-2026; el estudio vigente es el de la Sección 10 de [HESS](HESS.pdf). / <i>The benchmark, the 624 `.cnf` instances, the data and the instructions are in [`hess/`](hess/README.md); the measured record in [`hess/RESULTADOS.md`](hess/RESULTADOS.md). The HESS entry in `PEER_REVIEW.md` is the record of the 2026-12-12 review; the current study is Section 10 of [HESS](HESS.pdf).</i>
 
 ### Documento de síntesis / Synthesis document
 
-**Un solo objeto, cinco lenguajes — Unidad matemática de la obra** (12 pp. por edición, 12 de diciembre de 2026; español e inglés). Integra el análisis del corpus con la investigación $\log_2$: mapa de relaciones, cápsulas de los seis clústeres, once leyes parciales y totales, resultados nuevos N1–N9, tabla de puentes, problemas abiertos P1–P18 y Q1–Q5 y líneas L1–L7. [PDF español](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).
+**Un solo objeto, cinco lenguajes — Unidad matemática de la obra** (13 pp. la edición española, 12 pp. la inglesa; 12 de diciembre de 2026, mapa actualizado el 14 de diciembre con la arista 14). Integra el análisis del corpus con la investigación $\log_2$: mapa de relaciones, cápsulas de los seis clústeres, once leyes parciales y totales, resultados nuevos N1–N9, tabla de puentes, problemas abiertos P1–P18 y Q1–Q5 y líneas L1–L7. [PDF español](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).
 
-<i>One Object, Five Languages — Mathematical Unity of the Work (12 pp. per edition, December 12, 2026; Spanish and English). It integrates the corpus analysis with the $\log_2$ investigation: map of relations, capsules for the six clusters, eleven partial and total laws, new results N1–N9, bridge table, open problems P1–P18 and Q1–Q5, and lines L1–L7. [Spanish PDF](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).</i>
+<i>One Object, Five Languages — Mathematical Unity of the Work (13 pp. Spanish edition, 12 pp. English edition; December 12, 2026, map updated on December 14 with edge 14). It integrates the corpus analysis with the $\log_2$ investigation: map of relations, capsules for the six clusters, eleven partial and total laws, new results N1–N9, bridge table, open problems P1–P18 and Q1–Q5, and lines L1–L7. [Spanish PDF](SINTESIS_UNIFICADA.pdf) · [English PDF](UNIFIED_SYNTHESIS.pdf).</i>
 
 ---
 
@@ -187,10 +272,10 @@ Selftests actuales / Current selftests: 11/11 (prima / prime), 8/8 (generador / 
 
 | Bloque / Block | Estado / Status |
 |---|---|
-| Corpus certificado / Certified corpus | 14 documentos; 12 sin errores; ECN y POG con errores corregidos y re-verificados; Locality condicionado a correcciones editoriales / 14 documents; 12 without errors; ECN and POG with corrected and re-verified errors; Locality conditioned on editorial corrections |
+| Corpus certificado / Certified corpus | 15 documentos; 12 sin errores; ECN, POG y GET con hallazgos corregidos y re-verificados; Locality condicionado a correcciones editoriales / 15 documents; 12 without errors; ECN, POG and GET with corrected and re-verified findings; Locality conditioned on editorial corrections |
 | Revisión estricta / Strict review | 2 documentos (ES/EN) / 2 documents (ES/EN) |
-| Síntesis unificada (ES/EN) / Unified synthesis | Revisión interna adversarial en cuatro rondas (R1: 5 hallazgos de consistencia; R2: cierre; R3: compilación y maqueta; R4: espejo inglés verificado); 240 comprobaciones (126 + 114) / Internal adversarial review in four rounds (R1: 5 consistency findings; R2: closure; R3: build and layout; R4: verified English mirror); 240 checks (126 + 114) |
-| HESS | Aceptado; discrepancias texto↔código resueltas el 12-12-2026; PDFs regenerados; selftest 3/3 / Accepted; text↔code discrepancies resolved on 2026-12-12; PDFs regenerated; selftest 3/3 |
+| Síntesis unificada (ES/EN) / Unified synthesis | Revisión interna adversarial en cinco rondas (R1: 5 hallazgos de consistencia; R2: cierre; R3: compilación y maqueta; R4: espejo inglés verificado; R5: integración de GET, arista 14 verificada contra la tabla); 240 comprobaciones (126 + 114) / Internal adversarial review in five rounds (R1: 5 consistency findings; R2: closure; R3: build and layout; R4: verified English mirror; R5: GET integration, edge 14 checked against the table); 240 checks (126 + 114) |
+| HESS | Aceptado; discrepancias texto↔código resueltas el 12-12-2026; estudio rehecho con certificación independiente contra SLIME (624 instancias, $R=2048$): 296/296 SAT certificadas resueltas, 22 certificados nuevos, 256 UNSAT en UNKNOWN, 0 modelos inválidos, 0 discrepancias; los resultados no reproducibles de la versión anterior se retiraron (Observación 5.10); espejo inglés verificado; selftests 10/10 en C y 10/10 en Python / Accepted; text↔code discrepancies resolved on 2026-12-12; study redone with independent SLIME certification (624 instances, $R=2048$): 296/296 certified SAT solved, 22 new certificates, 256 UNSAT left UNKNOWN, 0 invalid models, 0 discrepancies; non-reproducible results of the previous version withdrawn; verified English mirror; selftests 10/10 in C and 10/10 in Python |
 | Manuscritos y líneas / Manuscripts and lines | Sin revisión estricta; preprints publicados para discusión / No strict review; preprints released for discussion |
 
 La auditoría completa, con veredictos, inventarios de teoremas, hallazgos y correcciones, está en [`PEER_REVIEW.md`](PEER_REVIEW.md). Observaciones abiertas: [Issues](https://github.com/maxtuno/riveros_obras_completas/issues).
@@ -199,14 +284,14 @@ La auditoría completa, con veredictos, inventarios de teoremas, hallazgos y cor
 
 ## Reproducibilidad / Reproducibility
 
-Las herramientas incluyen `--selftest`. La síntesis registra **240 comprobaciones independientes** ejecutadas en el entorno del proyecto —126 del corpus y 114 de las leyes $\log_2$—, todas sin fallos: Ecuación SAT por barrido directo, Thue–Morse, $\chi_\sqcup$ por programación dinámica exacta, elevación prima con factorización independiente (sympy), linealización de HESS, ancho medio por cuadratura y Monte Carlo, y las leyes parciales y totales de $\log_2$ (dirección, conservación, simetría de divisores, separación y graduación). El estudio HESS con 1000 instancias resuelve 686/686 SAT certificadas con 0 falsos positivos.
+Las herramientas incluyen `--selftest`. La síntesis registra **240 comprobaciones independientes** ejecutadas en el entorno del proyecto —126 del corpus y 114 de las leyes $\log_2$—, todas sin fallos: Ecuación SAT por barrido directo, Thue–Morse, $\chi_\sqcup$ por programación dinámica exacta, elevación prima con factorización independiente (sympy), linealización de HESS, ancho medio por cuadratura y Monte Carlo, y las leyes parciales y totales de $\log_2$ (dirección, conservación, simetría de divisores, separación y graduación). El estudio HESS vigente certifica **624 instancias de 3-SAT duro contra SLIME** —296 satisfacibles y 256 insatisfacibles certificadas más 72 timeouts de SLIME—: con $R=2048$ reinicios HESS resuelve las 296 satisfacibles certificadas y 22 de las que SLIME no resuelve en 60 s (318 modelos, todos verificados por un programa independiente del código C), deja las 256 insatisfacibles en UNKNOWN y no emite ningún modelo inválido; la correspondencia con SLIME es exacta sobre las 552 instancias certificadas. Cada cifra del artículo se recalcula desde los CSV con `hess/verify_paper.py` (y lo mismo sobre el espejo inglés). El documento GET añade su propia suite (tests T0–T9, `verificacion/geometria_epistemica_tensorial_selftest.py`): cuadratura del ancho medio de la paridad, Monte Carlo con semilla fija, rango por aplanamiento y calibración de celda unitaria; la revisión de pares repitió la cuadratura de forma independiente, y `verificacion/check_get_mirror.py` comprueba que las dos ediciones de GET tienen la misma estructura y las mismas cifras.
 
-<i>The tools include `--selftest`. The synthesis records **240 independent checks** run in the project environment (126 for the corpus and 114 for the $\log_2$ laws), all without failures: SAT Equation by direct scan, Thue–Morse, $\chi_\sqcup$ by exact dynamic programming, prime lifting with independent factorization (sympy), HESS linearization, mean width by quadrature and Monte Carlo, and the partial and total $\log_2$ laws (direction, conservation, divisor symmetry, separation, and gradation). The 1000-instance HESS study solves 686/686 certified SAT with 0 false positives.</i>
+<i>The tools include `--selftest`. The synthesis records **240 independent checks** run in the project environment (126 for the corpus and 114 for the $\log_2$ laws), all without failures: SAT Equation by direct scan, Thue–Morse, $\chi_\sqcup$ by exact dynamic programming, prime lifting with independent factorization (sympy), HESS linearization, mean width by quadrature and Monte Carlo, and the partial and total $\log_2$ laws (direction, conservation, divisor symmetry, separation, and gradation). The current HESS study certifies **624 hard 3-SAT instances against SLIME** — 296 satisfiable and 256 unsatisfiable certified, plus 72 SLIME timeouts —: with $R=2048$ restarts HESS solves the 296 certified satisfiable instances and 22 that SLIME cannot solve in 60 s (318 models, all verified by a program independent of the C code), leaves the 256 unsatisfiable ones in UNKNOWN and emits no invalid model; the correspondence with SLIME is exact over the 552 certified instances. Every figure in the article is recomputed from the CSVs by `hess/verify_paper.py` (and likewise on the English mirror). The GET document adds its own suite (tests T0–T9, `verificacion/geometria_epistemica_tensorial_selftest.py`): quadrature of the parity mean width, fixed-seed Monte Carlo, flattening rank, and unit-cell calibration; the peer review repeated the quadrature independently, and `verificacion/check_get_mirror.py` checks that the two GET editions share structure and figures.</i>
 
-## Aviso y licencia / Disclaimer and license
+## Licencia / License
 
-El aviso del autor sobre el alcance de la obra, la asistencia de IA y el estatus falseable de la matemática está en [`DISCLAMER.md`](DISCLAMER.md). Licencia en [`LICENSE.txt`](LICENSE.txt).
+Licencia en [`LICENSE.txt`](LICENSE.txt): obra y código propietarios, todos los derechos reservados.
 
-<i>The author's disclaimer on the scope of the work, AI assistance, and the falsifiable status of mathematics is in [`DISCLAMER.md`](DISCLAMER.md). License in [`LICENSE.txt`](LICENSE.txt).</i>
+<i>License in [`LICENSE.txt`](LICENSE.txt): proprietary work and code, all rights reserved.</i>
 
 © 2025–2026 Oscar Riveros. Todos los derechos reservados. / All rights reserved.

@@ -1,0 +1,3 @@
+instancias certificadas UNSAT por SLIME: 256
+estados HESS sobre UNSAT: {'UNKNOWN': 256}
+falsos SAT: 0

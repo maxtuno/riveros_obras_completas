@@ -1,0 +1,19 @@
+seed=60000 orig=  1.17s mod=  0.30s diff= -0.87s
+seed=60004 orig=  0.42s mod=  0.02s diff= -0.41s
+seed=60005 orig=  0.51s mod=  1.18s diff= +0.67s
+seed=60006 orig=  0.04s mod=  0.22s diff= +0.18s
+seed=60007 orig=  0.40s mod=  1.41s diff= +1.00s
+seed=60009 orig=  0.44s mod=  0.53s diff= +0.09s
+seed=60013 orig=  1.65s mod=  1.76s diff= +0.11s
+seed=60016 orig=  0.42s mod=  0.10s diff= -0.32s
+seed=60017 orig=  1.00s mod=  0.23s diff= -0.77s
+seed=60019 orig=  0.02s mod=  0.57s diff= +0.55s
+seed=60020 orig=  0.07s mod=  0.13s diff= +0.06s
+seed=60021 orig=  0.38s mod=  0.22s diff= -0.16s
+seed=60022 orig=  0.05s mod=  0.01s diff= -0.04s
+seed=60023 orig=  0.95s mod=  1.38s diff= +0.43s
+seed=60025 orig=  2.24s mod=  3.93s diff= +1.69s
+seed=60027 orig=  0.37s mod=  2.71s diff= +2.33s
+seed=60029 orig=  2.61s mod=  1.44s diff= -1.17s
+
+# n=17 victorias del modificado=7 mediana(diff mod-orig)=+0.09s p(bilateral)=0.6291

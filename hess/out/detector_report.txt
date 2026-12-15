@@ -1,0 +1,42 @@
+## Regla DETECTOR a distintos presupuestos
+
+| R | HESS=UNKNOWN | de ellos UNSAT(SLIME) | de ellos SAT(SLIME) | precision UNSAT | falsos UNSAT |
+|---|---|---|---|---|---|
+| 8 | 414 | 256 | 89 | 0.7420 | 0.2580 |
+| 32 | 357 | 256 | 39 | 0.8678 | 0.1322 |
+| 128 | 316 | 256 | 5 | 0.9808 | 0.0192 |
+| 512 | 308 | 256 | 1 | 0.9961 | 0.0039 |
+| 2048 | 306 | 256 | 0 | 1.0000 | 0.0000 |
+
+## Cobertura de SAT y distribucion de reinicios necesarios
+
+| R | P(resuelta \| SAT) | P(no resuelta \| SAT) |
+|---|---|---|
+| 8 | 0.6993 | 0.3007 |
+| 32 | 0.8682 | 0.1318 |
+| 128 | 0.9831 | 0.0169 |
+| 512 | 0.9966 | 0.0034 |
+| 2048 | 1.0000 | 0.0000 |
+
+T = reinicios necesarios sobre las 296 SAT certificadas: mediana 3, p90 40, p99 161, max 1463
+
+| R | SAT con T > R | fraccion |
+|---|---|---|
+| 8 | 89 | 0.3007 |
+| 32 | 39 | 0.1318 |
+| 128 | 5 | 0.0169 |
+| 512 | 1 | 0.0034 |
+| 1024 | 1 | 0.0034 |
+| 2048 | 0 | 0.0000 |
+
+instancias UNKNOWN a R=2048 con n>=290: 75
+  con R=8192: 75 ejecutadas, 0 pasan a SAT (0.0000)
+  con R=32768: 75 ejecutadas, 1 pasan a SAT (0.0133)
+  -> la regla DETECTOR a R=2048 tiene, en este banco, 1 falso UNSAT sobre 75 candidatas a n>=290
+
+## Deficit final (m - best_sat) por clase, a R=2048
+
+| clase | casos | deficit 1 | deficit 2 |
+|---|---|---|---|
+| UNSAT | 256 | 227 | 29 |
+| TIMEOUT | 50 | 47 | 3 |

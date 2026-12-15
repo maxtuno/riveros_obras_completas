@@ -1,0 +1,15 @@
+# reps=10 alpha=4.25 time_limit=10.0s (reintentos UNKNOWN con 40s)
+n= 60 m= 255 seed=50000 slime=UNSAT  | orig: UNKNOWN 254/255 t=  1.23s pasos=  85161 fp=False r=0 | mod: UNKNOWN 254/255 t=  1.38s pasos=  96189 fp=False r=0
+n=100 m= 425 seed=50001 slime=SAT    | orig: SAT     425/425 t=  2.84s pasos= 197353 fp=False r=0 | mod: SAT     425/425 t=  2.39s pasos= 161803 fp=False r=0
+n= 60 m= 255 seed=50002 slime=SAT    | orig: SAT     255/255 t=  0.66s pasos=  42338 fp=False r=0 | mod: SAT     255/255 t=  0.94s pasos=  46660 fp=False r=0
+n=100 m= 425 seed=50003 slime=SAT    | orig: SAT     425/425 t=  3.56s pasos= 180116 fp=False r=0 | mod: SAT     425/425 t=  1.58s pasos= 103623 fp=False r=0
+n= 60 m= 255 seed=50004 slime=UNSAT  | orig: UNKNOWN 254/255 t=  1.43s pasos=  92412 fp=False r=0 | mod: UNKNOWN 254/255 t=  1.41s pasos=  92472 fp=False r=0
+n=100 m= 425 seed=50005 slime=UNSAT  | orig: UNKNOWN 424/425 t=  3.67s pasos= 237514 fp=False r=0 | mod: UNKNOWN 424/425 t=  4.28s pasos= 277814 fp=False r=0
+n= 60 m= 255 seed=50006 slime=UNSAT  | orig: UNKNOWN 254/255 t=  1.45s pasos=  99195 fp=False r=0 | mod: UNKNOWN 254/255 t=  1.53s pasos= 103337 fp=False r=0
+n=100 m= 425 seed=50007 slime=UNSAT  | orig: UNKNOWN 424/425 t=  3.72s pasos= 236014 fp=False r=0 | mod: UNKNOWN 424/425 t=  3.59s pasos= 216115 fp=False r=0
+n= 60 m= 255 seed=50008 slime=SAT    | orig: SAT     255/255 t=  0.39s pasos=  24556 fp=False r=0 | mod: SAT     255/255 t=  0.12s pasos=   7367 fp=False r=0
+n=100 m= 425 seed=50009 slime=UNSAT  | orig: UNKNOWN 424/425 t=  3.87s pasos= 247115 fp=False r=0 | mod: UNKNOWN 424/425 t=  3.72s pasos= 247113 fp=False r=0
+
+# resumen
+original   : SAT 4/10 | tiempo mediano=1.75s media=1.86s max=3.56s | falsos_negativos=0 | falsos_positivos=0
+modificado : SAT 4/10 | tiempo mediano=1.26s media=1.26s max=2.39s | falsos_negativos=0 | falsos_positivos=0

@@ -1,0 +1,4 @@
+[OK] sat: SAT (3/3)
+[OK] unsat: UNKNOWN (7/8)
+[OK] trivial: UNSAT (1/2)
+selftest: 3/3 casos OK

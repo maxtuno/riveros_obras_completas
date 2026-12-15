@@ -1,0 +1,2 @@
+n,alpha,m,rep,seed,restarts,status,t_wall,steps,satisfied,fp,nota
+100,4.267,427,0,1031000,2048,UNKNOWN,765.328,59265782,426,0,stop:no_resolvio_en_T

@@ -1,0 +1,3 @@
+n,alpha,m,rep,seed,slime_status,slime_t,slime_nivel,hess_status,hess_t,hess_nivel,fp,ventaja_hess,nota
+300,4.2,1260,0,1390000,UNSAT,16.032,300.0,PENDIENTE,,,0,,unsat:hess_excluido_por_diseno
+300,4.267,1280,0,1396000,SAT,0.374,300.0,SAT,22.965,300.0,0,,

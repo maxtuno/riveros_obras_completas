@@ -1,0 +1,34 @@
+### Tabla por n: HESS vs SLIME (R=2048)
+
+| n | inst | SLIME SAT | SLIME UNSAT | SLIME t.o. | HESS SAT | HESS de t.o. | HESS UNKNOWN | SLIME med (s) | HESS med SAT (s) | paso med |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 40 | 48 | 34 | 14 | 0 | 34 | 0 | 14 | 0.0222 | 0.0100 | 330 |
+| 60 | 48 | 27 | 21 | 0 | 27 | 0 | 21 | 0.0199 | 0.0084 | 990 |
+| 80 | 48 | 24 | 24 | 0 | 24 | 0 | 24 | 0.0198 | 0.0085 | 2813 |
+| 100 | 48 | 23 | 25 | 0 | 23 | 0 | 25 | 0.0205 | 0.0087 | 2619 |
+| 120 | 48 | 22 | 26 | 0 | 22 | 0 | 26 | 0.0226 | 0.0102 | 8850 |
+| 150 | 48 | 24 | 24 | 0 | 24 | 0 | 24 | 0.0277 | 0.0107 | 9574 |
+| 180 | 48 | 23 | 25 | 0 | 23 | 0 | 25 | 0.0432 | 0.0134 | 20853 |
+| 200 | 48 | 25 | 23 | 0 | 25 | 0 | 23 | 0.1009 | 0.0157 | 32954 |
+| 230 | 48 | 23 | 25 | 0 | 23 | 0 | 25 | 0.2241 | 0.0220 | 54386 |
+| 260 | 48 | 24 | 24 | 0 | 24 | 0 | 24 | 1.3360 | 0.0369 | 120948 |
+| 290 | 48 | 22 | 23 | 3 | 22 | 0 | 26 | 3.3632 | 0.0497 | 187096 |
+| 320 | 48 | 18 | 2 | 28 | 26 | 8 | 22 | 12.7464 | 0.0641 | 228947 |
+| 350 | 48 | 7 | 0 | 41 | 21 | 14 | 27 | 8.5734 | 0.0741 | 242861 |
+
+### Global
+
+HESS SAT: 318  UNKNOWN: 306
+verificados: 318
+mediana pared HESS en SAT: 0.0126
+max pared HESS en SAT: 2.744
+mediana pared HESS en UNKNOWN: 2.7391
+mediana pared SLIME en sus SAT: 0.0270
+ratio SLIME/HESS mediana: 2.69  max: 2431
+subconjunto duro (SLIME>=1s): 53 mediana SLIME 6.689 mediana HESS 0.0743 ratio 87.9x
+pasos mediana en SAT: 14410 max: 10218524
+reinicios usados max/min: 1463 1
+
+ajuste pasos  ~ C n^a: a=3.10 C=0.00281 R2=0.973
+ajuste t_HESS ~ C n^b: b=2.86 C=2.36e-09 R2=0.964
+ajuste t_SLIME~ C n^c: c=2.86 C=4.02e-08 R2=0.695

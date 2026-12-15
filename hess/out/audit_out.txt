@@ -1,0 +1,11 @@
+[OK] A1 MaxLinState.flip equivalente (CSR)
+[OK] A2 CNFEvaluator.flip equivalente (CSR)
+[OK] A3 invariantes U == suma pesos == B+4(m-sat)
+[OK] A4 hess_maxlin sin rng: equivalencia exacta
+[OK] A5 polish_maxlin equivalente
+[OK] A6 polish_cnf (cola): maximo local debil y monotono
+[OK] A7 hess_maxlin con rng termina sin max_moves  (n=10,m=40,seed=1 k=1: steps=10 0.000s; n=10,m=40,seed=1 k=2: steps=5 0.000s; n=30,m=120,seed=2 k=1: steps=120 0.001s; n=30,m=120,seed=2 k=2: steps=1800 0.021s)
+[OK] A8a config.start es ignorado (siempre aleatorio)  (zeros=255/256 steps=360; random=255/256 steps=360; best=255/256 steps=360)
+[OK] A8b hess_maxlin con rng re-muestrea en el reinicio
+
+audit_hess: 9/9 bloques OK

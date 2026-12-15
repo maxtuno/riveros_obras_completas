@@ -1,0 +1,10 @@
+n0100_s510000.cnf: n=100 m=427
+  E[sat]   medido = 373.6434 +/- 0.0154 (1 ee)   exacto = 373.6250   z = +1.20
+  E[sat]/m medido = 0.875043   exacto = 0.875000
+  E[U]     medido = 1494.4262   exacto = 1494.5000   (B = 1281, E[U]-B = 213.4262, exacto = 213.5000)
+  max sat observado = 401 >= ceil(7m/8) = 374 : True
+n0120_s512002.cnf: n=120 m=512
+  E[sat]   medido = 448.0124 +/- 0.0168 (1 ee)   exacto = 448.0000   z = +0.73
+  E[sat]/m medido = 0.875024   exacto = 0.875000
+  E[U]     medido = 1791.9506   exacto = 1792.0000   (B = 1536, E[U]-B = 255.9506, exacto = 256.0000)
+  max sat observado = 479 >= ceil(7m/8) = 448 : True

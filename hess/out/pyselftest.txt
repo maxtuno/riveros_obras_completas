@@ -1,0 +1,11 @@
+[OK] identidad U = B + 4(m - sat) en las 2^10 asignaciones
+[OK] score = W - U = 4*sat en las 2^10 asignaciones
+[OK] flip incremental == evaluacion directa (500 flips)
+[OK] solve SAT (n=4)
+[OK] modelo verificado contra la CNF
+[OK] UNSAT no se declara SAT (devuelve UNKNOWN)
+[OK] polish_cnf no empeora
+[OK] polish_cnf termina en maximo local debil
+[OK] hess_maxlin respeta max_moves
+[OK] U acumulado por deltas == U recalculado (200 flips)
+selftest_hess_py: OK

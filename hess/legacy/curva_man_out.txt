@@ -1,0 +1,10 @@
+n=  100 m=  427 seed=1030000 filt_100_0.cnf | SAT     t=    0.04s pasos=       2773 sat=427/427 fp=0 
+n=  100 m=  427 seed=1030001 filt_100_1.cnf | SAT     t=    2.61s pasos=     161373 sat=427/427 fp=0 
+n=  100 m=  427 seed=1030002 filt_100_2.cnf | SAT     t=    0.11s pasos=       8524 sat=427/427 fp=0 
+n=  200 m=  853 seed=1040002 filt_200_2.cnf | SAT     t=    2.72s pasos=     211233 sat=853/853 fp=0 
+n=  200 m=  853 seed=1040003 filt_200_3.cnf | SAT     t=   16.43s pasos=    1277563 sat=853/853 fp=0 
+n=  300 m= 1280 seed=1050000 filt_300_0.cnf | SAT     t=    0.07s pasos=       4688 sat=1280/1280 fp=0 
+n=  300 m= 1280 seed=1050002 filt_300_2.cnf | SAT     t=   10.39s pasos=     791215 sat=1280/1280 fp=0 
+n=  400 m= 1707 seed=1130002 filt_400_2.cnf | SAT     t=   40.26s pasos=    3004677 sat=1707/1707 fp=0 
+n=  400 m= 1707 seed=1130006 filt_400_6.cnf | SAT     t=  269.23s pasos=   20280358 sat=1707/1707 fp=0 
+# CSV: curva_man.csv

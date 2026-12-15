@@ -1,0 +1,15 @@
+OK  r4267_n0040_s640000.cnf      status SAT/SAT steps 1032/1032 sat 171/171/171/171 deficit=0 best_restart=1 best_hits=1
+OK  r4267_n0060_s660001.cnf      status SAT/SAT steps 832/832 sat 256/256/256/256 deficit=0 best_restart=1 best_hits=1
+OK  r4267_n0080_s680000.cnf      status SAT/SAT steps 892/892 sat 341/341/341/341 deficit=0 best_restart=1 best_hits=1
+OK  r4267_n0100_s700000.cnf      status SAT/SAT steps 4085/4085 sat 427/427/427/427 deficit=0 best_restart=2 best_hits=1
+OK  r4267_n0120_s720001.cnf      status SAT/SAT steps 11539/11539 sat 512/512/512/512 deficit=0 best_restart=4 best_hits=1
+OK  r4267_n0150_s750000.cnf      status SAT/SAT steps 1980/1980 sat 640/640/640/640 deficit=0 best_restart=1 best_hits=1
+OK  r4267_n0180_s780000.cnf      status SAT/SAT steps 121419/121419 sat 768/768/768/768 deficit=0 best_restart=24 best_hits=1
+OK  r4267_n0200_s800002.cnf      status SAT/SAT steps 8384/8384 sat 853/853/853/853 deficit=0 best_restart=2 best_hits=1
+OK  r4267_n0230_s830000.cnf      status SAT/SAT steps 39241/39241 sat 981/981/981/981 deficit=0 best_restart=6 best_hits=1
+OK  r4267_n0260_s860003.cnf      status SAT/SAT steps 13314/13314 sat 1109/1109/1109/1109 deficit=0 best_restart=2 best_hits=1
+OK  r4267_n0290_s890000.cnf      status SAT/SAT steps 6660/6660 sat 1237/1237/1237/1237 deficit=0 best_restart=1 best_hits=1
+OK  r4267_n0320_s920000.cnf      status SAT/SAT steps 112117/112117 sat 1365/1365/1365/1365 deficit=0 best_restart=11 best_hits=1
+OK  r4267_n0350_s950001.cnf      status SAT/SAT steps 64689/64689 sat 1493/1493/1493/1493 deficit=0 best_restart=6 best_hits=1
+
+regresion: 13/13 identicos

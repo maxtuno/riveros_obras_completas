@@ -1,0 +1,100 @@
+==============================================================================
+T0. Identidad max_{s in S}<G,s> = sum_i G_i^+ - d_S(sigma,|G|)  (Teorema 5.4)
+==============================================================================
+máx |identidad - cálculo directo| sobre 960 muestras = 8.882e-16
+T0 OK
+
+==============================================================================
+T1. Normalización: W(segmento) = longitud  (TEN Def. 6.1, Lema 6.2(ii))
+==============================================================================
+segmento de longitud  0.5: W = 0.499279 +- 2.19e-03   (error 7.21e-04, 0.33 s.e.)
+segmento de longitud  1.0: W = 0.998559 +- 4.38e-03   (error 1.44e-03, 0.33 s.e.)
+segmento de longitud  2.3: W = 2.296685 +- 1.01e-02   (error 3.31e-03, 0.33 s.e.)
+normalización antigua sqrt(2/pi): W = 0.317062 = 1/pi = 0.318310  (viola W = longitud)
+T1 OK
+
+==============================================================================
+T2. Casos cerrados: dos puntos, triángulo, cubo
+==============================================================================
+dos puntos {e1,e2} (distancia sqrt2): W = 1.416330 +- 6.16e-03  (exacto 1.414214; 0.34 s.e.)
+triángulo 3-4-5 (semiperímetro 6): W = 6.008409 +- 1.73e-02  (exacto 6.000000; 0.49 s.e.)
+cubo [0,1]^2 (n=2): W = 1.998444 +- 5.23e-03  (exacto 2.000000; 0.30 s.e.)
+cubo [0,1]^3 (n=3): W = 2.999693 +- 6.15e-03  (exacto 3.000000; 0.05 s.e.)
+cubo [0,1]^4 (n=4): W = 3.999247 +- 7.83e-03  (exacto 4.000000; 0.10 s.e.)
+T2 OK
+
+==============================================================================
+T3. Paridad: fórmula exacta (Cor. 5.5) y asíntota (Cor. 5.6)
+==============================================================================
+  n   2^(n-1)     W exacto         W MC      s.e.        n-W     n(n-W)    pi/2
+  2         2     1.414214     1.410304   0.01210   0.585786    1.17157  1.5708
+  4         8     3.671529     3.668314   0.01709   0.328471    1.31389  1.5708
+  6        32     5.770091     5.770289   0.01633   0.229909    1.37946  1.5708
+  8       128     7.822769     7.822479   0.01931   0.177231    1.41785  1.5708
+ 10       512     9.855678     9.856124   0.02380   0.144322    1.44322  1.5708
+ 12      2048    11.878226    11.879925   0.02679   0.121774    1.46129  1.5708
+n=2 cerrado: W = 1.414214 = sqrt(2) = 1.414214
+convergencia de n(n-W) a pi/2 = 1.570796 (valores exactos por cuadratura):
+  n=  12: n(n-W) = 1.46129   pi/2 - n(n-W) = 0.10950   n*(pi/2 - n(n-W)) = 1.314
+  n=  20: n(n-W) = 1.50073   pi/2 - n(n-W) = 0.07007   n*(pi/2 - n(n-W)) = 1.401
+  n=  40: n(n-W) = 1.53382   pi/2 - n(n-W) = 0.03697   n*(pi/2 - n(n-W)) = 1.479
+  n=  80: n(n-W) = 1.55176   pi/2 - n(n-W) = 0.01903   n*(pi/2 - n(n-W)) = 1.523
+  n= 160: n(n-W) = 1.56113   pi/2 - n(n-W) = 0.00966   n*(pi/2 - n(n-W)) = 1.546
+T3 OK
+
+==============================================================================
+T4. Rango del tensor indicador de la paridad = 2  (Teorema 5.8(b))
+==============================================================================
+n= 2: 1_S = (1/2)(1^⊗n - h^⊗n) exacto en     4 puntos; rango(aplanación) = 2
+n= 3: 1_S = (1/2)(1^⊗n - h^⊗n) exacto en     8 puntos; rango(aplanación) = 2
+n= 5: 1_S = (1/2)(1^⊗n - h^⊗n) exacto en    32 puntos; rango(aplanación) = 2
+n= 8: 1_S = (1/2)(1^⊗n - h^⊗n) exacto en   256 puntos; rango(aplanación) = 2
+n=12: 1_S = (1/2)(1^⊗n - h^⊗n) exacto en  4096 puntos; rango(aplanación) = 2
+T4 OK (rank = 2 para todo n >= 2; rank = 1 para n = 1)
+
+==============================================================================
+T5. Precios de la compilación y coherencia con el ancho medio (Teorema 5.8)
+==============================================================================
+n=2: subcubos con coordenada libre contenidos en PARITY_odd = 0
+n=3: subcubos con coordenada libre contenidos en PARITY_odd = 0
+n=4: subcubos con coordenada libre contenidos en PARITY_odd = 0
+n= 4: K_min = 2^(n-1), log2 K_min =   3.0, W =   3.67153, W - log2 K_min = 0.67153
+n= 8: K_min = 2^(n-1), log2 K_min =   7.0, W =   7.82277, W - log2 K_min = 0.82277
+n=12: K_min = 2^(n-1), log2 K_min =  11.0, W =  11.87823, W - log2 K_min = 0.87823
+n=20: K_min = 2^(n-1), log2 K_min =  19.0, W =  19.92496, W - log2 K_min = 0.92496
+T5 OK (W - log2 K_min -> 1)
+
+==============================================================================
+T6. Tensor de copia y traducción exacta de la cNF (Proposición 4.14)
+==============================================================================
+producto punto a punto = contracción con el tensor de copia: OK
+cNF aleatoria n=3, 3 cláusulas: #SAT = 4; fórmula OR/AND exacta en 8 celdas: OK
+T6 OK
+
+==============================================================================
+T7. Puente Booleano-continuo: Vol_K(Mod(F)) = #SAT(F) * 2^{-n}  (ECN Def. 9.27; Prop. 4.18(i))
+==============================================================================
+n=3: #SAT =   6;  #SAT*2^-n = 0.750000 = 6/8
+n=3: #SAT =   5;  #SAT*2^-n = 0.625000 = 5/8
+n=4: #SAT =   7;  #SAT*2^-n = 0.437500 = 7/16
+T7 OK
+
+==============================================================================
+T8. Transporte, exceso y cuadrado de Hamming
+==============================================================================
+cuadrado de Hamming: 8 <= 4 ?  NO -> no realizable
+exceso de transporte E(P) >= 0 en 1000 configuraciones aleatorias: OK
+H(E_ab(q)) = gamma*log2(q): aditividad exacta: OK
+T8 OK
+
+==============================================================================
+T9. Monotonía de la curvatura de recursos kappa_R (Teorema 5.12)
+==============================================================================
+R= 1: kappa_R = 0.90
+R= 2: kappa_R = 0.50
+R= 4: kappa_R = 0.30
+R= 8: kappa_R = 0.20
+R=16: kappa_R = 0.10
+T9 OK (secuencia no creciente)
+
+Todos los tests pasaron.

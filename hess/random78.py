@@ -8,6 +8,8 @@ Para una 3-CNF con m clausulas de ancho 3 sobre variables distintas:
 Se contrasta con 200000 asignaciones uniformes (semilla fija) y se exhibe
 un testigo determinista de sat >= (7/8) m (corolario de desaleatorizacion).
 
+Usa el parser de la implementacion de referencia de la raiz (hess_sat.py).
+
 Uso: python random78.py [instancia.cnf ...]
 """
 from __future__ import annotations
@@ -18,7 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 
 
 def load(path: Path, name: str):
@@ -29,34 +32,38 @@ def load(path: Path, name: str):
     return mod
 
 
-hess_py = load(ROOT / "hess" / "legacy" / "hess_sat.py", "hess_py_legacy")
+hess_py = load(ROOT / "hess_sat.py", "hess_py")
 
 N = 200_000
 SEED = 20260101
 
 
-def clauses_matrix(cnf):
+def clauses_matrix(inst):
     """Devuelve (V, S): V[i,j] = variable (0-based) del literal j de la
-    clausula i; S[i,j] = 1 si el literal es positivo."""
-    m = len(cnf.clauses)
+    clausula i; S[i,j] = 1 si el literal es positivo.
+
+    El parser de la raiz ya descarta tautologias y deduplica literales: cada
+    clausula de inst.cl es una lista de literales distintos, y la instancia
+    del banco tiene todas las clausulas de ancho 3."""
+    m = len(inst.cl)
     V = np.zeros((m, 3), dtype=np.int32)
     S = np.zeros((m, 3), dtype=np.int8)
-    for i, c in enumerate(cnf.clauses):
-        assert c.width == 3 and not c.tautology
-        for j, lit in enumerate(c.literals):
+    for i, cl in enumerate(inst.cl):
+        assert len(cl) == 3, f"clausula {i} de ancho {len(cl)}: se exige ancho 3"
+        for j, lit in enumerate(cl):
             V[i, j] = abs(lit) - 1
             S[i, j] = 1 if lit > 0 else 0
     return V, S
 
 
 def main() -> int:
-    files = sys.argv[1:] or ["res/cross/n0100_s510000.cnf"]
+    files = sys.argv[1:] or [str(HERE / "res" / "cross" / "n0100_s510000.cnf")]
     rng = np.random.default_rng(SEED)
     for f in files:
         path = Path(f)
         cnf = hess_py.parse_file(path)
         V, S = clauses_matrix(cnf)
-        m = len(cnf.clauses)
+        m = len(cnf.cl)
         X = rng.integers(0, 2, size=(N, cnf.n), dtype=np.int8)
         lit_true = (X[:, V] == S)                        # (N, m, 3)
         sat = lit_true.any(axis=2).sum(axis=1)           # clausulas satisfechas

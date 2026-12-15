@@ -1,7 +1,0 @@
-n,alpha,m,rep,seed,slime_status,slime_t,slime_nivel,hess_status,hess_t,hess_nivel,fp,ventaja_hess,nota
-300,4.2,1260,0,1390000,UNSAT,16.025,60.0,PENDIENTE,,,0,,unsat:hess_excluido_por_diseno
-300,4.2,1260,1,1390001,SAT,10.05,60.0,UNKNOWN,,,0,,
-300,4.267,1280,0,1396000,SAT,0.395,60.0,SAT,24.95,60.0,0,,
-300,4.267,1280,1,1396001,UNSAT,23.152,60.0,PENDIENTE,,,0,,unsat:hess_excluido_por_diseno
-300,4.3,1290,0,1400000,UNSAT,21.745,60.0,PENDIENTE,,,0,,unsat:hess_excluido_por_diseno
-300,4.3,1290,1,1400001,UNSAT,17.86,60.0,PENDIENTE,,,0,,unsat:hess_excluido_por_diseno

@@ -45,11 +45,9 @@ HESS_EXE=../hess_sat_c.exe python equiv_test.py
 
 | fichero | contenido |
 |---|---|
-| `paths.py` | rutas compartidas (`hess_exe()`, `hess_py()`, `legacy_py()`) |
+| `paths.py` | rutas compartidas (`hess_exe()`, `hess_py()`, `require_exe()`) |
 | `equiv_test.py` | equivalencia bit a bit `hess_sat.c` ↔ `hess_sat.py` sobre `res/equiv/` |
 | `check_weights.py` | umbral con pesos: \(B=W-4\Gamma\), \(U=B+4\sum_C\gamma_C\) (enumeración exhaustiva, 40 instancias) |
-| `audit_hess.py` | auditoría A1–A8 de `legacy/hess_sat.py` frente a `../hess_sat.py` |
-| `cross_check.py` | contrato C vs la variante auditada anterior (`legacy/hess_sat.py`) |
 | `regress_check.py` | regresión: los resultados deben reproducir `res/main/hess.csv` |
 | `test_infbreak.py`, `test_infbreak_c.py` | `inf-break` con re-muestreo y sin presupuesto no termina (Python y C) |
 | `verify_paper.py` | relee `../HESS.tex` (o la ruta que se le pase) y recalcula sus cifras desde los CSV |
@@ -97,11 +95,17 @@ HESS_EXE=../hess_sat_c.exe python equiv_test.py
 | `res/sweep/sweep_restarts.csv`, `sweep_options.csv` | barridos |
 | `res/ext/ext.csv`, `res/ext/instances/` | extensión a \(n=350,400,500,600\) |
 | `res/equiv/*.cnf` | siete instancias para la equivalencia bit a bit |
-| `out/*.txt` | salidas guardadas de las ejecuciones (auditoría, confusión, detector, barridos, tablas) |
-| `legacy/` | iteración anterior auditada: `hess_sat.py` optimizado, `generador_cnf.py`, `REVISION_HESS.md` (revisión de pares de esa iteración) y sus instancias |
+| `out/*.txt` | salidas guardadas de las ejecuciones (confusión, detector, barridos, tablas) |
 
 Los `.cnf` del banco se regeneran con `gen_instances.py`; las semillas son
 `600000+1000n+i` con \(i=0,\dots,47\).
+
+La iteración anterior del solver (la variante optimizada auditada y el material
+de trabajo de aquella revisión: instancias de sondeo, generador antiguo y
+bitácoras) **se retiró** de esta carpeta: ni los scripts del banco ni los
+resultados la necesitan. El registro de aquella revisión es la entrada 14 de
+`../PEER_REVIEW.md`; el material sigue accesible en el historial de git del
+repositorio.
 
 Los cuatro scripts que operan sobre las fuentes `.tex` del artículo
 (`verify_paper.py`, `build_en.py`, `check_mirror.py`, `figs_en.py`) se incluyen
@@ -123,7 +127,6 @@ python hess_sat.py --selftest
 
 cd hess
 python check_weights.py
-python audit_hess.py
 python equiv_test.py
 python test_infbreak.py ; python test_infbreak_c.py
 

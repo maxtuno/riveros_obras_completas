@@ -19,9 +19,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent          # .../hess
 ROOT = HERE.parent                              # carpeta principal
 
-#: instalacion anterior de la implementacion optimizada auditada
-LEGACY = HERE / "legacy"
-
 #: datos, figuras e instancias
 RES = HERE / "res"
 FIGS = HERE / "figs"
@@ -48,11 +45,6 @@ def hess_py() -> Path:
     return ROOT / "hess_sat.py"
 
 
-def legacy_py() -> Path:
-    """Variante optimizada auditada anterior."""
-    return LEGACY / "hess_sat.py"
-
-
 def require_exe() -> str:
     """hess_exe() con mensaje de error si el binario no esta compilado."""
     exe = hess_exe()
@@ -68,4 +60,3 @@ if __name__ == "__main__":
     print("ROOT  =", ROOT)
     print("EXE   =", hess_exe())
     print("PY    =", hess_py(), hess_py().exists())
-    print("LEGACY=", legacy_py(), legacy_py().exists())

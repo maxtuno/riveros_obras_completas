@@ -1,1 +1,0 @@
-clausulas=1000 n=250 SAT_independiente=True

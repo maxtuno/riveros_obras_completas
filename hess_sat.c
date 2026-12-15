@@ -23,18 +23,20 @@
  * sin presupuesto de reloj, ambos producen el mismo estado, los mismos pasos,
  * los mismos reinicios usados y el mismo modelo (hess/equiv_test.py).
  *
- * La variante optimizada auditada anterior es hess/legacy/hess_sat.py. Frente
- * a ELLA este binario mantiene tres diferencias declaradas:
+ * Frente a la iteracion anterior del solver (retirada del repositorio; su
+ * registro es la entrada 14 de PEER_REVIEW.md) este binario mantiene tres
+ * diferencias declaradas:
  *   (D1) las clausulas tautologicas se descartan en la normalizacion y no
- *        cuentan en m (aquel Python las conserva en m; son siempre satisfechas);
+ *        cuentan en m (aquella version las conservaba en m; son siempre
+ *        satisfechas);
  *   (D2) el presupuesto de tiempo se comprueba tambien dentro de hess_maxlin
  *        (una vez por barrido como maximo), no solo entre reinicios;
  *   (D3) el generador aleatorio es xorshift64* con semilla splitmix64, no el
- *        Mersenne Twister de aquel Python: la secuencia de bits difiere, la ley
- *        es uniforme sobre {0,1}^n igual que random.getrandbits(1).
+ *        Mersenne Twister de aquella version: la secuencia de bits difiere, la
+ *        ley es uniforme sobre {0,1}^n igual que random.getrandbits(1).
  *
  * Banco de pruebas, datos, figuras e instrucciones: carpeta hess/
- * (hess/README.md). Articulo: HESS.tex (espanol) y HESS_EN.tex (ingles).
+ * (hess/README.md). Articulo: HESS.pdf (espanol) y HESS_EN.pdf (ingles).
  *
  * Uso:
  *   hess_sat_c instancia.cnf [opciones]
@@ -712,7 +714,7 @@ static inline int eval_flip(CnfEval *ev, int v) {
 }
 
 /* Pulido CNF con cola FIFO y buffer circular (O(1) por extraccion).
- * Equivale a hess/legacy/hess_sat.py::polish_cnf (misma politica de encolado). */
+ * Misma politica de encolado que polish_cnf de hess_sat.py. */
 static int64_t polish_cnf(const Instance *in, uint8_t *bits) {
     CnfEval ev;
     eval_init(&ev, in, bits);

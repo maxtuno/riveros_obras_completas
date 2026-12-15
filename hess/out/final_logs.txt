@@ -1,4 +1,0 @@
-HESS.log                   errores=0 undef=0 overfull=1  Output written on HESS.pdf (33 pages, 858120 bytes).
-HESS_EN.log                errores=0 undef=0 overfull=0  Output written on HESS_EN.pdf (33 pages, 849969 bytes).
-SINTESIS_UNIFICADA.log     errores=0 undef=0 overfull=0  Output written on SINTESIS_UNIFICADA.pdf (13 pages, 391779 bytes).
-UNIFIED_SYNTHESIS.log      errores=0 undef=0 overfull=0  Output written on UNIFIED_SYNTHESIS.pdf (12 pages, 389542 bytes).

@@ -1,3 +1,0 @@
-n,alpha,m,rep,seed,slime_status,slime_t,slime_nivel,hess_status,hess_t,hess_nivel,fp,ventaja_hess,nota
-500,4.1,2050,0,1385000,TIMEOUT,,,UNKNOWN,,,0,,abandonada:ningun_solver_resolvio
-500,4.15,2075,0,1391000,TIMEOUT,,,UNKNOWN,,,0,,abandonada:ningun_solver_resolvio

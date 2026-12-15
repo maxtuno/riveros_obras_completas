@@ -10,8 +10,7 @@ de `hess/res/` y se regeneran con los comandos de la última sección.
 |---|---|
 | `../hess_sat.c` | implementación de referencia C11, un solo archivo, sin dependencias |
 | `../hess_sat.py` | espejo en Python equivalente bit a bit a la C |
-| `legacy/hess_sat.py` | versión optimizada auditada (iteración anterior) |
-| `audit_hess.py` | auditoría A1–A8 de `legacy/hess_sat.py` |
+| `equiv_test.py` | equivalencia bit a bit C ↔ Python (7/7) |
 | `check_weights.py` | verifica \(B=W-4\Gamma\) y \(U=B+4\sum\gamma_C\) con pesos |
 | `gen_instances.py` | generador 3-SAT uniforme **sin modelo plantado** |
 | `bench.py` | certificación SLIME + ejecución HESS + verificación independiente |
@@ -128,7 +127,7 @@ Ambos `--selftest` pasan (10/10 en C, 10/10 en Python).
 gcc -O2 -std=c11 -Wall -Wextra -o hess_sat_c.exe hess_sat.c
 hess_sat_c.exe --selftest
 python ../hess_sat.py --selftest
-python audit_hess.py                    # auditoría de legacy/hess_sat.py (9/9)
+python equiv_test.py                    # C vs Python bit a bit (7/7)
 python check_weights.py                 # umbral con pesos (40 instancias)
 python bench.py --sizes 40,60,80,100,120,150,180,200,230,260,290,320,350 \
        --gen 48 --cert-timeout 60 --workers 12 --phase certify --outdir res/main

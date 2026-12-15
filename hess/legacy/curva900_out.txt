@@ -1,2 +1,0 @@
-n=  500 m= 2134 rep=0 seed=1003000 | UNKNOWN t=  101.31s pasos=   7750026 sat=2132/2134 fp=0 stop:no_resolvio_en_T
-# PARADA: n=500 no resolvio en 900.0s; se detiene la prueba (criterio del usuario).

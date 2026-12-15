@@ -14,7 +14,7 @@ La tesis que organiza la obra: la región prohibida $U(F)$ de una CNF es **un so
 
 <i>The organizing thesis: the forbidden region $U(F)$ of a CNF is **one object** admitting **five exact languages** — binary mask, disjoint cubes, primorial divisor, Walsh coefficients, and measure/volume —, two **numerical liftings** — tropical binary and additive prime —, and a **logarithmic bridge** that turns the max-versus-sum dichotomy into exact laws: direction, mass conservation, divisor symmetry, dissociation, separation, and graded logarithm.</i>
 
-![Mapa de la obra / Map of the work](assets/mapa-obra-en.svg?v=2)
+![Mapa de la obra / Map of the work](assets/mapa-obra-en.svg?v=3)
 
 <i>Figura 1. Mapa de la obra. Los números remiten a la tabla siguiente.</i>
 <i>Figure 1. Map of the work. The numbers refer to the table below.</i>

@@ -1,0 +1,14 @@
+== B. Coste de consultas por variante (p=1009, n=13: a=4 B=17 Y=17 J*=256) ==
+  instancia: p=1009 #E=1015 ord(P)=1015 log=494
+  rango literal del paper (todos los J<=J*, A in [4a,8aB+1]): q_ord = 408630 (contado)
+  centros acotados (0,2M), todos los J<=J*             q_ord= 11333 q_log=  7458 w_log=   511 memo=311351 ok=True
+  + solo J realizables por digitos balanceados         q_ord=   406 q_log=   266 w_log=   496 memo=302726 ok=True
+  + n ajustado al bloque impar (n'=3+ceil log2 r)      q_ord=   406 q_log=   266 w_log=   496 memo=302726 ok=True
+
+== F. Umbral del termino de cinta ==
+  expresion del paper: max(c/alpha, 6/alpha + alpha/2) con alpha = d log2 n/(2 X_n)
+   c= 8 -> min = 3.464104 en alpha=3.4600  (sqrt(12)=3.464102, 2sqrt(2)=2.828427)
+   c=10 -> min = 3.464104 en alpha=3.4600  (sqrt(12)=3.464102, 2sqrt(2)=2.828427)
+   c=12 -> min = 3.464107 en alpha=3.4700  (sqrt(12)=3.464102, 2sqrt(2)=2.828427)
+   c=13 -> min = 3.475000 en alpha=3.7500  (sqrt(12)=3.464102, 2sqrt(2)=2.828427)
+  -> cualquier c <= 12 da el mismo optimo sqrt(12): el termino de cinta es holgado.

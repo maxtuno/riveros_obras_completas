@@ -1,0 +1,11 @@
+== J_Q y J_Z (pesos racionales vs enteros), filas comprimidas por orbitas ==
+  A  h      B     J_Q     J_Z     J01    extra sol. basica
+  2  1      5       1       1       - basica entera          
+  4  1     17       5       5       - basica entera          
+  6  1     37      13      13       - basica entera          
+  8  1     65      29      29       - basica entera          
+ 10  1    101      41      41       - basica entera          
+ 12  1    145      73      73       - basica entera          
+  2  2      5       2       2       - basica entera          
+  4  2     17      10      10       - basica entera          
+  6  2     37      40      44       -    den=4          

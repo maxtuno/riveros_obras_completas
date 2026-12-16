@@ -1,0 +1,43 @@
+== L1/L2: L_B = (i-A)Z[i], criterio y homomorfismo ==
+   criterio a+Ab=0 mod B, homomorfismo phi(v+iw)=v+Aw: OK
+   N(i-A) = A^2+1 = B : identidad algebraica
+
+== L5/L7: radio de cobertura discreto M(A), cota B/2, y G(J) ==
+   A      B    B/2     M(A)    M(A)/B   J_voraz G(J_voraz)      =B?
+   2      5      2        1     0.200         1          5       si
+   4     17      8        5     0.294         8         25       no
+   6     37     18       13     0.351        13         45       no
+   8     65     32       25     0.385        32        101       no
+  10    101     50       41     0.406        41        137       no
+  12    145     72       61     0.421        no        577       no
+  16    257    128      113     0.440        no        997       no
+  20    401    200      181     0.451       288        889       no
+  24    577    288      265     0.459        no       2217       no
+  32   1025    512      481     0.469        no       3893       no
+  40   1601    800      761     0.475        no       6065       no
+  48   2305   1152     1105     0.479        no       8717       no
+  64   4097   2048     1985     0.485        no      15477       no
+
+== L6: algoritmo voraz (acepta esfera j si es disjunta), sum r_2(j) = B ==
+   A      B  J_voraz   sum r2       = B?    J_voraz/B
+   2      5        1        5         si       0.2000
+   4     17        8       17         si       0.4706
+   6     37       13       37         si       0.3514
+   8     65       32       65         si       0.4923
+  10    101       41      101         si       0.4059
+  12    145       no      141         no            -
+  16    257       no      253         no            -
+  20    401      288      401         si       0.7182
+  24    577       no      557         no            -
+  32   1025       no      965         no            -
+  40   1601       no     1577         no            -
+  48   2305       no     2177         no            -
+  64   4097       no     3885         no            -
+  96   9217       no     8809         no            -
+ 128  16385       no    15229         no            -
+
+  M(A) <= B/2 (Lema de cobertura) y M(A)/B -> 0.5:
+   A=  8  B=   65  M(A)=   25  B/2=32.5  (B-M)/sqrt(B)=4.96
+   A= 16  B=  257  M(A)=  113  B/2=128.5  (B-M)/sqrt(B)=8.98
+   A= 32  B= 1025  M(A)=  481  B/2=512.5  (B-M)/sqrt(B)=16.99
+   A= 64  B= 4097  M(A)= 1985  B/2=2048.5  (B-M)/sqrt(B)=33.00

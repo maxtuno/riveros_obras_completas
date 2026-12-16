@@ -1,0 +1,32 @@
+== (a) h=1: rango, saturacion e invariancia  a_j(A z) = a_j(z) ==
+   A     B  #orbit   J(hit)  rango(J)   orb/hit saturado en
+   2     5       2        1         2         2          1  inv=OK
+   4    17       5        5         5         5          5  inv=OK
+   6    37      10       13        10        10         16  inv=OK
+   8    65      17       29        17        17         36  inv=OK
+  10   101      26       41        26        26         64  inv=OK
+  12   145      37       73        37        37        100  inv=OK
+  16   257      65      136        65        65        196  inv=OK
+  20   401     101      218       101       101        324  inv=OK
+  24   577     145      338       145       145        484  inv=OK
+  32  1025     257      745       257       257        900  inv=OK
+
+== (b) J_lin(A,h) para h=1,2,3 y cota inferior general ==
+   A  h    B^h   J_lin   J/(hB)   cota_inf h!^(1/h)/pi  ratio_inf
+   2  1      5       1    0.200       1.59      0.3183      0.628
+   2  2     25       2    0.200       2.25      0.4502      0.889
+   2  3    125       3    0.200       2.89      0.5784      1.037
+   4  1     17       5    0.294       5.41      0.3183      0.924
+   4  2    289      10    0.294       7.65      0.4502      1.307
+   4  3   4913      31    0.608       9.83      0.5784      3.153
+   6  1     37      13    0.351      11.78      0.3183      1.104
+   6  2   1369      40    0.541      16.66      0.4502      2.402
+
+== (c) dimension de las funciones invariantes = orbitas de <A> ==
+   A=2 h=1 B^h=5  #orbitas=2  (B^h/4 + O(1))
+   A=2 h=2 B^h=25  #orbitas=7  (B^h/4 + O(1))
+   A=2 h=3 B^h=125  #orbitas=32  (B^h/4 + O(1))
+   A=4 h=1 B^h=17  #orbitas=5  (B^h/4 + O(1))
+   A=4 h=2 B^h=289  #orbitas=73  (B^h/4 + O(1))
+   A=6 h=1 B^h=37  #orbitas=10  (B^h/4 + O(1))
+   A=6 h=2 B^h=1369  #orbitas=343  (B^h/4 + O(1))

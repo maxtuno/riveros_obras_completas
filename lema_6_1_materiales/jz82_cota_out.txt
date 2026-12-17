@@ -1,0 +1,8 @@
+(A=2,h=2,J=  2) rango=3=ncol=3  solucion unica  exacta=True  entera=True  den=-
+(A=4,h=2,J= 10) rango=11=ncol=11  solucion unica  exacta=True  entera=True  den=-
+(A=6,h=2,J= 40) rango=41=ncol=41  solucion unica  exacta=True  entera=False  den=[2, 4]
+(A=6,h=2,J= 41) rango=42=ncol=42  solucion unica  exacta=True  entera=False  den=[2, 4]
+(A=8,h=2,J= 98) rango=99=ncol=99  solucion unica  exacta=True  entera=False  den=[89]
+(A=8,h=2,J= 99) rango=100=ncol=100  solucion unica  exacta=True  entera=False  den=[89]
+(A=8,h=2,J=100) rango=101=ncol=101  solucion unica  exacta=True  entera=False  den=[89]
+(A=8,h=2,J=101) rango=102=ncol=102  solucion unica  exacta=True  entera=False  den=[89]

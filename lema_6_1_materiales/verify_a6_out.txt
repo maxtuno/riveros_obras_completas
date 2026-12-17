@@ -1,0 +1,6 @@
+A=26 B=  677 J_Q=  373  solucion ENTERA en J_Q: True
+A=28 B=  785 J_Q=  521  solucion ENTERA en J_Q: True
+A=30 B=  901 J_Q=  596  solucion ENTERA en J_Q: True
+A=32 B= 1025 J_Q=  745  solucion ENTERA en J_Q: False
+A=36 B= 1297 J_Q=  905  solucion ENTERA en J_Q: True
+A=40 B= 1601 J_Q= 1201  solucion ENTERA en J_Q: False

@@ -1,0 +1,63 @@
+T1.  h=1: M(A), la formula ceil(B/2 - sqrt(B) + 1/2), J_Q certificado, J*, J_Q/J*
+  A      B      m   M(A)  formula    J_Q      J*  JQ/J* m-rk(J*)    D
+  2      5      2      1    0.764      1       1  1.000        0    1
+  4     17      5      5    4.877      5       5  1.000        0    1
+  6     37     10     13   12.917     13      16  0.812        0    1
+  8     65     17     25   24.938     29      32  0.906        1    1
+ 10    101     26     41   40.950     41      52  0.788        2    1
+ 12    145     37     61   60.958     73      81  0.901        2    1
+ 14    197     50     85   84.964     97     116  0.836        4    1
+ 16    257     65    113  112.969    136     157  0.866        4    1
+ 20    401    101    181  180.975    218     261  0.835        4    1
+ 24    577    145    265  264.979    338     397  0.851        7    1
+ 26    677    170    313  312.981    373     477  0.782        9    1
+ 28    785    197    365  364.982    521     562  0.927        8    1
+ 30    901    226    421  420.983    596     653  0.913        9    1
+ 32   1025    257    481  480.984    745     757  0.984        9    4
+ 36   1297    325    613  612.986    905     977  0.926        8    1
+ 40   1601    401    761  760.988   1201    1233  0.974       11    3
+
+T2.  h>=2: J_Q con certificado exacto (niveles2_tabla.txt)
+   J_Q(A,h) por la definicion literal (conteo por clase), con certificado exacto
+     A  h        B^h       m     J_Q   h*M(A)       D via
+     2  1          5       2       1        1       1 racional(|sop|=2)
+     2  2         25       7       2        2       1 racional(|sop|=2)
+     2  3        125      32       3        3       1 racional(|sop|=4)
+     2  4        625     157       4        4       1 racional(|sop|=5)
+     2  5       3125     782       5        5       1 racional(|sop|=6)
+     2  6      15625    3907       6        6       1 racional(|sop|=7)
+     2  7      78125   19532       7        7       1 racional(|sop|=8)
+     2  8   B^h=390625 omitido
+     4  1         17       5       5        5       1 racional(|sop|=4)
+     4  2        289      73      10       10       1 racional(|sop|=5)
+     4  3       4913    1229      31       15      48 racional(|sop|=31)
+     4  4      83521   20881      47       20     682 cuadrado(|sop|=48)
+     6  1         37      10      13       13       1 racional(|sop|=8)
+     6  2       1369     343      40       26       4 racional(|sop|=19)
+     8  1         65      17      29       25       1 racional(|sop|=11)
+     8  2       4225    1057      98       50      89 racional(|sop|=49)
+    10  1        101      26      41       41       1 racional(|sop|=17)
+    10  2      10201    2551     248       82 10227883 cuadrado(|sop|=125)
+    12  1        145      37      73       61       1 racional(|sop|=21)
+    14  1        197      50      97       85       1 racional(|sop|=28)
+    16  1        257      65     136      113       1 racional(|sop|=38)
+    20  1        401     101     218      181       1 racional(|sop|=55)
+    24  1        577     145     338      265       1 racional(|sop|=78)
+    32  1       1025     257     745      481       4 racional(|sop|=164)
+    40  1       1601     401    1201      761       3 racional(|sop|=246)
+
+T3.  deficit de rango en J* y en J_Q; D_M = numero de valores distintos de M(O)
+  A      m   rk(J*)  def(J*)       D_M   D_M/m
+  8     17       16        1        14   0.824
+ 10     26       24        2        19   0.731
+ 12     37       35        2        26   0.703
+ 16     65       61        4        41   0.631
+ 20    101       97        4        60   0.594
+ 24    145      138        7        82   0.566
+ 32    257      248        9       134   0.521
+ 40    401      390       11       197   0.491
+ 48    577      556       21       272   0.471
+ 64   1025     1006       19       456   0.445
+
+T4.  M(A) = ceil(B/2 - sqrt(B) + 1/2) en todos los A pares 2..300
+   coincidencias: 150 de 150

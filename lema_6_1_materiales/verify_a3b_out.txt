@@ -1,0 +1,20 @@
+(4) voraz: aceptar la esfera j si es disjunta de las aceptadas; recorrer j hasta B
+   A= 8 B=   65  suma r2 aceptada=   65  cubre=True  (13 esferas)
+   A=12 B=  145  suma r2 aceptada=  141  cubre=False  (23 esferas)
+   A=16 B=  257  suma r2 aceptada=  253  cubre=False  (38 esferas)
+   A=24 B=  577  suma r2 aceptada=  557  cubre=False  (75 esferas)
+   A=32 B= 1025  suma r2 aceptada=  965  cubre=False  (120 esferas)
+   A=40 B= 1601  suma r2 aceptada= 1569  cubre=False  (186 esferas)
+   A=48 B= 2305  suma r2 aceptada= 2169  cubre=False  (247 esferas)
+
+(5) h=2: cocientes
+   A= 2 J=    2 m2=     7 J/m2=0.2857 J/(2B)=0.200 J/(2B*rt)=0.132 J/(2M)=1.000
+   A= 4 J=   10 m2=    73 J/m2=0.1370 J/(2B)=0.294 J/(2B*rt)=0.157 J/(2M)=1.000
+   A= 6 J=   40 m2=   343 J/m2=0.1166 J/(2B)=0.541 J/(2B*rt)=0.261 J/(2M)=1.538
+   A= 8 J=   98 m2=  1057 J/m2=0.0927 J/(2B)=0.754 J/(2B*rt)=0.342 J/(2M)=1.960
+   A=10 J=  248 m2=  2551 J/m2=0.0972 J/(2B)=1.228 J/(2B*rt)=0.533 J/(2M)=3.024
+   A=12 J=  466 m2=  5257 J/m2=0.0886 J/(2B)=1.607 J/(2B*rt)=0.675 J/(2M)=3.820
+   A=14 J=  878 m2=  9703 J/m2=0.0905 J/(2B)=2.228 J/(2B*rt)=0.912 J/(2M)=5.165
+   A=16 J= 1472 m2= 16513 J/m2=0.0891 J/(2B)=2.864 J/(2B*rt)=1.146 J/(2M)=6.513
+   8<=A<=16: J/m2 en [0.0886, 0.0972]
+   6<=A<=16: en [0.0886, 0.1166]

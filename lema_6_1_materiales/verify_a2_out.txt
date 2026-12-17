@@ -1,0 +1,45 @@
+(A) A=24, B=577, m=145
+    rango(J=312) = 116 ; rango(J=313) = 116
+    a_313 == a_242 + a_288 en las 577 clases: True
+    soportes: |a_313|=8 |a_242|=4 |a_288|=4  (max a_313=1)
+    clases con a_313>0: [253, 275, 276, 277, 300, 301, 302, 324] -> valores [1, 1, 1, 1, 1, 1, 1, 1]
+
+(B) J_Q(A,1) con eliminacion mod p (p=2147483647), todas las clases
+    A=10 B= 101 J_Q=41  (rango al final 22)
+    A=14 B= 197 J_Q=97  (rango al final 42)
+    A=24 B= 577 J_Q=338  (rango al final 125)
+    A=26 B= 677 J_Q=373  (rango al final 138)
+    A=32 B=1025 J_Q=745  (rango al final 246)
+    A=40 B=1601 J_Q=1201  (rango al final 382)
+
+(C) obstrucciones modulo p (clases, sin compresion)
+    (A=32,h=1,J=745) 1 in span mod p ? {2: False, 3: True, 5: True}
+    (A=40,h=1,J=1201) 1 in span mod p ? {2: True, 3: False, 5: True}
+    (A=8,h=2,J=98) 1 in span mod p ? {2: True, 3: True, 5: True, 7: True}
+    (A=6,h=2,J=40) 1 in span mod p ? {2: False, 3: True, 5: True}
+
+(D) J_Q(A,h) para h>=2 (conteo por clase, sin orbitas)
+    (A=2,h=3) B^h=125  J_Q=3
+    (A=2,h=5) B^h=3125  J_Q=5
+    (A=2,h=7) B^h=78125  J_Q=7
+    (A=4,h=3) B^h=4913  J_Q=31
+    (A=4,h=4) B^h=83521  J_Q=47
+    (A=6,h=2) B^h=1369  J_Q=40
+    (A=8,h=2) B^h=4225  J_Q=98
+
+(E) J*(A) = min{J : N2(J) >= (B+3)/4} (criba directa)
+    A= 14 m=  50 J*=   116  N2(J*)=50
+    A= 26 m= 170 J*=   477  N2(J*)=170
+    A= 28 m= 197 J*=   562  N2(J*)=197
+    A= 30 m= 226 J*=   653  N2(J*)=226
+    A= 32 m= 257 J*=   757  N2(J*)=257
+    A= 36 m= 325 J*=   977  N2(J*)=325
+    A= 40 m= 401 J*=  1233  N2(J*)=401
+    A= 76 m=1445 J*=  5002  N2(J*)=1445
+    A= 84 m=1765 J*=  6218  N2(J*)=1765
+    A= 92 m=2117 J*=  7556  N2(J*)=2117
+    A=100 m=2501 J*=  9032  N2(J*)=2501
+    A=104 m=2705 J*=  9818  N2(J*)=2705
+    A=108 m=2917 J*= 10658  N2(J*)=2917
+    A=110 m=3026 J*= 11093  N2(J*)=3026
+    A=112 m=3137 J*= 11521  N2(J*)=3137

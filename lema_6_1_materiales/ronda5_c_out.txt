@@ -1,0 +1,45 @@
+core(b) = sqrt(ln q * ln ln q)/ln 2, q ~ 2^b
+   b=  64  core=18.7125
+   b= 128  core=28.7805
+   b= 256  core=43.7337
+   b= 512  core=65.8580
+
+Targets en b=256 bits (sin D_* ni o(1)): c <= target/K
+   objetivo 2^128   c <= 2.9268
+   objetivo 2^100   c <= 2.2866
+   objetivo 2^90    c <= 2.0579
+   objetivo 2^80    c <= 1.8293
+   objetivo 2^64    c <= 1.4634
+
+Con sobrecoste en bits (D_* = 2^{O(sqrt n)}, o(1)): c <= (target - sobrecoste)/K
+   sobrecoste +20 bits: 2^128 -> 2.469,  2^90 -> 1.601,  2^80 -> 1.372
+   sobrecoste +30 bits: 2^128 -> 2.241,  2^90 -> 1.372,  2^80 -> 1.143
+   sobrecoste +40 bits: 2^128 -> 2.012,  2^90 -> 1.143,  2^80 -> 0.915
+
+Constante del documento y su coste:
+   c=2.8868  ->  log2 ops = 126.25 bits
+   c=3.4641  ->  log2 ops = 151.50 bits
+   c=2.8284  ->  log2 ops = 123.70 bits
+   c=2.0000  ->  log2 ops = 87.47 bits
+
+Suelo de la constante (c2 = 0: el Lema 6.1 gratis), gamma = 1/2
+   c1=10 -> suelo sqrt(c1/2) = 2.2361   (97.8 bits en b=256)
+   c1= 8 -> suelo sqrt(c1/2) = 2.0000   (87.5 bits en b=256)
+   c1= 6 -> suelo sqrt(c1/2) = 1.7321   (75.7 bits en b=256)
+   c1= 4 -> suelo sqrt(c1/2) = 1.4142   (61.8 bits en b=256)
+
+Efecto de bajar gamma (exponente de n^{gamma d}) en vez de alpha/2
+    gamma c1=10,c2=4 c1=8,c2=4 c2=0,c1=8
+   0.5000      2.8868   2.8284   2.0000
+   0.3333      2.3570   2.3094   1.6330
+   0.2500      2.0412   2.0000   1.4142
+   0.1667      1.6667   1.6330   1.1547
+   0.1250      1.4434   1.4142   1.0000
+
+Umbral exacto: c = c1 sqrt(gamma/(c1-c2))  =>  gamma = c^2 (c1-c2)/c1^2
+   c <= 2.0, RAM  c1=8,c2=4:  gamma <= 0.2500
+   c <= 2.0, cinta c1=10,c2=4:  gamma <= 0.2400
+   c <= 1.8, RAM  c1=8,c2=4:  gamma <= 0.2025
+   c <= 1.8, cinta c1=10,c2=4:  gamma <= 0.1944
+   c <= 1.6, RAM  c1=8,c2=4:  gamma <= 0.1600
+   c <= 1.6, cinta c1=10,c2=4:  gamma <= 0.1536

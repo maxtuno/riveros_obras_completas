@@ -1,0 +1,44 @@
+(1) M(A) por fuerza bruta frente a ((A-1)^2+1)/2 = ceil(B/2-sqrt(B)+1/2) y a floor(B/2)
+    A        B    M_bruta (A-1)^2+1)/2 floor(B/2)    B^1/2 ok
+    2        5          1          1          2        2 si
+    4       17          5          5          8        4 si
+    6       37         13         13         18        6 si
+    8       65         25         25         32        8 si
+   10      101         41         41         50       10 si
+   12      145         61         61         72       12 si
+   14      197         85         85         98       14 si
+   16      257        113        113        128       16 si
+   18      325        145        145        162       18 si
+   20      401        181        181        200       20 si
+   22      485        221        221        242       22 si
+   24      577        265        265        288       24 si
+   26      677        313        313        338       26 si
+   28      785        365        365        392       28 si
+   30      901        421        421        450       30 si
+   32     1025        481        481        512       32 si
+   34     1157        545        545        578       34 si
+   36     1297        613        613        648       36 si
+   38     1445        685        685        722       38 si
+   40     1601        761        761        800       40 si
+  100    10001       4901       4901       5000      100 si
+  200    40001      19801      19801      20000      200 si
+  300    90001      44701      44701      45000      300 si
+    casos 150, discrepancias con la formula: 0
+    identidad aritmetica: ((A-1)^2+1)/2 = (B+1)/2 - isqrt(B) = ceil(B/2-sqrt(B)+1/2)
+    (porque A^2 < B < (A+1)^2 y sqrt(B) es irracional)
+
+(2) orbitas de U={1,A,-1,-A} en Z/B y en (Z/B)^2
+    A=2 h=1: B=5  orbitas=2  (B+3)/4=2  ok   tamanos=[1, 4]
+    A=4 h=1: B=17  orbitas=5  (B+3)/4=5  ok   tamanos=[1, 4]
+    A=6 h=1: B=37  orbitas=10  (B+3)/4=10  ok   tamanos=[1, 4]
+    A=8 h=1: B=65  orbitas=17  (B+3)/4=17  ok   tamanos=[1, 4]
+    A=10 h=1: B=101  orbitas=26  (B+3)/4=26  ok   tamanos=[1, 4]
+    A=12 h=1: B=145  orbitas=37  (B+3)/4=37  ok   tamanos=[1, 4]
+    A=2 h=2: B^2=25  orbitas=7  (B^2+3)/4=7  ok
+    A=4 h=2: B^2=289  orbitas=73  (B^2+3)/4=73  ok
+
+(3) conteos de sumas de dos cuadrados
+    N2(30976) = 7927
+    N2(31684) = 8097
+    N2(313) = 117
+    m(180) = (180^2+1+3)/4 = 8101 ; m(178) = 7922

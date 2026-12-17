@@ -1,0 +1,13 @@
+(1) h=1, A=18 y 22: J_Q y denominador del certificado
+   A=18 B=325 m=82 J_Q=180 rango(J_Q)=73  solucion entera: False
+   A=22 B=485 m=122 J_Q=274 rango(J_Q)=105  solucion entera: False
+
+(2) A=24: rango en J_Q=338, J_sat y comprobaciones del hallazgo (c)
+   m=(B+3)/4=145  J_Q=338  rango(J_Q)=125
+   J_sat = 484   (A-2)^2 = 484
+   rango(J_sat-1)=None
+
+(3) recuento independiente de J_Q en algunos A de [76,112]
+   A=76 B=5777 -> J_Q=5008 (rango 1445)
+   A=92 B=8465 -> J_Q=7853 (rango 2117)
+   A=100 B=10001 -> J_Q=9032 (rango 2501)

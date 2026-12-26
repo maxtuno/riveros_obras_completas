@@ -248,7 +248,7 @@ Acompañan al documento el sistema de verificación exacta (aritmética entera y
 
 | Grupo / Group | Módulos / Modules | Contenido / Content |
 |---|---|---|
-| Ecuación SAT / SAT Equation | `SATEquation`, `ClauseMask`, `Parity`, `MaskAlgebra`, `CubeVolume`, `Cubes` | `mask`, `mask_testBit` (unicidad de la máscara / mask uniqueness), $\#\mathrm{SAT}=2^n-\mathrm{popcnt}\,S(F)$, forma cerrada de la máscara de cláusula / closed form of the clause mask, Thue–Morse, barrera de paridad $2^{n-1}$ / parity barrier |
+| Ecuación SAT / SAT Equation | `SATEquation`, `ClauseMask`, `Parity`, `MaskAlgebra`, `CubeVolume`, `Cubes` | `mask`, `mask_testBit` (unicidad de la máscara / mask uniqueness), `#SAT` $=2^n-\mathrm{popcnt}\,S(F)$, forma cerrada de la máscara de cláusula / closed form of the clause mask, Thue–Morse, barrera de paridad $2^{n-1}$ / parity barrier |
 | Subcubos y DSOP / Subcubes and DSOP | `CubeDiff`, `AddCube`, `Witness`, `Dsop`, `CubeInter`, `Contain`, `Query`, `Dfcnf` | `CubeDiff` (diferencia disjunta de cubos / disjoint cube difference), `AddCube` y el invariante de COVERTRACE (Teo. 4.1), testigo voraz y coste (Prop. 4.2), COVERTRACE es DSOP exacta (Teo. 7.3), consultas, dualidad DSOP ↔ DF-CNF (Teo. 4.3) |
 | Fourier | `Walsh`, `Hess`, `FourierSparsity`, `Affine`, `AffineGen` | transformada de Walsh–Hadamard y Parseval, identidad de Fourier de una cláusula, espectro exacto de un cubo ($s=2^{k(p)}$), Teo. 3.4 para sistemas lineales arbitrarios |
 | Complejidad / Complexity | `Complexity`, `Encoding`, `SatVerifier`, `ComplexityClosure` | modelo de máquina (`St`, `Op`, `Prog`, `run`, `cost`), clases `P`, `NP`, `coNP` y reducciones, codificación `CNF ↔ Word`, **`SAT ∈ NP`** (`verLang_inNP`), clausuras y colapso |

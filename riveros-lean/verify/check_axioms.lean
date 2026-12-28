@@ -1,3 +1,4 @@
+import Riveros.Clonic
 import Riveros.SATEquation
 import Riveros.ClauseMask
 import Riveros.Parity
@@ -865,3 +866,22 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.Cx.selGates_getElem?_conj
 #print axioms Riveros.Cx.termGates_getElem?_eq
 #print axioms Riveros.Cx.dtermGates_getElem?_eq
+#print axioms Riveros.Clonic.totList_cons
+#print axioms Riveros.Clonic.massList_cons
+#print axioms Riveros.Clonic.massList_le_totList
+#print axioms Riveros.Clonic.massList_true
+#print axioms Riveros.Clonic.massList_compl
+#print axioms Riveros.Clonic.totList_one
+#print axioms Riveros.Clonic.massList_one
+#print axioms Riveros.Clonic.selector_count
+#print axioms Riveros.Clonic.darwin_total
+#print axioms Riveros.Clonic.darwin_success_mul
+#print axioms Riveros.Clonic.maj3_count
+#print axioms Riveros.Clonic.failIter_eq
+#print axioms Riveros.Clonic.pow_le_pow_of_le
+#print axioms Riveros.Clonic.succIter_add
+#print axioms Riveros.Clonic.massW_le_totW
+#print axioms Riveros.Clonic.massW_true
+#print axioms Riveros.Clonic.massW_compl
+#print axioms Riveros.Clonic.totW_one
+#print axioms Riveros.Clonic.massW_one

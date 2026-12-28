@@ -4,6 +4,7 @@ import Riveros.AffineGen
 import Riveros.Builder
 import Riveros.Circuit
 import Riveros.ClauseMask
+import Riveros.Clonic
 import Riveros.CompileMachine
 import Riveros.Complexity
 import Riveros.ComplexityClosure

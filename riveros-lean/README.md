@@ -11,10 +11,10 @@ Mathlib**.
 riveros-lean/
 ├── lakefile.toml            paquete `riveros`, lib `Riveros` (roots = ["Riveros"])
 ├── lean-toolchain           leanprover/lean4:v4.37.1
-├── Riveros.lean             raíz: importa los 32 módulos (`import Riveros`)
-├── Riveros/                 32 módulos (16,5k líneas, 897 teoremas)
+├── Riveros.lean             raíz: importa los 33 módulos (`import Riveros`)
+├── Riveros/                 33 módulos (16,7k líneas, 916 teoremas)
 └── verify/
-    ├── check_axioms.lean    791 `#print axioms`, 0 `sorryAx`
+    ├── check_axioms.lean    810 `#print axioms`, 0 `sorryAx`
     ├── verify_cubediff.lean barrido exhaustivo de CubeDiff (n ≤ 4)
     └── eval_cubediff.lean   evaluación de CubeDiff en casos concretos
 ```
@@ -33,7 +33,7 @@ path = "../riveros-lean"
 ```
 
 ```lean
-import Riveros          -- trae los 32 módulos
+import Riveros          -- trae los 33 módulos
 ```
 
 Por ejemplo, `Riveros.SAT.mask_testBit`, `Riveros.Cx.rowOK_iff`,
@@ -44,8 +44,8 @@ usar para probar cosas nuevas. (Comprobado con un proyecto de humo aparte.)
 
 ```powershell
 cd riveros-lean
-lake build                                  # 32 módulos + raíz → 69 jobs
-lake env lean verify\check_axioms.lean      # axiomas de 791 declaraciones
+lake build                                  # 33 módulos + raíz → 71 jobs
+lake env lean verify\check_axioms.lean      # axiomas de 810 declaraciones
 lake env lean verify\verify_cubediff.lean   # barrido de CubeDiff
 ```
 
@@ -61,6 +61,7 @@ Los módulos compilan también con `lean` a secas (sin Lake): `lean Riveros\SATE
 | Subcubos y DSOP | `CubeDiff`, `AddCube`, `Witness`, `Dsop`, `CubeInter`, `Contain`, `Query`, `Dfcnf` | `CubeDiff` (diferencia disjunta de cubos), `AddCube` (Teo. 4.1), testigo voraz y coste (Prop. 4.2), COVERTRACE es DSOP exacta (Teo. 7.3), consultas, dualidad DSOP ↔ DF-CNF (Teo. 4.3) |
 | Fourier | `Walsh`, `Hess`, `FourierSparsity`, `Affine`, `AffineGen` | transformada de Walsh–Hadamard y Parseval, identidad de Fourier de una cláusula, espectro exacto de un cubo, Teo. 3.4 para sistemas lineales arbitrarios |
 | Complejidad | `Complexity`, `Encoding`, `SatVerifier`, `ComplexityClosure` | modelo de máquina (`St`, `Op`, `Prog`, `run`, `cost`), clases `P`/`NP`/`coNP` y reducciones, codificación `CNF ↔ Word`, **`SAT ∈ NP`** (`verLang_inNP`), clausuras y colapso |
+| Computación clónica | `Clonic` | masas enteras exactas (`totW`, `massW`, probabilidad ≤ 1, evento y complementario), selector binario (`selector_count`), ronda darwiniana (`darwin_total`, `darwin_success_mul`), mayoría de 3 (`maj3_count`), iteración exacta `d^(2^t)` (`failIter_eq`, `succIter_add`), ley uniforme ↔ `satCount` (`totW_one`, `massW_one`) |
 | Cook–Levin (en curso) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch` | etapas 1–4b-3 de 7: máquina de pasos elementales, compilación a código plano (`flat_exec`), configuración como vector de bits, cláusulas y forma de fila (`rowOK_iff`), circuitos y Tseitin (`tseitin_sat_iff`), mux unario (`muxGates_val`), despacho por contador (`dispatch_row`) |
 
 Cada módulo cita en su cabecera la fuente (p. ej. *Prop. 2.4*, *Teo. 3.4*, *Teo. 7.3*) y
@@ -147,7 +148,7 @@ Ronda 18: P4.1(c) LISTO (dispersión de Fourier de una DSOP).
 |---|---|
 | `elan` 4.5.0 en `%USERPROFILE%\.elan`; shims `lean.exe`/`lake.exe` en `%USERPROFILE%\.elan\bin`, añadido al PATH de usuario | operativo |
 | Toolchain `leanprover/lean4:v4.37.1`, fijada en `riveros-lean/lean-toolchain` | instalada |
-| Paquete `riveros` en `riveros-lean/` (Lake): `[[lean_lib]] name = "Riveros"`, `roots = ["Riveros"]` (raíz `Riveros.lean`), **sin `require`**: los 32 módulos sólo importan `Init` | operativo |
+| Paquete `riveros` en `riveros-lean/` (Lake): `[[lean_lib]] name = "Riveros"`, `roots = ["Riveros"]` (raíz `Riveros.lean`), **sin `require`**: los 33 módulos sólo importan `Init` | operativo |
 | Mathlib v4.37.1 (7,1 GB) sacado del paquete: está en `.lean-packages/packages` (ronda 31). No lo usa ningún módulo; se puede devolver a `riveros-lean/.lake/` si se quiere reenganchar (ver `.lean-packages/README.md`) | fuera del paquete (metafactual de entorno) |
 | Ronda 1 (histórica, sin red): Lean 4.37.1 reparado a mano en `Documents\Apps\lean`; decisión «solo Lean core» | sustituida |
 | Disco | 1.51 GB libres en C: tras la instalación |
@@ -163,9 +164,9 @@ enunciados con `Finset`, `Real`, `MeasureTheory`, etc., sin reescribir la base.
 
 ```powershell
 cd riveros-lean
-lake build                                  # compila la lib Riveros (32 módulos + raíz, 69 jobs)
+lake build                                  # compila la lib Riveros (33 módulos + raíz, 71 jobs)
 lake env lean verify\verify_cubediff.lean   # barrido exhaustivo de CubeDiff (n <= 4)
-lake env lean verify\check_axioms.lean      # 791 declaraciones, sin sorryAx
+lake env lean verify\check_axioms.lean      # 810 declaraciones, sin sorryAx
 ```
 
 Para usar la biblioteca desde otro proyecto Lean (como se hace con Mathlib), en el
@@ -178,7 +179,7 @@ path = "../riveros-lean"
 ```
 
 y en el código `import Riveros`. Comprobado con un proyecto de humo: `import Riveros`
-resuelve los 32 módulos y permite probar teoremas nuevos (ronda 31).
+resuelve los 33 módulos y permite probar teoremas nuevos (ronda 31).
 
 Si `lean`/`lake` no aparecen en la sesión, abrir consola nueva (elan escribió el PATH de usuario)
 o anteponer `$env:Path = "$env:USERPROFILE\.elan\bin;$env:Path"`.
@@ -186,7 +187,7 @@ o anteponer `$env:Path = "$env:USERPROFILE\.elan\bin;$env:Path"`.
 Salida esperada de `lake build`:
 
 ```
-Build completed successfully (69 jobs).
+Build completed successfully (71 jobs).
 ```
 
 Salida esperada de `verify\verify_cubediff.lean` (ronda 5):

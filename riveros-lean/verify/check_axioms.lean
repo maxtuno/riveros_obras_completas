@@ -923,3 +923,11 @@ está ordenado por módulo, de la etapa 1 (ecuación SAT) a la etapa 4b-3 (despa
 #print axioms Riveros.Clonic.massW_darwinIter_fail
 #print axioms Riveros.Clonic.massW_darwinIter_G
 #print axioms Riveros.Clonic.massW_darwinIter_cond
+#print axioms Riveros.Clonic.countP_congr'
+#print axioms Riveros.Clonic.sib_bit_eq
+#print axioms Riveros.Clonic.countP_sib_phi
+#print axioms Riveros.Clonic.countP_sib_phi_tail
+#print axioms Riveros.Clonic.evalStep_and_iff
+#print axioms Riveros.Clonic.evalStep_or_iff
+#print axioms Riveros.Clonic.stepIter_and
+#print axioms Riveros.Clonic.stepIter_or

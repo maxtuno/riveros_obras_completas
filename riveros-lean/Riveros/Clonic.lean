@@ -734,4 +734,159 @@ theorem massW_darwinIter_cond {n : Nat} (w : Assignment n → Nat) (G A : Assign
     rw [Nat.mul_assoc, ih, ← Nat.mul_assoc,
       Nat.mul_comm (2 * totW (darwinIter w G t) - massW (darwinIter w G t) G), Nat.mul_assoc]
 
+
+/-! ## 8. Contracción exacta: el mapa de hermanos baja un nivel -/
+
+/-- Congruencia del recuento. -/
+theorem countP_congr' {α : Type} (p q : α → Bool) :
+    (l : List α) → (∀ x ∈ l, p x = q x) → l.countP p = l.countP q
+  | [], _ => rfl
+  | x :: xs, h => by
+    rw [List.countP_cons, List.countP_cons, h x (by simp),
+      countP_congr' p q xs (fun y hy => h y (List.mem_cons_of_mem x hy))]
+
+/-- Paso de nivel (`thm:contraccion-exacta`): de `b` sobre `k+1` bits se
+obtiene `b'` sobre `k` bits aplicando el cuantificador `Q` a las dos ramas. -/
+def evalStep {k : Nat} (Q : Bool → Bool → Bool) (b : Assignment (k + 1) → Bool) :
+    Assignment k → Bool :=
+  fun v => Q (b (consAssign true v)) (b (consAssign false v))
+
+/-- `thm:contraccion-exacta` (iii): en una pareja de hermanos el bit de salida
+depende sólo de la cola común, y vale `evalStep Q b (tail u₁)` si `Q` es
+simétrica. -/
+theorem sib_bit_eq {k : Nat} (Q : Bool → Bool → Bool) (hQ : ∀ x y, Q x y = Q y x)
+    (b : Assignment (k + 1) → Bool) {u1 u2 : Assignment (k + 1)}
+    (h : sib u1 u2 = true) :
+    Q (b u1) (b u2) = evalStep Q b (tail u1) := by
+  simp only [sib, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨hpos, hhead⟩ := h
+  have htail : tail u2 = tail u1 := (pos_inj k _ _ hpos).symm
+  have h1 : u1 = consAssign (head u1) (tail u1) := (consAssign_head_tail u1).symm
+  have h2 : u2 = consAssign (head u2) (tail u2) := (consAssign_head_tail u2).symm
+  cases hh : head u1 <;> cases hh2 : head u2
+  · exact absurd (hh.trans hh2.symm) hhead
+  · rw [h1, h2, hh, hh2, htail]
+    exact hQ _ _
+  · rw [h1, h2, hh, hh2, htail]
+    rfl
+  · exact absurd (hh.trans hh2.symm) hhead
+
+/-- `thm:contraccion-exacta` (iii): todas las parejas de hermanos caen en la
+gráfica de `evalStep Q b`, es decir el número de parejas de hermanos cuyo bit
+de salida coincide con el de su cola es el total `2^{k+1}`. -/
+theorem countP_sib_phi {k : Nat} (Q : Bool → Bool → Bool) (hQ : ∀ x y, Q x y = Q y x)
+    (b : Assignment (k + 1) → Bool) :
+    (allPairs k).countP (fun p => sib p.1 p.2
+      && decide (Q (b p.1) (b p.2) = evalStep Q b (tail p.1))) = 2 ^ (k + 1) := by
+  rw [← countP_sib_total k]
+  apply countP_congr'
+  intro p _
+  cases h : sib p.1 p.2
+  · simp
+  · simp [sib_bit_eq Q hQ b h]
+
+/-- `thm:contraccion-exacta` (iii): condicionada a los hermanos, la ley imagen
+es uniforme sobre la gráfica de `evalStep Q b` (dos parejas por cola `v`, y el
+bit es el correcto). -/
+theorem countP_sib_phi_tail {k : Nat} (Q : Bool → Bool → Bool) (hQ : ∀ x y, Q x y = Q y x)
+    (b : Assignment (k + 1) → Bool) (v : Assignment k) :
+    (allPairs k).countP (fun p => sib p.1 p.2 && decide (pos (tail p.1) = pos v)
+      && decide (Q (b p.1) (b p.2) = evalStep Q b v)) = 2 := by
+  rw [← countP_sib_tail k v]
+  apply countP_congr'
+  intro p _
+  cases h : sib p.1 p.2
+  · simp
+  · cases hp : decide (pos (tail p.1) = pos v)
+    · simp
+    · have hbit := sib_bit_eq Q hQ b h
+      have hv : tail p.1 = v := pos_inj k _ _ (of_decide_eq_true hp)
+      rw [hv] at hbit
+      simp [hbit]
+
+
+/-! ## 9. LOGOS exacto: iteración de niveles y semántica de los cuantificadores -/
+
+/-- La única asignación de cero variables. -/
+def emp : Assignment 0 := fun i => i.elim0
+
+/-- Un paso de nivel para `∀`: "todos los hijos de cada cola" es "todos los
+nodos". -/
+theorem evalStep_and_iff {m : Nat} (f : Assignment (m + 1) → Bool) :
+    (∀ v : Assignment m, evalStep (fun a b => a && b) f v = true)
+      ↔ (∀ u : Assignment (m + 1), f u = true) := by
+  constructor
+  · intro H u
+    have hu : consAssign (head u) (tail u) = u := consAssign_head_tail u
+    have step : (f (consAssign true (tail u)) && f (consAssign false (tail u))) = true :=
+      H (tail u)
+    have hs := step
+    simp only [Bool.and_eq_true] at hs
+    cases hh : head u
+    · rw [← hu, hh]; exact hs.2
+    · rw [← hu, hh]; exact hs.1
+  · intro H v
+    show (f (consAssign true v) && f (consAssign false v)) = true
+    rw [H (consAssign true v), H (consAssign false v)]
+    rfl
+
+/-- Un paso de nivel para `∃`: "hay un hijo que cumple" es "hay un nodo que
+cumple". -/
+theorem evalStep_or_iff {m : Nat} (f : Assignment (m + 1) → Bool) :
+    (∃ v : Assignment m, evalStep (fun a b => a || b) f v = true)
+      ↔ (∃ u : Assignment (m + 1), f u = true) := by
+  constructor
+  · rintro ⟨v, hv⟩
+    have hv' := hv
+    simp only [evalStep, Bool.or_eq_true] at hv'
+    rcases hv' with h | h
+    · exact ⟨consAssign true v, h⟩
+    · exact ⟨consAssign false v, h⟩
+  · rintro ⟨u, hu⟩
+    refine ⟨tail u, ?_⟩
+    show (f (consAssign true (tail u)) || f (consAssign false (tail u))) = true
+    have hu' : consAssign (head u) (tail u) = u := consAssign_head_tail u
+    cases hh : head u
+    · rw [hh] at hu'
+      rw [hu', hu]
+      simp
+    · rw [hh] at hu'
+      rw [hu', hu]
+      simp
+
+/-- Iteración de `evalStep`: `t` niveles bajados. -/
+def stepIter (Q : Bool → Bool → Bool) : (t : Nat) → (Assignment t → Bool) → (Assignment 0 → Bool)
+  | 0, f => f
+  | t + 1, f => stepIter Q t (evalStep Q f)
+
+/-- LOGOS con sólo `∀` (`thm:logos-exacto`, caso universal): tras `t` pasos de
+nivel el bit es el valor de verdad de la fórmula universalmente cuantificada. -/
+theorem stepIter_and (t : Nat) (f : Assignment t → Bool) :
+    stepIter (fun a b => a && b) t f emp = true ↔ (∀ u : Assignment t, f u = true) := by
+  induction t with
+  | zero =>
+    constructor
+    · intro h u
+      have hu : u = emp := by funext i; exact i.elim0
+      rw [hu]; exact h
+    · intro h; exact h emp
+  | succ t ih =>
+    exact (ih (evalStep (fun a b => a && b) f)).trans (evalStep_and_iff f)
+
+/-- LOGOS con sólo `∃` (`thm:logos-exacto`, caso existencial): tras `t` pasos
+de nivel el bit es el valor de verdad de la fórmula existencialmente
+cuantificada. -/
+theorem stepIter_or (t : Nat) (f : Assignment t → Bool) :
+    stepIter (fun a b => a || b) t f emp = true ↔ (∃ u : Assignment t, f u = true) := by
+  induction t with
+  | zero =>
+    constructor
+    · intro h
+      exact ⟨emp, h⟩
+    · rintro ⟨u, hu⟩
+      have hu' : u = emp := by funext i; exact i.elim0
+      rw [hu'] at hu; exact hu
+  | succ t ih =>
+    exact (ih (evalStep (fun a b => a || b) f)).trans (evalStep_or_iff f)
+
 end Riveros.Clonic

@@ -12,9 +12,9 @@ riveros-lean/
 ├── lakefile.toml            paquete `riveros`, lib `Riveros` (roots = ["Riveros"])
 ├── lean-toolchain           leanprover/lean4:v4.37.1
 ├── Riveros.lean             raíz: importa los 33 módulos (`import Riveros`)
-├── Riveros/                 33 módulos (17,0k líneas, 938 teoremas)
+├── Riveros/                 33 módulos (17,2k líneas, 954 teoremas)
 └── verify/
-    ├── check_axioms.lean    833 `#print axioms`, 0 `sorryAx`
+    ├── check_axioms.lean    849 `#print axioms`, 0 `sorryAx`
     ├── verify_cubediff.lean barrido exhaustivo de CubeDiff (n ≤ 4)
     └── eval_cubediff.lean   evaluación de CubeDiff en casos concretos
 ```
@@ -45,7 +45,7 @@ usar para probar cosas nuevas. (Comprobado con un proyecto de humo aparte.)
 ```powershell
 cd riveros-lean
 lake build                                  # 33 módulos + raíz → 71 jobs
-lake env lean verify\check_axioms.lean      # axiomas de 833 declaraciones
+lake env lean verify\check_axioms.lean      # axiomas de 849 declaraciones
 lake env lean verify\verify_cubediff.lean   # barrido de CubeDiff
 ```
 
@@ -61,7 +61,7 @@ Los módulos compilan también con `lean` a secas (sin Lake): `lean Riveros\SATE
 | Subcubos y DSOP | `CubeDiff`, `AddCube`, `Witness`, `Dsop`, `CubeInter`, `Contain`, `Query`, `Dfcnf` | `CubeDiff` (diferencia disjunta de cubos), `AddCube` (Teo. 4.1), testigo voraz y coste (Prop. 4.2), COVERTRACE es DSOP exacta (Teo. 7.3), consultas, dualidad DSOP ↔ DF-CNF (Teo. 4.3) |
 | Fourier | `Walsh`, `Hess`, `FourierSparsity`, `Affine`, `AffineGen` | transformada de Walsh–Hadamard y Parseval, identidad de Fourier de una cláusula, espectro exacto de un cubo, Teo. 3.4 para sistemas lineales arbitrarios |
 | Complejidad | `Complexity`, `Encoding`, `SatVerifier`, `ComplexityClosure` | modelo de máquina (`St`, `Op`, `Prog`, `run`, `cost`), clases `P`/`NP`/`coNP` y reducciones, codificación `CNF ↔ Word`, **`SAT ∈ NP`** (`verLang_inNP`), clausuras y colapso |
-| Computación clónica | `Clonic` | masas enteras exactas (`totW`, `massW`, probabilidad ≤ 1, evento y complementario), selector binario (`selector_count`), ronda darwiniana (`darwin_total`, `darwin_success_mul`), mayoría de 3 (`maj3_count`), iteración exacta `d^(2^t)` (`failIter_eq`, `succIter_add`), ley uniforme ↔ `satCount` (`totW_one`, `massW_one`); pushforward por fibras (`sum_fiberList`, `sum_pushW`), selección condicionada (`totW_condW`), emparejamiento de hermanos (`countP_sib_row`, `countP_sib_total`, `countP_pos_tail`, `countP_sib_tail`) |
+| Computación clónica | `Clonic` | masas enteras exactas (`totW`, `massW`, probabilidad ≤ 1, evento y complementario), selector binario (`selector_count`), ronda darwiniana (`darwin_total`, `darwin_success_mul`), mayoría de 3 (`maj3_count`), iteración exacta `d^(2^t)` (`failIter_eq`, `succIter_add`), ley uniforme ↔ `satCount` (`totW_one`, `massW_one`); pushforward por fibras (`sum_fiberList`, `sum_pushW`), selección condicionada (`totW_condW`), emparejamiento de hermanos (`countP_sib_row`, `countP_sib_total`, `countP_pos_tail`, `countP_sib_tail`); ronda darwiniana exacta (`darwinW`, `massW_darwinW`, `massW_darwinW_G`, `massW_darwinW_cond`, `massW_darwinW_fail`, `totW_darwinW`) e iterada (`darwinIter`, `totW_darwinIter`, `massW_darwinIter_fail` = `(T−a)^(2^t)`, `massW_darwinIter_G`, `massW_darwinIter_cond`) |
 | Cook–Levin (en curso) | `Machine`, `CompileMachine`, `Config`, `Tableau`, `Circuit`, `Builder`, `Trans`, `Mux`, `Dispatch` | etapas 1–4b-3 de 7: máquina de pasos elementales, compilación a código plano (`flat_exec`), configuración como vector de bits, cláusulas y forma de fila (`rowOK_iff`), circuitos y Tseitin (`tseitin_sat_iff`), mux unario (`muxGates_val`), despacho por contador (`dispatch_row`) |
 
 Cada módulo cita en su cabecera la fuente (p. ej. *Prop. 2.4*, *Teo. 3.4*, *Teo. 7.3*) y
@@ -166,7 +166,7 @@ enunciados con `Finset`, `Real`, `MeasureTheory`, etc., sin reescribir la base.
 cd riveros-lean
 lake build                                  # compila la lib Riveros (33 módulos + raíz, 71 jobs)
 lake env lean verify\verify_cubediff.lean   # barrido exhaustivo de CubeDiff (n <= 4)
-lake env lean verify\check_axioms.lean      # 833 declaraciones, sin sorryAx
+lake env lean verify\check_axioms.lean      # 849 declaraciones, sin sorryAx
 ```
 
 Para usar la biblioteca desde otro proyecto Lean (como se hace con Mathlib), en el

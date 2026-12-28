@@ -509,3 +509,229 @@ theorem countP_sib_tail (n : Nat) (v : Assignment n) :
   rw [List.map_congr_left h,
     sum_ite_countP (fun u1 => decide (pos (tail u1) = pos v)) (allAssignments (n + 1)),
     countP_pos_tail n v]
+
+/-! ## 7. Ronda darwiniana (`def:ronda`, `lem:darwin-invariante`) -/
+
+/-- La masa de un evento es la suma de sus indicadores ponderados. -/
+theorem massW_eq_sum {n : Nat} (w : Assignment n → Nat) (A : Assignment n → Bool) :
+    massW w A = ((allAssignments n).map (fun x => if A x then w x else 0)).sum := by
+  have h : ∀ l : List (Assignment n),
+      massList w A l = (l.map (fun x => if A x then w x else 0)).sum := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons x xs ih => rw [massList_cons, List.map_cons, List.sum_cons, ih]
+  exact h (allAssignments n)
+
+theorem sum_map_congr {α : Type} (l : List α) (f g : α → Nat)
+    (h : ∀ x ∈ l, f x = g x) : (l.map f).sum = (l.map g).sum := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [List.map_cons, List.map_cons, List.sum_cons, List.sum_cons, h x (by simp)]
+    exact congrArg (fun t => g x + t) (ih (fun y hy => h y (List.mem_cons_of_mem x hy)))
+
+/-- Sacar un factor constante de la suma de una parte de la lista. -/
+theorem sum_map_ite_mul {α : Type} (p : α → Bool) (w : α → Nat) (c : Nat) :
+    (l : List α) → (l.map (fun x => if p x then w x * c else 0)).sum
+      = (l.map (fun x => if p x then w x else 0)).sum * c
+  | [] => by simp
+  | x :: xs => by
+    rw [List.map_cons, List.map_cons, List.sum_cons, List.sum_cons,
+      sum_map_ite_mul p w c xs]
+    by_cases h : p x = true
+    · simp [h, Nat.add_mul]
+    · simp [h]
+
+theorem massW_congr {n : Nat} (w : Assignment n → Nat) {A B : Assignment n → Bool}
+    (h : ∀ x, A x = B x) : massW w A = massW w B := by
+  rw [massW_eq_sum, massW_eq_sum]
+  apply sum_map_congr
+  intro x _
+  rw [h x]
+
+theorem massW_zero_of_false {n : Nat} (w : Assignment n → Nat) {A : Assignment n → Bool}
+    (h : ∀ x, A x = false) : massW w A = 0 := by
+  rw [massW_eq_sum]
+  apply sum_map_zero
+  intro x _
+  rw [h x]
+  simp
+
+/-- Una ronda darwiniana con evento `G` (documento, `def:ronda`): el peso de
+`x ∈ G` se multiplica por `2T − a` (acierta el primer clon, o falla y acierta
+el segundo) y el de `x ∉ G` por `T − a`. -/
+def darwinW {n : Nat} (w : Assignment n → Nat) (G : Assignment n → Bool) :
+    Assignment n → Nat :=
+  fun x => if G x then w x * (2 * totW w - massW w G) else w x * (totW w - massW w G)
+
+/-- Reparto de una ronda darwiniana: masas de `A ∩ G` y `A ∩ ¬G`. -/
+theorem massW_darwinW {n : Nat} (w : Assignment n → Nat) (G A : Assignment n → Bool) :
+    massW (darwinW w G) A
+      = (2 * totW w - massW w G) * massW w (fun x => A x && G x)
+        + (totW w - massW w G) * massW w (fun x => A x && !G x) := by
+  rw [massW_eq_sum]
+  have hpt : ∀ x : Assignment n,
+      (if A x then darwinW w G x else 0)
+        = (if (A x && G x) then w x * (2 * totW w - massW w G) else 0)
+          + (if (A x && !G x) then w x * (totW w - massW w G) else 0) := by
+    intro x
+    by_cases hA : A x = true <;> by_cases hG : G x = true <;> simp [darwinW, hA, hG]
+  have hstep : ((allAssignments n).map (fun x => if A x then darwinW w G x else 0)).sum
+      = ((allAssignments n).map (fun x =>
+          (if (A x && G x) then w x * (2 * totW w - massW w G) else 0)
+            + (if (A x && !G x) then w x * (totW w - massW w G) else 0))).sum :=
+    sum_map_congr (allAssignments n) _ _ (fun x _ => hpt x)
+  rw [hstep, sum_map_add]
+  rw [sum_map_ite_mul (fun x => A x && G x) w (2 * totW w - massW w G),
+      sum_map_ite_mul (fun x => A x && !G x) w (totW w - massW w G)]
+  have e1 : massW w (fun x => A x && G x)
+      = ((allAssignments n).map (fun x => if (A x && G x) then w x else 0)).sum :=
+    massW_eq_sum w _
+  have e2 : massW w (fun x => A x && !G x)
+      = ((allAssignments n).map (fun x => if (A x && !G x) then w x else 0)).sum :=
+    massW_eq_sum w _
+  rw [e1, e2, Nat.mul_comm (2 * totW w - massW w G), Nat.mul_comm (totW w - massW w G)]
+
+/-- `lem:darwin-invariante` (i): `ν⁺(G) = 2p − p²`, en recuentos
+`a·(2T − a)`. -/
+theorem massW_darwinW_G {n : Nat} (w : Assignment n → Nat) (G : Assignment n → Bool) :
+    massW (darwinW w G) G = (2 * totW w - massW w G) * massW w G := by
+  rw [massW_darwinW w G G]
+  have h1 : massW w (fun x => G x && G x) = massW w G :=
+    massW_congr w (fun x => by cases G x <;> simp)
+  have h2 : massW w (fun x => G x && !G x) = 0 :=
+    massW_zero_of_false w (fun x => by cases G x <;> simp)
+  rw [h1, h2]
+  simp
+
+/-- `lem:darwin-invariante` (ii): sobre `G`, la ronda multiplica todas las
+masas por el mismo factor `2T − a`, de modo que la ley condicionada a `G` no
+cambia. -/
+theorem massW_darwinW_cond {n : Nat} (w : Assignment n → Nat) (G A : Assignment n → Bool) :
+    massW (darwinW w G) (fun x => A x && G x)
+      = (2 * totW w - massW w G) * massW w (fun x => A x && G x) := by
+  rw [massW_darwinW w G (fun x => A x && G x)]
+  have h1 : massW w (fun x => (A x && G x) && G x) = massW w (fun x => A x && G x) :=
+    massW_congr w (fun x => by cases A x <;> cases G x <;> simp)
+  have h2 : massW w (fun x => (A x && G x) && !G x) = 0 :=
+    massW_zero_of_false w (fun x => by cases A x <;> cases G x <;> simp)
+  rw [h1, h2]
+  simp
+
+/-- El fracaso tras una ronda es `(T − a)²`: la probabilidad de fallar se eleva
+al cuadrado. -/
+theorem massW_darwinW_fail {n : Nat} (w : Assignment n → Nat) (G : Assignment n → Bool) :
+    massW (darwinW w G) (fun x => !G x)
+      = (totW w - massW w G) * (totW w - massW w G) := by
+  rw [massW_darwinW w G (fun x => !G x)]
+  have h1 : massW w (fun x => !G x && G x) = 0 :=
+    massW_zero_of_false w (fun x => by cases G x <;> simp)
+  have h2 : massW w (fun x => !G x && !G x) = massW w (fun x => !G x) :=
+    massW_congr w (fun x => by cases G x <;> simp)
+  have h3 : massW w (fun x => !G x) = totW w - massW w G := by
+    have hc := massW_compl w G
+    omega
+  rw [h1, h2, h3]
+  simp
+
+/-- Aritmética de la ronda, forma paramétrica: `(2(a+b)−a)a + b² = (a+b)²`. -/
+theorem darwin_arith2 (a b : Nat) :
+    (2 * (a + b) - a) * a + b * b = (a + b) * (a + b) := by
+  have e1 : 2 * (a + b) - a = a + 2 * b := by omega
+  have h2 : (a + b) * (a + b) = (a * a + b * a) + (a * b + b * b) := by
+    rw [Nat.mul_add, Nat.add_mul, Nat.add_mul]
+  rw [e1, h2, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm b a]
+  omega
+
+/-- Aritmética de la ronda: `(2T−a)a + (T−a)² = T²`. -/
+theorem darwin_arith (T a : Nat) (h : a ≤ T) :
+    (2 * T - a) * a + (T - a) * (T - a) = T * T := by
+  obtain ⟨b, hb⟩ : ∃ b, T = a + b := ⟨T - a, by omega⟩
+  rw [hb]
+  have hba : a + b - a = b := by omega
+  rw [hba]
+  exact darwin_arith2 a b
+
+/-- La ronda conserva la masa total: `(2T−a)a + (T−a)² = T²`. -/
+theorem totW_darwinW {n : Nat} (w : Assignment n → Nat) (G : Assignment n → Bool) :
+    totW (darwinW w G) = totW w * totW w := by
+  have h := massW_darwinW w G (fun _ => true)
+  rw [massW_true] at h
+  have h1 : massW w (fun x => true && G x) = massW w G :=
+    massW_congr w (fun x => by cases G x <;> simp)
+  have h2 : massW w (fun x => true && !G x) = totW w - massW w G := by
+    have hc := massW_compl w G
+    have he : massW w (fun x => true && !G x) = massW w (fun x => !G x) :=
+      massW_congr w (fun x => by cases G x <;> simp)
+    omega
+  rw [h1, h2] at h
+  rw [h]
+  exact darwin_arith (totW w) (massW w G) (massW_le_totW w G)
+
+/-- Rondas encadenadas: `t` rondas darwinianas sucesivas. -/
+def darwinIter {n : Nat} (w : Assignment n → Nat) (G : Assignment n → Bool) :
+    Nat → Assignment n → Nat
+  | 0 => w
+  | t + 1 => darwinW (darwinIter w G t) G
+
+/-- La masa total tras `t` rondas es `T^{2^t}`. -/
+theorem totW_darwinIter {n : Nat} (w : Assignment n → Nat) (G : Assignment n → Bool) :
+    (t : Nat) → totW (darwinIter w G t) = totW w ^ (2 ^ t)
+  | 0 => by simp [darwinIter]
+  | t + 1 => by
+    show totW (darwinW (darwinIter w G t) G) = totW w ^ (2 ^ (t + 1))
+    rw [totW_darwinW, totW_darwinIter w G t]
+    have h2 : 2 ^ (t + 1) = 2 ^ t + 2 ^ t := by
+      rw [Nat.pow_succ, Nat.mul_comm, Nat.two_mul]
+    rw [h2, Nat.pow_add]
+
+/-- `lem:darwin-invariante` (iii), fracaso: tras `t` rondas la masa de `¬G` es
+`(T − a)^{2^t}`, es decir la probabilidad de fallar `(1−p)^{2^t}`. -/
+theorem massW_darwinIter_fail {n : Nat} (w : Assignment n → Nat) (G : Assignment n → Bool) :
+    (t : Nat) → massW (darwinIter w G t) (fun x => !G x)
+      = (totW w - massW w G) ^ (2 ^ t)
+  | 0 => by
+    show massW w (fun x => !G x) = (totW w - massW w G) ^ (2 ^ 0)
+    have hc := massW_compl w G
+    simp
+    omega
+  | t + 1 => by
+    show massW (darwinW (darwinIter w G t) G) (fun x => !G x)
+      = (totW w - massW w G) ^ (2 ^ (t + 1))
+    rw [massW_darwinW_fail]
+    have hb : totW (darwinIter w G t) - massW (darwinIter w G t) G
+        = (totW w - massW w G) ^ (2 ^ t) := by
+      have hc := massW_compl (darwinIter w G t) G
+      have hf := massW_darwinIter_fail w G t
+      omega
+    rw [hb]
+    have h2 : 2 ^ (t + 1) = 2 ^ t + 2 ^ t := by
+      rw [Nat.pow_succ, Nat.mul_comm, Nat.two_mul]
+    rw [h2, Nat.pow_add]
+
+/-- `lem:darwin-invariante` (iii), éxito: `p_t = 1 − (1−p)^{2^t}` en recuentos,
+`a_t + (T − a)^{2^t} = T^{2^t}`. -/
+theorem massW_darwinIter_G {n : Nat} (w : Assignment n → Nat) (G : Assignment n → Bool) :
+    (t : Nat) → massW (darwinIter w G t) G + (totW w - massW w G) ^ (2 ^ t)
+      = totW w ^ (2 ^ t) := by
+  intro t
+  have hc := massW_compl (darwinIter w G t) G
+  rw [massW_darwinIter_fail, totW_darwinIter] at hc
+  exact hc
+
+/-- `lem:darwin-invariante` (iii), invariancia condicionada: tras `t` rondas,
+`Pr_t[A | G] = Pr_0[A | G]` en forma entera. -/
+theorem massW_darwinIter_cond {n : Nat} (w : Assignment n → Nat) (G A : Assignment n → Bool) :
+    (t : Nat) → massW (darwinIter w G t) (fun x => A x && G x) * massW w G
+      = massW w (fun x => A x && G x) * massW (darwinIter w G t) G
+  | 0 => rfl
+  | t + 1 => by
+    show massW (darwinW (darwinIter w G t) G) (fun x => A x && G x) * massW w G
+      = massW w (fun x => A x && G x) * massW (darwinW (darwinIter w G t) G) G
+    rw [massW_darwinW_cond, massW_darwinW_G]
+    have ih := massW_darwinIter_cond w G A t
+    rw [Nat.mul_assoc, ih, ← Nat.mul_assoc,
+      Nat.mul_comm (2 * totW (darwinIter w G t) - massW (darwinIter w G t) G), Nat.mul_assoc]
+
+end Riveros.Clonic

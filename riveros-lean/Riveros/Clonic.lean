@@ -889,4 +889,299 @@ theorem stepIter_or (t : Nat) (f : Assignment t → Bool) :
   | succ t ih =>
     exact (ih (evalStep (fun a b => a || b) f)).trans (evalStep_or_iff f)
 
+/-! ## 10. LOGOS con cadena arbitraria de cuantificadores (alternantes) -/
+
+/-- Tipo de cuantificador: universal o existencial. -/
+inductive QT : Type where
+  | all : QT
+  | ex : QT
+
+/-- Operador booleano asociado a cada cuantificador. -/
+def QT.op : QT → Bool → Bool → Bool
+  | .all => fun a b => a && b
+  | .ex => fun a b => a || b
+
+/-- Semántica de un cuantificador sobre una familia de proposiciones. -/
+def semOne : QT → (Bool → Prop) → Prop
+  | .all, P => ∀ b, P b
+  | .ex, P => ∃ b, P b
+
+/-- Un paso de cuantificador sobre una función booleana de palabras: la palabra
+crece por el final. -/
+def redQ (q : QT) (f : List Bool → Bool) : List Bool → Bool :=
+  fun w => q.op (f (w ++ [true])) (f (w ++ [false]))
+
+/-- Evaluación operativa: se aplican los cuantificadores de la lista. -/
+def runF : List QT → (List Bool → Bool) → (List Bool → Bool)
+  | [], f => f
+  | q :: qs, f => runF qs (redQ q f)
+
+/-- El bit final de una cadena de cuantificadores aplicada a la palabra vacía. -/
+def runQ (qs : List QT) (f : List Bool → Bool) : Bool := runF qs f []
+
+/-- Semántica estándar: `Q₁x₁ … Q_mx_m φ` con `x₁` la primera letra. -/
+def semQ : List QT → (List Bool → Bool) → Prop
+  | [], f => f [] = true
+  | q :: qs, f => semOne q (fun b => semQ qs (fun v => f (b :: v)))
+
+/-- Un paso booleano es un cuantificador: si `A` decide `P true` y `B` decide
+`P false`, entonces `q.op A B = true` es `semOne q P`. -/
+theorem op_true_iff (q : QT) {A B : Bool} {P : Bool → Prop}
+    (h1 : A = true ↔ P true) (h2 : B = true ↔ P false) :
+    (q.op A B = true) ↔ semOne q P := by
+  cases q with
+  | all =>
+    simp only [QT.op, semOne, Bool.and_eq_true]
+    constructor
+    · rintro ⟨ha, hb⟩ b
+      cases b
+      · exact h2.mp hb
+      · exact h1.mp ha
+    · intro h
+      exact ⟨h1.mpr (h true), h2.mpr (h false)⟩
+  | ex =>
+    simp only [QT.op, semOne, Bool.or_eq_true]
+    constructor
+    · rintro (ha | hb)
+      · exact ⟨true, h1.mp ha⟩
+      · exact ⟨false, h2.mp hb⟩
+    · rintro ⟨b, hb⟩
+      cases b
+      · exact Or.inr (h2.mpr hb)
+      · exact Or.inl (h1.mpr hb)
+
+/-- `runF` sobre una concatenación. -/
+theorem runF_append (rs ts : List QT) :
+    (f : List Bool → Bool) → runF (rs ++ ts) f = runF ts (runF rs f) := by
+  induction rs with
+  | nil => intro f; rfl
+  | cons q rs ih =>
+    intro f
+    show runF (rs ++ ts) (redQ q f) = runF ts (runF rs (redQ q f))
+    exact ih (redQ q f)
+
+/-- Invariancia operativa: con prefijo `w` acumulado, la evaluación operativa
+decide la semántica estándar de la cadena. -/
+theorem runF_reverse_sem (qs : List QT) :
+    (f : List Bool → Bool) → (w : List Bool) →
+    (runF qs.reverse f w = true) ↔ semQ qs (fun v => f (w ++ v)) := by
+  induction qs with
+  | nil =>
+    intro f w
+    show (f w = true) ↔ (f (w ++ []) = true)
+    rw [List.append_nil]
+  | cons q qs ih =>
+    intro f w
+    rw [List.reverse_cons]
+    show (runF (qs.reverse ++ [q]) f w = true) ↔ semQ (q :: qs) (fun v => f (w ++ v))
+    rw [runF_append]
+    show (redQ q (runF qs.reverse f) w = true) ↔ _
+    show (q.op (runF qs.reverse f (w ++ [true])) (runF qs.reverse f (w ++ [false])) = true)
+      ↔ semOne q (fun b => semQ qs (fun v => f (w ++ (b :: v))))
+    apply op_true_iff
+    · rw [ih f (w ++ [true])]
+      have h : (fun v => f ((w ++ [true]) ++ v)) = (fun v => f (w ++ (true :: v))) := by
+        funext v
+        rw [List.append_assoc, List.cons_append, List.nil_append]
+      rw [h]
+    · rw [ih f (w ++ [false])]
+      have h : (fun v => f ((w ++ [false]) ++ v)) = (fun v => f (w ++ (false :: v))) := by
+        funext v
+        rw [List.append_assoc, List.cons_append, List.nil_append]
+      rw [h]
+
+/-- **LOGOS exacto con cuantificadores alternantes**: la evaluación operativa
+(`&&` para `∀`, `||` para `∃`) decide exactamente la fórmula cuantificada. -/
+theorem runQ_sem (qs : List QT) (f : List Bool → Bool) :
+    runQ qs.reverse f = true ↔ semQ qs f := by
+  show runF qs.reverse f [] = true ↔ semQ qs f
+  have h := runF_reverse_sem qs f []
+  rw [h]
+  have e : (fun v => f ([] ++ v)) = f := by
+    funext v
+    rw [List.nil_append]
+  rw [e]
+
+/-- Semántica de `m` cuantificadores universales. -/
+theorem semQ_all : (m : Nat) → (f : List Bool → Bool) →
+    (semQ (List.replicate m QT.all) f ↔ ∀ v : List Bool, v.length = m → f v = true)
+  | 0, f => by
+    show (f [] = true) ↔ (∀ v : List Bool, v.length = 0 → f v = true)
+    constructor
+    · intro h v hv
+      cases v with
+      | nil => exact h
+      | cons a as => simp at hv
+    · intro h
+      exact h [] rfl
+  | m + 1, f => by
+    show semOne QT.all (fun b => semQ (List.replicate m QT.all) (fun v => f (b :: v))) ↔ _
+    have hstep : semOne QT.all (fun b => semQ (List.replicate m QT.all) (fun v => f (b :: v)))
+        ↔ (∀ b : Bool, ∀ v : List Bool, v.length = m → f (b :: v) = true) := by
+      constructor
+      · intro h b v hv
+        exact (semQ_all m (fun v => f (b :: v))).mp (h b) v hv
+      · intro h b
+        exact (semQ_all m (fun v => f (b :: v))).mpr (h b)
+    rw [hstep]
+    constructor
+    · intro h v hv
+      cases v with
+      | nil => simp at hv
+      | cons a as =>
+        apply h a as
+        simp at hv
+        omega
+    · intro h b v hv
+      apply h (b :: v)
+      simp only [List.length_cons]
+      omega
+
+/-- **LOGOS universal exacto**: `m` cuantificadores universales con `&&` dan la
+verdad universal sobre `{true,false}^m`. -/
+theorem runQ_all (m : Nat) (f : List Bool → Bool) :
+    runQ (List.replicate m QT.all).reverse f = true
+      ↔ (∀ v : List Bool, v.length = m → f v = true) := by
+  rw [runQ_sem, semQ_all]
+
+/-! ## 11. Negabinario: valor de una palabra, Horner, P − N y unicidad -/
+
+/-- Bit como entero. -/
+def bitInt (b : Bool) : Int := if b then 1 else 0
+
+/-- Valor negabinario de una palabra (bit menos significativo primero):
+`wval (x₀, …, x_{W−1}) = Σ_k x_k (−2)^k`. -/
+def wval : List Bool → Int
+  | [] => 0
+  | b :: bs => bitInt b + (-2) * wval bs
+
+theorem wval_nil : wval [] = 0 := rfl
+
+theorem wval_cons (b : Bool) (bs : List Bool) :
+    wval (b :: bs) = bitInt b + (-2) * wval bs := rfl
+
+/-- Horner (documento, «Evaluación de Horner»): recorrer los bits con
+`ACC ← ACC·(−2) + bit` desde el más significativo da el valor. -/
+theorem wval_horner (xs : List Bool) :
+    xs.reverse.foldl (fun acc b => acc * (-2) + bitInt b) 0 = wval xs := by
+  induction xs with
+  | nil => rfl
+  | cons b bs ih =>
+      rw [List.reverse_cons, List.foldl_append]
+      show (bs.reverse.foldl (fun acc b => acc * (-2) + bitInt b) 0) * (-2) + bitInt b
+        = wval (b :: bs)
+      rw [ih, wval_cons, Int.mul_comm (wval bs) (-2), Int.add_comm]
+
+/-- El valor de una concatenación: `wval (xs ++ ys) = wval xs + (−2)^{|xs|}·wval ys`. -/
+theorem wval_append (xs ys : List Bool) :
+    wval (xs ++ ys) = wval xs + (-2) ^ xs.length * wval ys := by
+  induction xs with
+  | nil =>
+      show wval ys = wval [] + (-2) ^ ([] : List Bool).length * wval ys
+      simp [wval]
+  | cons b bs ih =>
+      rw [List.cons_append, wval_cons, wval_cons, ih, List.length_cons, Int.pow_succ,
+        Int.mul_add, ← Int.mul_assoc, Int.mul_comm (-2 : Int) ((-2) ^ bs.length)]
+      omega
+
+/-- Reparto en potencias pares e impares: `P` y `N` del documento. -/
+def pnPair : List Bool → Int × Int
+  | [] => (0, 0)
+  | b :: bs => (bitInt b + 2 * (pnPair bs).2, 2 * (pnPair bs).1)
+
+/-- `P`: suma de `2^k` con `x_k = 1` y `k` par. -/
+def posPart (xs : List Bool) : Int := (pnPair xs).1
+
+/-- `N`: suma de `2^k` con `x_k = 1` y `k` impar. -/
+def negPart (xs : List Bool) : Int := (pnPair xs).2
+
+/-- `Σ_k x_k (−2)^k = P − N` (documento, «Conversión entre negabinario y entero
+escalado»). -/
+theorem wval_eq_pn (xs : List Bool) : wval xs = posPart xs - negPart xs := by
+  induction xs with
+  | nil => rfl
+  | cons b bs ih =>
+      rw [wval_cons, ih]
+      simp only [posPart, negPart, pnPair]
+      omega
+
+/-- `2^n > 0` en `Int`. -/
+theorem two_pow_pos : (n : Nat) → (0 : Int) < (2 : Int) ^ n
+  | 0 => by decide
+  | n + 1 => by
+      rw [Int.pow_succ]
+      have ih := two_pow_pos n
+      omega
+
+/-- Cota de suma de potencias: `|wval xs| < 2^{|xs|}`. -/
+theorem wval_bounds (xs : List Bool) :
+    -((2 : Int) ^ xs.length) < wval xs ∧ wval xs < (2 : Int) ^ xs.length := by
+  induction xs with
+  | nil =>
+      show -((2 : Int) ^ ([] : List Bool).length) < 0
+        ∧ (0 : Int) < (2 : Int) ^ ([] : List Bool).length
+      decide
+  | cons b bs ih =>
+      rw [wval_cons, List.length_cons, Int.pow_succ]
+      obtain ⟨hlo, hhi⟩ := ih
+      have h2 : (1 : Int) ≤ (2 : Int) ^ bs.length := by
+        have := two_pow_pos bs.length
+        omega
+      cases b <;> simp only [bitInt] <;> constructor <;> omega
+
+/-- Unicidad de la representación (documento, «Recíprocamente»): dos palabras
+de la misma longitud con el mismo valor son iguales. -/
+theorem wval_inj : (xs ys : List Bool) → wval xs = wval ys → xs.length = ys.length →
+    xs = ys := by
+  intro xs
+  induction xs with
+  | nil =>
+      intro ys _ hlen
+      cases ys with
+      | nil => rfl
+      | cons c cs => simp at hlen
+  | cons b bs ih =>
+      intro ys h hlen
+      cases ys with
+      | nil => simp at hlen
+      | cons c cs =>
+          simp only [List.length_cons] at hlen
+          have hl : bs.length = cs.length := by omega
+          have h' : bitInt b + (-2) * wval bs = bitInt c + (-2) * wval cs := h
+          cases b <;> cases c
+          · have hw : wval bs = wval cs := by simp [bitInt] at h'; omega
+            rw [ih cs hw hl]
+          · exfalso; simp [bitInt] at h'; omega
+          · exfalso; simp [bitInt] at h'; omega
+          · have hw : wval bs = wval cs := by simp [bitInt] at h'; omega
+            rw [ih cs hw hl]
+
+/-- Recurrencia negabinaria (documento, «Conversión entre negabinario y entero
+escalado»): si `N k = x_k − 2·N(k+1)`, entonces
+`N 0 = Σ_k x_k (−2)^k + (−2)^W · N W`. -/
+theorem wval_recur (xs : List Bool) :
+    (N : Nat → Int) →
+    (∀ k, k < xs.length → N k = bitInt (xs.getD k false) + (-2) * N (k + 1)) →
+    N 0 = wval xs + (-2) ^ xs.length * N xs.length := by
+  induction xs with
+  | nil =>
+      intro N _
+      show N 0 = wval [] + (-2) ^ ([] : List Bool).length * N ([] : List Bool).length
+      simp [wval]
+  | cons b bs ih =>
+      intro N h
+      have h0 : N 0 = bitInt b + (-2) * N 1 := by
+        have hh := h 0 (by simp)
+        simpa using hh
+      have htail : ∀ k, k < bs.length →
+          (fun j => N (j + 1)) k
+            = bitInt (bs.getD k false) + (-2) * (fun j => N (j + 1)) (k + 1) := by
+        intro k hk
+        have hh := h (k + 1) (by simp; omega)
+        simpa using hh
+      have hih := ih (fun j => N (j + 1)) htail
+      rw [h0, hih, wval_cons, List.length_cons, Int.pow_succ,
+        Int.mul_add, ← Int.mul_assoc, Int.mul_comm (-2 : Int) ((-2) ^ bs.length)]
+      omega
+
 end Riveros.Clonic
